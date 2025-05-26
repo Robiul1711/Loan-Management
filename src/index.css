@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
 @import "tailwindcss";
 
@@ -12,10 +12,10 @@
 
   /* color */
 
-  --color-primary: #1F3C37;
-  --color-secondary: #3F6534;
-  --color-light: #7E7E7E;
-  --color-bg-custom:linear-gradient(red, yellow);
+  --color-Primary: #1f3c37;
+  --color-Secondary: #3f6534;
+  --color-Light: #7e7e7e;
+  --color-bg-custom: linear-gradient(red, yellow);
 
   /* breakpoint */
   --breakpoint-xxs: 390px;
@@ -228,7 +228,6 @@
     padding-bottom: 130px;
   }
 }
-
 
 .bg-custom {
   background: var(--color-bg-custom);
