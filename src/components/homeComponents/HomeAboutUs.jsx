@@ -44,7 +44,7 @@ const HomeAboutUs = () => {
             initial="initial"
             whileInView={"animate"}
           >
-            <Title level="title18">
+            <Title level="title16">
               We're a mission-driven lending platform created to make personal
               loans more accessible, transparent, and tailored to real life. By
               combining smart technology with a human-first approach, we help

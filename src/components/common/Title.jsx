@@ -3,11 +3,11 @@ import clsx from "clsx";
 
 const sizeMap = {
   title56: "text-2xl sm:text-[38px] md:text-[56px] font-medium text-Primary",
-  title48: "text-[62px] md:text-[80px] font-bold text-Secondary",
+  title48: "text-[52px] md:text-[80px] font-semibold text-Secondary",
   title32: "text-[38px] md:text-[56px] font-semibold text-Secondary",
   title24: "text-[18px] md:text-[24px] font-semibold text-Secondary",
-  title18: "text-base sm:text-lg ",
-  title16: "text-base sm:text-lg font-normal text-[#EBEBEB]",
+  title18: "text-base sm:text-lg",
+  title16: "text-base sm:text-[16px] font-Light text-[#7E7E7E]",
   title14: "text-sm sm:text-base font-normal",
   title12: "text-xs sm:text-sm font-normal",
 };

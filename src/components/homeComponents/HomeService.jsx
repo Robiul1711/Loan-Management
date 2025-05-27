@@ -47,7 +47,7 @@ const HomeService = () => {
           </Title>
 
           <Title
-            level="title18"
+            level="title16"
             className="w-full md:w-[80%] mx-auto leading-relaxed mb-4"
           >
             Keep moving without the stress. Our gas loans help cover rising fuel
@@ -69,7 +69,7 @@ const HomeService = () => {
           </Title>
 
           <Title
-            level="title18"
+            level="title16"
             className="w-full md:w-[90%] mx-auto leading-relaxed mb-4"
           >
             Invest in your future with flexible loans for tuition,
@@ -92,7 +92,7 @@ const HomeService = () => {
           </Title>
 
           <Title
-            level="title18"
+            level="title16"
             className="w-full md:w-[90%] mx-auto leading-relaxed mb-4"
           >
             Everyone deserves a full table. Get quick financial support to cover
@@ -114,7 +114,7 @@ const HomeService = () => {
           </Title>
 
           <Title
-            level="title18"
+            level="title16"
             className="w-full md:w-[90%] mx-auto leading-relaxed mb-4"
           >
             Caring for your "family", baby supplies, and other family matters.
@@ -135,7 +135,7 @@ const HomeService = () => {
           </Title>
 
           <Title
-            level="title18"
+            level="title16"
             className="w-full md:w-[90%] mx-auto leading-relaxed mb-4"
           >
             Unexpected expenses happen. Whether it’s a medical bill or urgent

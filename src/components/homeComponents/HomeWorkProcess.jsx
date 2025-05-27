@@ -53,7 +53,7 @@ const HomeWorkProcess = () => {
             >
               Check your rate
             </motion.h3>
-            <Title level="title18" className="mt-3 w-full md:w-[90%]">
+            <Title level="title16" className="mt-3 w-full md:w-[90%]">
               Select which loan fits your needs. Our loan summary helps you
               understand our flat fees and loan repayment terms.
             </Title>
@@ -77,7 +77,7 @@ const HomeWorkProcess = () => {
             >
               Verify your information
             </motion.h3>
-            <Title level="title18" className="mt-3 w-full md:w-[90%]">
+            <Title level="title16" className="mt-3 w-full md:w-[90%]">
               After calculating your loan, simply complete a quick and secure
               online application by providing basic personal and financial
               information such as your name, address, and income. Reviewing your
@@ -120,7 +120,7 @@ const HomeWorkProcess = () => {
             >
               Get your money
             </motion.h3>
-            <Title level="title18" className="mt-3 w-full md:w-[90%]">
+            <Title level="title16" className="mt-3 w-full md:w-[90%]">
               Once your loan application is submitted, our underwriting team
               will carefully review your information within 72 hours to
               determine your eligibility. You will receive an email notification
