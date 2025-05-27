@@ -1,3 +1,4 @@
+import FAQ from "@/components/common/FAQ";
 import CheckPreview from "@/components/homeComponents/CheckPreview";
 import HomeAboutUs from "@/components/homeComponents/HomeAboutUs";
 import HomeBanner from "@/components/homeComponents/HomeBanner";
@@ -15,6 +16,7 @@ const Home = () => {
       <HomeAboutUs />
       <CheckPreview />
       <HomeWorkProcess />
+      <FAQ />
     </div>
   );
 };

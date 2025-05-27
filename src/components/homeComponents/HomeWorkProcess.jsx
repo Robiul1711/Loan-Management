@@ -1,31 +1,58 @@
 import React from "react";
 import Title from "../common/Title";
 import { ImageProvider } from "../common/ImageProvider";
+import { motion } from "framer-motion";
+import { SlideDown, SlideLeft, SlideRight } from "@/animation/animation";
 
 const HomeWorkProcess = () => {
   return (
     <div className="section-padding-x section-padding-y">
       <div className="text-center">
-        <button className="px-2.5 py-1.5 text-sm text-[#1F3C37] border-Secondary border rounded-2xl mb-1">
+        <motion.button
+          variants={SlideDown(0.2)}
+          initial="initial"
+          whileInView={"animate"}
+          className="px-2.5 py-1.5 text-sm text-[#1F3C37] border-Secondary border rounded-2xl mb-1"
+        >
           Work Process
-        </button>
+        </motion.button>
 
-        <Title level="title32" className="!text-[#1F3C37]">
-          If approved, our rates do not change
-        </Title>
+        <motion.div
+          variants={SlideLeft(0.2)}
+          initial="initial"
+          whileInView={"animate"}
+        >
+          {" "}
+          <Title level="title32" className="!text-[#1F3C37]">
+            If approved, our rates do not change
+          </Title>
+        </motion.div>
       </div>
 
       <div className="section-padding-x mt-6 md:mt-18 space-y-4">
         <div className="flex flex-col md:flex-row justify-between items-center gap-5">
-          <img
+          <motion.img
+            variants={SlideRight(0.2)}
+            initial="initial"
+            whileInView={"animate"}
             className="w-full md:w-[38%]"
             src={ImageProvider.check}
             alt="image"
           />
-          <div className="w-full md:w-[50%] relative mt-6 md:mt-0">
-            <h3 className="text-Primary text-[32px] font-semibold">
+          <motion.div
+            variants={SlideLeft(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            className="w-full md:w-[50%] relative mt-6 md:mt-0"
+          >
+            <motion.h3
+              variants={SlideDown(0.2)}
+              initial="initial"
+              whileInView={"animate"}
+              className="text-Primary text-[32px] font-semibold"
+            >
               Check your rate
-            </h3>
+            </motion.h3>
             <Title level="title18" className="mt-3 w-full md:w-[90%]">
               Select which loan fits your needs. Our loan summary helps you
               understand our flat fees and loan repayment terms.
@@ -33,13 +60,23 @@ const HomeWorkProcess = () => {
             <div className="absolute -top-7 -left-14">
               <img src={ImageProvider.one} alt="image" />
             </div>
-          </div>
+          </motion.div>
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center gap-5">
-          <div className="w-full md:w-[50%] relative mt-6 md:mt-0">
-            <h3 className="text-Primary text-[32px] font-semibold">
+          <motion.div
+            variants={SlideRight(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            className="w-full md:w-[50%] relative mt-6 md:mt-0"
+          >
+            <motion.h3
+              variants={SlideDown(0.2)}
+              initial="initial"
+              whileInView={"animate"}
+              className="text-Primary text-[32px] font-semibold"
+            >
               Verify your information
-            </h3>
+            </motion.h3>
             <Title level="title18" className="mt-3 w-full md:w-[90%]">
               After calculating your loan, simply complete a quick and secure
               online application by providing basic personal and financial
@@ -50,23 +87,39 @@ const HomeWorkProcess = () => {
             <div className="absolute -top-7 -left-14">
               <img src={ImageProvider.two} alt="image" />
             </div>
-          </div>
-          <img
+          </motion.div>
+          <motion.img
+            variants={SlideLeft(0.2)}
+            initial="initial"
+            whileInView={"animate"}
             className="w-full md:w-[38%]"
             src={ImageProvider.verify}
             alt="image"
           />
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center gap-5">
-          <img
+          <motion.img
+            variants={SlideRight(0.2)}
+            initial="initial"
+            whileInView={"animate"}
             className="w-full md:w-[38%]"
             src={ImageProvider.wallet}
             alt="image"
           />
-          <div className="w-full md:w-[50%] relative mt-6 md:mt-0">
-            <h3 className="text-Primary text-[32px] font-semibold">
+          <motion.div
+            variants={SlideLeft(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            className="w-full md:w-[50%] relative mt-6 md:mt-0"
+          >
+            <motion.h3
+              variants={SlideDown(0.2)}
+              initial="initial"
+              whileInView={"animate"}
+              className="text-Primary text-[32px] font-semibold"
+            >
               Get your money
-            </h3>
+            </motion.h3>
             <Title level="title18" className="mt-3 w-full md:w-[90%]">
               Once your loan application is submitted, our underwriting team
               will carefully review your information within 72 hours to
@@ -80,7 +133,7 @@ const HomeWorkProcess = () => {
             <div className="absolute -top-7 -left-14">
               <img src={ImageProvider.three} alt="image" />
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

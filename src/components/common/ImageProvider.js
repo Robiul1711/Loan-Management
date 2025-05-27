@@ -4,6 +4,7 @@ import verify from "../../assets/images/verify.png";
 import two from "../../assets/images/02.png";
 import wallet from "../../assets/images/wallet.png";
 import three from "../../assets/images/03.png";
+import homebanner from "../../assets/images/homebanner.png";
 
 export const ImageProvider = {
   check,
@@ -12,4 +13,5 @@ export const ImageProvider = {
   two,
   wallet,
   three,
+  homebanner,
 };

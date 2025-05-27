@@ -1,6 +1,8 @@
 import React from "react";
 import Title from "../common/Title";
 import { Education, Emergency, Family, Food, Gas } from "../common/icon";
+import { motion } from "framer-motion";
+import { SlideDown, SlideRight, SlideUp } from "@/animation/animation";
 
 const HomeService = () => {
   return (
@@ -9,16 +11,32 @@ const HomeService = () => {
       className="section-padding-x section-padding-y"
     >
       <div className="text-center">
-        <button className="px-2.5 py-1.5 text-sm text-[#1F3C37] border-Secondary border rounded-2xl mb-1">
+        <motion.button
+          variants={SlideDown(0.2)}
+          initial="initial"
+          whileInView={"animate"}
+          className="px-2.5 py-1.5 text-sm text-[#1F3C37] border-Secondary border rounded-2xl mb-1"
+        >
           Our Service
-        </button>
+        </motion.button>
 
-        <Title level="title32" className="">
-          Borrow Smarter, Live Better
-        </Title>
+        <motion.div
+          variants={SlideRight(0.2)}
+          initial="initial"
+          whileInView={"animate"}
+        >
+          <Title level="title32" className="">
+            Borrow Smarter, Live Better
+          </Title>
+        </motion.div>
       </div>
-      <div className="flex flex-wrap justify-center items-stretch gap-6 mt-12">
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md">
+      <motion.div
+        variants={SlideUp(0.2)}
+        initial="initial"
+        whileInView={"animate"}
+        className="flex flex-wrap justify-center items-stretch gap-6 mt-12"
+      >
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
           <Gas className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -40,7 +58,7 @@ const HomeService = () => {
             Borrow
           </button>
         </div>
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
           <Education className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -63,7 +81,7 @@ const HomeService = () => {
             Borrow
           </button>
         </div>
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
           <Food className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -85,7 +103,7 @@ const HomeService = () => {
             Borrow
           </button>
         </div>
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
           <Family className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -106,7 +124,7 @@ const HomeService = () => {
             Borrow
           </button>
         </div>
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
           <Emergency className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -128,7 +146,7 @@ const HomeService = () => {
             Borrow
           </button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
