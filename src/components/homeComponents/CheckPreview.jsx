@@ -34,7 +34,7 @@ const CheckPreview = () => {
               your credit score. Let’s make your goals a reality—start your
               application today.
             </Title>
-            <button className="px-12 text-center py-2 bg-Secondary text-[12px] rounded-2xl mt-3 text-white">
+            <button className="px-18 text-center py-2.5 bg-Secondary text-[12px] rounded-2xl mt-3 text-white cursor-pointer">
               Check your rate
             </button>
           </motion.div>

@@ -2,12 +2,13 @@ import React from "react";
 import image from "../../../assets/images/authbanner.png";
 import icon from "../../../assets/images/mainicon.png";
 import google from "../../../assets/icon/google.png";
-import { Link } from "react-router-dom";
+import { Link, ScrollRestoration } from "react-router-dom";
 import { Check } from "lucide-react";
 
 const Login = () => {
   return (
     <div className="relative w-full h-full md:min-h-[1170px] section-padding-y">
+      <ScrollRestoration />
       {/* Background Image */}
       <img
         src={image}
@@ -19,8 +20,13 @@ const Login = () => {
       <div className="relative z-10 flex justify-center items-center w-full h-full">
         <div className="bg-[#FFF] py-6 px-10 mx-2 rounded-lg max-w-2xl w-full shadow-lg md:min-h-[980px]">
           <div className="text-center">
-            <img src={icon} alt="icon" className="mx-auto mb-2  mt-8" />
-            <p className="text-sm text-[#823D06] font-medium">We Understand</p>
+            <Link to={"/"}>
+              <img src={icon} alt="icon" className="mx-auto mb-2  mt-8" />
+              <p className="text-sm text-[#823D06] font-medium">
+                We Understand
+              </p>
+            </Link>
+
             <h2 className="text-[32px] md:text-[52px] font-semibold text-Primary mt-6">
               Welcome to RipeTwig
             </h2>
@@ -82,7 +88,7 @@ const Login = () => {
 
             <button
               type="submit"
-              className="w-full  bg-Secondary text-white py-2.5 px-4 rounded-3xl hover:bg-PrimaryDark transition duration-300"
+              className="w-full  bg-Secondary text-white py-2.5 px-4 rounded-3xl hover:bg-PrimaryDark transition duration-300 cursor-pointer"
             >
               Login
             </button>
@@ -95,7 +101,7 @@ const Login = () => {
             {/* Google Signup */}
             <button
               type="button"
-              className="w-full flex items-center justify-center gap-2 border border-gray-300 py-2.5 px-4 my-2 rounded-3xl hover:bg-gray-50 transition duration-300"
+              className="w-full flex items-center justify-center gap-2 border border-gray-300 py-2.5 px-4 my-2 rounded-3xl hover:bg-gray-50 transition duration-300 cursor-pointer"
             >
               <img src={google} alt="Google" className="w-5 h-5" />
               <p className="text-Secondary">Sign up with Google</p>

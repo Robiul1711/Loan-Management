@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { SlideDown, SlideRight, SlideUp } from "@/animation/animation";
 import {
@@ -10,6 +10,7 @@ import {
 import Title from "./Title";
 
 const FAQ = () => {
+  const [openItem, setOpenItem] = useState(null);
   const faqData = [
     {
       question: "Do I need good credit to apply ?",
@@ -37,6 +38,7 @@ const FAQ = () => {
         "We aim to respond within 24-48 hours after you submit a consultation request.",
     },
   ];
+
   return (
     <div className="relative section-padding-x bg-[#F0F6EE] section-padding-y">
       <div className="text-center">
@@ -70,6 +72,8 @@ const FAQ = () => {
             key={index}
             type="single"
             collapsible
+            value={openItem}
+            onValueChange={(val) => setOpenItem(val)}
             className="border border-[#9292924D] w-full  rounded-lg text-Primary"
           >
             <AccordionItem value={`item-${index}`}>
