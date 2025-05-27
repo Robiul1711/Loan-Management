@@ -1,4 +1,5 @@
 import FAQ from "@/components/common/FAQ";
+import Testimonial from "@/components/common/Testimonial";
 import CheckPreview from "@/components/homeComponents/CheckPreview";
 import HomeAboutUs from "@/components/homeComponents/HomeAboutUs";
 import HomeBanner from "@/components/homeComponents/HomeBanner";
@@ -9,7 +10,7 @@ import { ScrollRestoration } from "react-router-dom";
 
 const Home = () => {
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <ScrollRestoration />
       <HomeBanner />
       <HomeService />
@@ -17,6 +18,7 @@ const Home = () => {
       <CheckPreview />
       <HomeWorkProcess />
       <FAQ />
+      <Testimonial />
     </div>
   );
 };

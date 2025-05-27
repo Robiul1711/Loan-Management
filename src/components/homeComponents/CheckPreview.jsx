@@ -26,7 +26,7 @@ const CheckPreview = () => {
             whileInView={"animate"}
           >
             <Title
-              level="title18"
+              level="title16"
               className="!text-[#424242] my-4 w-full md:w-[60%]"
             >
               Get the funds you need with a simple, secure, and transparent

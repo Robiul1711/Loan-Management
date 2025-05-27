@@ -5,6 +5,9 @@ import two from "../../assets/images/02.png";
 import wallet from "../../assets/images/wallet.png";
 import three from "../../assets/images/03.png";
 import homebanner from "../../assets/images/homebanner.png";
+import man1 from "../../assets/images/man1.png";
+import man2 from "../../assets/images/man2.png";
+import man3 from "../../assets/images/man3.png";
 
 export const ImageProvider = {
   check,
@@ -14,4 +17,7 @@ export const ImageProvider = {
   wallet,
   three,
   homebanner,
+  man1,
+  man2,
+  man3,
 };

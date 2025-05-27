@@ -232,3 +232,10 @@
 .bg-custom {
   background: var(--color-bg-custom);
 }
+
+/* swiper */
+.mySwiper .swiper-pagination {
+  margin-top: 3rem;
+  text-align: center;
+  position: relative;
+}
