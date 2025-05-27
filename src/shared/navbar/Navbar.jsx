@@ -19,11 +19,14 @@ const Navbar = () => {
   const closeMobileMenu = () => setMobileOpen(false);
 
   return (
-    <header className="section-padding-x py-4 z-50 sticky top-0 border-b">
+    <header className="section-padding-x py-3 z-50 sticky bg-white/80 backdrop-blur-sm top-0 shadow-md">
       <div className="flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" onClick={closeMobileMenu}>
-          <img src={logo} alt="Company Logo" className="w-auto h-18" />
+        <Link to="/" onClick={closeMobileMenu} className="text-center">
+          <img src={logo} alt="Company Logo" className="w-auto h-18 ml-3" />
+          <p className="text-[10px] font-medium text-[#823D06] mt-1">
+            We Understand
+          </p>
         </Link>
 
         <div className="flex items-center gap-[150px]">
@@ -38,15 +41,17 @@ const Navbar = () => {
                       to={link.href}
                       onClick={closeMobileMenu}
                       className={`transition duration-300 ${
-                        isActive ? "text-[#823D06] font-bold" : "text-Light"
+                        isActive
+                          ? "text-[#823D06] font-bold"
+                          : "text-Light group-hover:text-[#823D06]"
                       }`}
                     >
                       {link.name}
                       <span
-                        className={`absolute left-0 -bottom-1 w-full h-0.5 bg-[#823D06] origin-left transition-transform duration-300 ${
+                        className={`absolute left-0 -bottom-1 w-full h-0.5 bg-[#823D06] text-[#823D06] origin-left transition-transform duration-300 ${
                           isActive
-                            ? "scale-x-100"
-                            : "scale-x-0 group-hover:scale-x-100"
+                            ? "scale-x-100 text-[#823D06]"
+                            : "scale-x-0 group-hover:scale-x-100 "
                         }`}
                       />
                     </Link>
@@ -67,7 +72,7 @@ const Navbar = () => {
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-white z-50"
+          className="lg:hidden text-[#823D06] z-50"
           onClick={toggleMobileMenu}
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -84,7 +89,7 @@ const Navbar = () => {
 
       {/* Mobile Slide Menu */}
       <div
-        className={`fixed top-0 left-0 h-full w-64 bg-[#1B1B1B] z-50 p-6 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 h-full w-64 bg-Secondary z-50 p-6 transform transition-transform duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -97,7 +102,7 @@ const Navbar = () => {
                 to={link.href}
                 onClick={closeMobileMenu}
                 className={`block transition ${
-                  isActive ? "text-Primary font-semibold" : "text-white"
+                  isActive ? "text-[#823D06] font-semibold" : "text-white"
                 }`}
               >
                 {link.name}
