@@ -1,0 +1,25 @@
+import React, { forwardRef } from "react";
+import clsx from "clsx";
+
+const sizeMap = {
+  title48: "text-[62px] md:text-[80px] font-bold text-Secondary",
+  title32: "text-[38px] md:text-[56px] font-semibold text-Secondary",
+  title24: "text-[18px] md:text-[24px] font-semibold text-Secondary",
+  title18: "text-base sm:text-lg font-light text-Light",
+  title16: "text-base sm:text-lg font-normal text-[#EBEBEB]",
+  title14: "text-sm sm:text-base font-normal",
+  title12: "text-xs sm:text-sm font-normal",
+};
+
+const Title = forwardRef(
+  ({ children, level, className = "", ...rest }, ref) => {
+    return (
+      <h2 ref={ref} className={clsx(sizeMap[level], className)} {...rest}>
+        {children}
+      </h2>
+    );
+  }
+);
+
+Title.displayName = "Title";
+export default Title;

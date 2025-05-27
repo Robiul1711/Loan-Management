@@ -20,19 +20,35 @@ const Footer = () => {
         <div className="md:w-[60%] grid grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Company */}
           <div>
-            <p className="text-white text-[20px] font-semibold mb-4">Company</p>
+            <p className="text-white text-[20px] font-semibold mb-5">Company</p>
             <ul className="text-[#D5D5D5] space-y-3">
-              <li>Home</li>
-              <li>About</li>
-              <li>Resources</li>
-              <li>Contact Us</li>
+              <li>
+                <a href="/" className="cursor-pointer">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="/about" className="cursor-pointer">
+                  About
+                </a>
+              </li>
+              <li>
+                <a href="/resources" className="cursor-pointer">
+                  Resources
+                </a>
+              </li>
+              <li>
+                <a href="/contact" className="cursor-pointer">
+                  Contact Us
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Service */}
           <div>
-            <p className="text-white text-[20px] font-semibold mb-4">Service</p>
-            <ul className="text-[#D5D5D5] space-y-3">
+            <p className="text-white text-[20px] font-semibold mb-5">Service</p>
+            <ul className="text-[#D5D5D5] space-y-3 cursor-pointer">
               <li>Gas</li>
               <li>Education</li>
               <li>Food</li>
@@ -43,10 +59,10 @@ const Footer = () => {
 
           {/* Tools and Resources */}
           <div>
-            <p className="text-white text-[20px] font-semibold mb-4">
+            <p className="text-white text-[20px] font-semibold mb-5">
               Tools and <br /> resources
             </p>
-            <ul className="text-[#D5D5D5] space-y-3">
+            <ul className="text-[#D5D5D5] space-y-3 cursor-pointer">
               <li>Learn</li>
               <li>Credit Score</li>
               <li>Loan Calculator</li>
@@ -67,13 +83,13 @@ const Footer = () => {
         {/* Left Text */}
         <div className="flex flex-col sm:flex-row flex-wrap items-center gap-4 text-[#D5D5D5] md:text-[16px]">
           <p>© 2025 RipeTwig. All rights reserved.</p>
-          <p className="underline">Privacy Policy</p>
-          <p className="underline"> Terms of Service</p>
-          <p className="underline">Cookies Settings</p>
+          <p className="underline cursor-pointer">Privacy Policy</p>
+          <p className="underline cursor-pointer"> Terms of Service</p>
+          <p className="underline cursor-pointer">Cookies Settings</p>
         </div>
 
         {/* Right: Social Icons */}
-        <div className="flex items-center text-white gap-3 mr-32">
+        <div className="flex items-center text-white gap-3 mr-32 cursor-pointer">
           <Instragram />
         </div>
       </div>
