@@ -238,4 +238,9 @@
   margin-top: 3rem;
   text-align: center;
   position: relative;
+  color: #1f3c37;
+}
+.mySwiper .swiper-pagination-bullet-active {
+  background-color: #1f3c37;
+  opacity: 1;
 }

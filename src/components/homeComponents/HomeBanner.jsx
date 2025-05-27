@@ -30,7 +30,7 @@ const HomeBanner = () => {
           whileInView={"animate"}
           className="w-full sm:w-[80%] md:w-[45%] my-6"
         >
-          <button className="bg-Secondary rounded-4xl w-full text-white p-2">
+          <button className="bg-Secondary rounded-4xl w-full text-white p-2 cursor-pointer">
             Check your rate
           </button>
         </motion.div>

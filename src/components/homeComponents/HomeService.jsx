@@ -54,7 +54,7 @@ const HomeService = () => {
             costs so you can commute, travel, or deliver without interruption.
           </Title>
 
-          <button className="px-6 py-1 mt-2 border border-Secondary text-Secondary font-semibold rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
+          <button className="px-6 py-1 mt-2 border border-Secondary text-Secondary font-semibold rounded-full cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
             Borrow
           </button>
         </div>
@@ -77,7 +77,7 @@ const HomeService = () => {
             required
           </Title>
 
-          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
+          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full  cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
             Borrow
           </button>
         </div>
@@ -99,7 +99,7 @@ const HomeService = () => {
             groceries and essentials when money is tight
           </Title>
 
-          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
+          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold cursor-pointer rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
             Borrow
           </button>
         </div>
@@ -120,7 +120,7 @@ const HomeService = () => {
             Caring for your "family", baby supplies, and other family matters.
           </Title>
 
-          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
+          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold cursor-pointer rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
             Borrow
           </button>
         </div>
@@ -142,7 +142,7 @@ const HomeService = () => {
             repair, get fast access to funds when you need them most
           </Title>
 
-          <button className="px-6 py-1 mt-2 border border-Secondary text-Secondary font-semibold rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
+          <button className="px-6 py-1 mt-2 border border-Secondary text-Secondary font-semibold rounded-full cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
             Borrow
           </button>
         </div>

@@ -63,7 +63,7 @@ const Navbar = () => {
 
           {/* Contact Button */}
           <Link
-            to="/contact"
+            to="/login"
             className="hidden lg:inline-block bg-[#A0DAF7] text-black font-semibold py-2 px-6 lg:py-3 lg:px-10 rounded-full hover:opacity-90 transition"
           >
             Log In

@@ -1,6 +1,7 @@
 import React from "react";
 import footer from "../../assets/icon/footer.png";
 import { Instragram } from "@/components/common/icon";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -9,7 +10,10 @@ const Footer = () => {
       <div className="flex flex-col md:flex-row md:justify-between gap-10">
         {/* Left: Logo & Description */}
         <div className="md:w-[40%]">
-          <img src={footer} alt="icon" className="mb-4 text-white" />
+          <Link to={"/"}>
+            <img src={footer} alt="icon" className="mb-4 text-white cursor-pointer" />
+          </Link>
+
           <p className="text-[#D5D5D5] leading-relaxed">
             Lorem ipsum dolor sit amet consectetur. <br /> Orci amet blandit
             nunc amet quam sit.
