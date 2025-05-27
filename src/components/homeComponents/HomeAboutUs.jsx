@@ -17,6 +17,7 @@ const HomeAboutUs = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="w-full md:w-[40%]"
         >
           <img src={image} alt="" />
@@ -35,6 +36,7 @@ const HomeAboutUs = () => {
             variants={SlideLeft(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <Title level="title32" className="!text-[#1F3C37] my-3">
               Empowering You with Smarter Financial Choices
@@ -44,6 +46,7 @@ const HomeAboutUs = () => {
             variants={SlideUp(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <Title level="title16">
               We're a mission-driven lending platform created to make personal

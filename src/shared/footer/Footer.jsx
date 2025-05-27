@@ -11,7 +11,11 @@ const Footer = () => {
         {/* Left: Logo & Description */}
         <div className="md:w-[40%]">
           <Link to={"/"}>
-            <img src={footer} alt="icon" className="mb-4 text-white cursor-pointer" />
+            <img
+              src={footer}
+              alt="icon"
+              className="mb-4 text-white cursor-pointer"
+            />
           </Link>
 
           <p className="text-[#D5D5D5] leading-relaxed">
@@ -52,28 +56,28 @@ const Footer = () => {
           {/* Service */}
           <div>
             <p className="text-white text-[20px] font-semibold mb-5">Service</p>
-            <ul className="text-[#D5D5D5] space-y-3 cursor-pointer">
-              <li>Gas</li>
-              <li>Education</li>
-              <li>Food</li>
-              <li>Family</li>
-              <li>Emergency</li>
+            <ul className="text-[#D5D5D5] space-y-3 flex flex-col items-start">
+              <li className=" cursor-pointer">Gas</li>
+              <li className=" cursor-pointer">Education</li>
+              <li className="cursor-pointer">Food</li>
+              <li className="cursor-pointer">Family</li>
+              <li className=" cursor-pointer">Emergency</li>
             </ul>
           </div>
 
           {/* Tools and Resources */}
           <div>
             <p className="text-white text-[20px] font-semibold mb-5">
-              Tools and <br /> resources
+              Tools and resources
             </p>
-            <ul className="text-[#D5D5D5] space-y-3 cursor-pointer">
-              <li>Learn</li>
-              <li>Credit Score</li>
-              <li>Loan Calculator</li>
-              <li>Payment Calculator</li>
-              <li>Interest Calculator</li>
-              <li>Inflation Calculator</li>
-              <li>Help center</li>
+            <ul className="text-[#D5D5D5] space-y-3  flex flex-col items-start">
+              <li className="cursor-pointer">Learn</li>
+              <li className="cursor-pointer">Credit Score</li>
+              <li className="cursor-pointer">Loan Calculator</li>
+              <li className="cursor-pointer">Payment Calculator</li>
+              <li className="cursor-pointer">Interest Calculator</li>
+              <li className="cursor-pointer">Inflation Calculator</li>
+              <li className="cursor-pointer">Help center</li>
             </ul>
           </div>
         </div>

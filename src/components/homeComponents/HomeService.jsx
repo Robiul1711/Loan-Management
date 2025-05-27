@@ -25,6 +25,7 @@ const HomeService = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <Title level="title32" className="">
             Borrow Smarter, Live Better
@@ -35,6 +36,7 @@ const HomeService = () => {
         variants={SlideUp(0.2)}
         initial="initial"
         whileInView={"animate"}
+        viewport={{ once: true, amount: 0.2 }}
         className="flex flex-wrap justify-center items-stretch gap-6 mt-12"
       >
         <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
