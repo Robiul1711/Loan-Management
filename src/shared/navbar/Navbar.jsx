@@ -19,7 +19,7 @@ const Navbar = () => {
   const closeMobileMenu = () => setMobileOpen(false);
 
   return (
-    <header className="section-padding-x py-3 z-50 sticky top-0 border-b">
+    <header className="section-padding-x py-3 z-50 sticky bg-white/80 backdrop-blur-sm top-0 shadow-md">
       <div className="flex items-center justify-between">
         {/* Logo */}
         <Link to="/" onClick={closeMobileMenu} className="text-center">

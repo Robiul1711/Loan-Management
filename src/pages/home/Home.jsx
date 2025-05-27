@@ -1,3 +1,4 @@
+import HomeAboutUs from "@/components/homeComponents/HomeAboutUs";
 import HomeBanner from "@/components/homeComponents/HomeBanner";
 import HomeService from "@/components/homeComponents/HomeService";
 import React from "react";
@@ -9,6 +10,7 @@ const Home = () => {
       <ScrollRestoration />
       <HomeBanner />
       <HomeService />
+      <HomeAboutUs />
     </div>
   );
 };

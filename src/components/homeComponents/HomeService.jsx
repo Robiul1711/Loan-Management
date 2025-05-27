@@ -10,7 +10,7 @@ const HomeService = () => {
     >
       <div>
         <div className="text-center">
-          <button className="px-2.5 py-1.5 text-sm text-[#1F3C37] border-Secondary border rounded-lg mb-1">
+          <button className="px-2.5 py-1.5 text-sm text-[#1F3C37] border-Secondary border rounded-2xl mb-1">
             Our Service
           </button>
 
