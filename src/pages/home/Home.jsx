@@ -1,5 +1,6 @@
 import FAQ from "@/components/common/FAQ";
 import Testimonial from "@/components/common/Testimonial";
+import TextDetails from "@/components/common/TextDetails";
 import CheckPreview from "@/components/homeComponents/CheckPreview";
 import HomeAboutUs from "@/components/homeComponents/HomeAboutUs";
 import HomeBanner from "@/components/homeComponents/HomeBanner";
@@ -19,6 +20,7 @@ const Home = () => {
       <HomeWorkProcess />
       <FAQ />
       <Testimonial />
+      <TextDetails />
     </div>
   );
 };

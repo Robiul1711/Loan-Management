@@ -3,7 +3,7 @@ import clsx from "clsx";
 
 const sizeMap = {
   title56: "text-2xl sm:text-[38px] md:text-[56px] font-medium text-Primary",
-  title48: "text-[62px] md:text-[80px] font-bold text-Secondary",
+  title48: "text-[52px] md:text-[80px] font-semibold text-Secondary",
   title32: "text-[38px] md:text-[56px] font-semibold text-Secondary",
   title24: "text-[18px] md:text-[24px] font-semibold text-Secondary",
   title18: "text-base sm:text-lg",
