@@ -12,6 +12,7 @@ const TextDetails = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="mx-2"
         >
           <Title level="title16">
@@ -30,6 +31,7 @@ const TextDetails = () => {
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="mx-2"
         >
           <Title level="title16" className="my-6">
@@ -51,12 +53,14 @@ const TextDetails = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex items-start gap-4 my-6"
         >
           <motion.span
             variants={SlideUp(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-[20px] text-Light flex justify-end"
           >
             1<span className="pl-1">.</span>
@@ -74,12 +78,14 @@ const TextDetails = () => {
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex items-start gap-4 my-6"
         >
           <motion.span
             variants={SlideUp(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-[20px] text-Light flex justify-end"
           >
             2<span className="pl-1">.</span>
@@ -103,12 +109,14 @@ const TextDetails = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex items-start gap-4 my-6"
         >
           <motion.span
             variants={SlideUp(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-[20px] text-Light flex justify-end"
           >
             3<span className="pl-1">.</span>
@@ -126,12 +134,14 @@ const TextDetails = () => {
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex items-start gap-4 my-6"
         >
           <motion.span
             variants={SlideUp(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-[20px] text-Light flex justify-end"
           >
             4<span className="pl-1">.</span>
@@ -152,12 +162,14 @@ const TextDetails = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex items-start gap-4 my-6"
         >
           <motion.span
             variants={SlideUp(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-[20px] text-Light flex justify-end"
           >
             5<span className="pl-1">.</span>
@@ -175,6 +187,7 @@ const TextDetails = () => {
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex items-start gap-4 my-6"
         >
           <motion.span
@@ -198,12 +211,14 @@ const TextDetails = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex items-start gap-4 my-6"
         >
           <motion.span
             variants={SlideUp(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-[20px] text-Light flex justify-end"
           >
             7<span className="pl-1">.</span>
@@ -222,6 +237,7 @@ const TextDetails = () => {
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="mx-2"
         >
           <Title level="title16" className="my-6">
@@ -240,6 +256,7 @@ const TextDetails = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="mx-2"
         >
           <Title level="title16" className="my-6">

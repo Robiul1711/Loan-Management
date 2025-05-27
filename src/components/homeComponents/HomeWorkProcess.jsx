@@ -22,6 +22,7 @@ const HomeWorkProcess = () => {
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
         >
           {" "}
           <Title level="title32" className="!text-[#1F3C37]">
@@ -36,6 +37,7 @@ const HomeWorkProcess = () => {
             variants={SlideRight(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-full md:w-[38%]"
             src={ImageProvider.check}
             alt="image"
@@ -44,12 +46,14 @@ const HomeWorkProcess = () => {
             variants={SlideLeft(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-full md:w-[50%] relative mt-6 md:mt-0"
           >
             <motion.h3
               variants={SlideDown(0.2)}
               initial="initial"
               whileInView={"animate"}
+              viewport={{ once: true, amount: 0.2 }}
               className="text-Primary text-[32px] font-semibold"
             >
               Check your rate
@@ -68,12 +72,14 @@ const HomeWorkProcess = () => {
             variants={SlideRight(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-full md:w-[50%] relative mt-6 md:mt-0"
           >
             <motion.h3
               variants={SlideDown(0.2)}
               initial="initial"
               whileInView={"animate"}
+              viewport={{ once: true, amount: 0.2 }}
               className="text-Primary text-[32px] font-semibold"
             >
               Verify your information
@@ -93,6 +99,7 @@ const HomeWorkProcess = () => {
             variants={SlideLeft(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-full md:w-[38%]"
             src={ImageProvider.verify}
             alt="image"
@@ -103,6 +110,7 @@ const HomeWorkProcess = () => {
             variants={SlideRight(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-full md:w-[38%]"
             src={ImageProvider.wallet}
             alt="image"
@@ -111,12 +119,14 @@ const HomeWorkProcess = () => {
             variants={SlideLeft(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
             className="w-full md:w-[50%] relative mt-6 md:mt-0"
           >
             <motion.h3
               variants={SlideDown(0.2)}
               initial="initial"
               whileInView={"animate"}
+              viewport={{ once: true, amount: 0.2 }}
               className="text-Primary text-[32px] font-semibold"
             >
               Get your money

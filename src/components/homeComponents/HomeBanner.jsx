@@ -18,6 +18,7 @@ const HomeBanner = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <Title level="title48" className="leading-14 md:leading-20">
             Get The Money You Need - Stress Free!
@@ -28,6 +29,7 @@ const HomeBanner = () => {
           variants={SlideUp(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="w-full sm:w-[80%] md:w-[45%] my-6"
         >
           <button className="bg-Secondary rounded-4xl w-full text-white p-2 cursor-pointer">
@@ -42,6 +44,7 @@ const HomeBanner = () => {
           variants={SlideDown(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           src={ImageProvider.homebanner}
           alt="image"
           className="w-full h-auto object-contain"
@@ -50,6 +53,7 @@ const HomeBanner = () => {
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="md:absolute w-[90%] md:w-[40%] -right-6 bottom-4 md:bottom-18 px-2 py-4 md:p-0"
         >
           <Title level="title16">

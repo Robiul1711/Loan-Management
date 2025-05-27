@@ -85,6 +85,7 @@ const Testimonial = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <Title level="title32" className="">
             What our customers say about uss
@@ -96,6 +97,7 @@ const Testimonial = () => {
         variants={SlideUp(0.2)}
         initial="initial"
         whileInView="animate"
+        viewport={{ once: true, amount: 0.2 }}
         className="mt-12"
       >
         <Swiper

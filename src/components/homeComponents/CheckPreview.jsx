@@ -14,6 +14,7 @@ const CheckPreview = () => {
             variants={SlideDown(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <Title level="title32" className="w-full md:w-[60%] leading-15">
               No credit checks EVER. No Hidden Fees, Just the help you need.
@@ -24,6 +25,7 @@ const CheckPreview = () => {
             variants={SlideUp(0.2)}
             initial="initial"
             whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
           >
             <Title
               level="title16"
@@ -48,6 +50,7 @@ const CheckPreview = () => {
         variants={SlideLeft(0.2)}
         initial="initial"
         whileInView={"animate"}
+        viewport={{ once: true, amount: 0.2 }}
         className="flex flex-col md:flex-row justify-between items-center px-4 md:px-[215px] py-14 gap-6 md:gap-0"
       >
         {[
