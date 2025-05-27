@@ -46,6 +46,7 @@ const FAQ = () => {
           variants={SlideDown(0.2)}
           initial="initial"
           whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
           className="px-2.5 py-1 text-sm text-[#1F3C37] border-Secondary border rounded-2xl mb-1"
         >
           FAQ’s
