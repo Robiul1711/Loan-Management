@@ -1,3 +1,4 @@
+import BlogDetails from "@/components/resouresComponents/BlogDetails";
 import Layout from "@/layout/Layout";
 import About from "@/pages/about/About";
 import ContactUs from "@/pages/contactUs/ContactUs";
@@ -39,6 +40,10 @@ const router = createBrowserRouter([
       {
         path: "/register",
         element: <Register />,
+      },
+      {
+        path: "/blog-details",
+        element: <BlogDetails />,
       },
     ],
   },

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { SlideDown, SlideLeft, SlideUp } from "@/animation/animation";
 import Title from "../common/Title";
 import { ImageProvider } from "../common/ImageProvider";
+import { Link } from "react-router-dom";
 
 const ResouresBlog = () => {
   return (
@@ -45,9 +46,11 @@ const ResouresBlog = () => {
             Lorem ipsum dolor sit amet consectetur. Tincidunt sit nam
             condimentum turpis a...
           </Title>
-          <button className="font-semibold underline mt-10 text-Secondary cursor-pointer">
-            Learn More
-          </button>
+          <Link to={"/blog-details"}>
+            <button className="font-semibold underline mt-10 text-Secondary cursor-pointer">
+              Learn More
+            </button>
+          </Link>
         </div>
 
         <div className="border border-[#9292924D] rounded-xl p-8 shadow-md hover:shadow-lg transition-all duration-300 bg-white">
@@ -59,9 +62,11 @@ const ResouresBlog = () => {
             Lorem ipsum dolor sit amet consectetur. Tincidunt sit nam
             condimentum turpis a...
           </Title>
-          <button className="font-semibold underline mt-10 text-Secondary cursor-pointer">
-            Learn More
-          </button>
+          <Link to={"/blog-details"}>
+            <button className="font-semibold underline mt-10 text-Secondary cursor-pointer">
+              Learn More
+            </button>
+          </Link>
         </div>
 
         <div className="border border-[#9292924D] rounded-xl p-8 shadow-md hover:shadow-lg transition-all duration-300 bg-white">
@@ -73,9 +78,11 @@ const ResouresBlog = () => {
             Lorem ipsum dolor sit amet consectetur. Tincidunt sit nam
             condimentum turpis a...
           </Title>
-          <button className="font-semibold underline mt-10 text-Secondary cursor-pointer">
-            Learn More
-          </button>
+          <Link to={"/blog-details"}>
+            <button className="font-semibold underline mt-10 text-Secondary cursor-pointer">
+              Learn More
+            </button>
+          </Link>
         </div>
       </motion.div>
     </div>

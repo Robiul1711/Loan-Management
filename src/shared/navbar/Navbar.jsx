@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/images/mainicon.png";
 import { Menu, X } from "lucide-react";
@@ -14,17 +14,38 @@ const navLinks = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const menuRef = useRef(null);
 
   const toggleMobileMenu = () => setMobileOpen(!mobileOpen);
   const closeMobileMenu = () => setMobileOpen(false);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        closeMobileMenu();
+      }
+    };
+
+    if (mobileOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [mobileOpen]);
 
   return (
     <header className="section-padding-x py-3 z-50 sticky bg-white/80 backdrop-blur-sm top-0 shadow-md">
       <div className="flex items-center justify-between">
         {/* Logo */}
         <Link to="/" onClick={closeMobileMenu} className="text-center">
-          <img src={logo} alt="Company Logo" className="w-auto h-18 ml-3" />
-          <p className="text-[10px] font-medium text-[#823D06] mt-1">
+          <img
+            src={logo}
+            alt="Company Logo"
+            className="w-auto h-12 lg:h-18 ml-3"
+          />
+          <p className="hidden lg:block text-[10px] font-medium text-[#823D06] mt-1">
             We Understand
           </p>
         </Link>
@@ -79,21 +100,14 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Overlay */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
-          onClick={closeMobileMenu}
-        />
-      )}
-
       {/* Mobile Slide Menu */}
       <div
-        className={`fixed top-0 left-0 h-full w-64 bg-Secondary z-50 p-6 transform transition-transform duration-300 ease-in-out ${
+        ref={menuRef}
+        className={`fixed top-[72px] left-0 h-auto rounded-br-lg w-72 bg-Primary z-50 p-6 transform transition-transform duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="space-y-4 text-base pt-16">
+        <div className="space-y-6 text-base pt-12">
           {navLinks.map((link, index) => {
             const isActive = location.pathname === link.href;
             return (
@@ -101,8 +115,10 @@ const Navbar = () => {
                 key={index}
                 to={link.href}
                 onClick={closeMobileMenu}
-                className={`block transition ${
-                  isActive ? "text-[#823D06] font-semibold" : "text-white"
+                className={`block transition duration-300 ${
+                  isActive
+                    ? "text-[#FFD8B1] font-semibold"
+                    : "text-white hover:text-[#FFB066]"
                 }`}
               >
                 {link.name}
@@ -112,7 +128,7 @@ const Navbar = () => {
           <Link
             to="/contact"
             onClick={closeMobileMenu}
-            className="block w-full mt-4 bg-Primary text-white font-medium py-2 px-4 rounded-full text-center"
+            className="block w-full mt-4 bg-[#823D06] text-white font-medium py-2 px-4 rounded-full text-center hover:opacity-90 transition"
           >
             Contact
           </Link>

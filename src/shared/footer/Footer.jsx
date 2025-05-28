@@ -5,11 +5,11 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <div className="bg-Primary w-full section-padding-x section-padding-y h-full md:h-[570px]">
+    <div className="bg-Primary w-full section-padding-x section-padding-y h-full min-h-[570px]">
       {/* Top Section */}
       <div className="flex flex-col md:flex-row md:justify-between gap-10">
         {/* Left: Logo & Description */}
-        <div className="md:w-[40%]">
+        <div className="lg:w-[40%]">
           <Link to={"/"}>
             <img
               src={footer}
@@ -25,7 +25,7 @@ const Footer = () => {
         </div>
 
         {/* Right: Links */}
-        <div className="md:w-[60%] grid grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="lg:w-[60%] grid grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Company */}
           <div>
             <p className="text-white text-[20px] font-semibold mb-5">Company</p>
@@ -87,7 +87,7 @@ const Footer = () => {
       <hr className="my-8 border-[#D5D5D5]/40" />
 
       {/* Bottom Section */}
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center">
+      <div className="flex flex-col mlg:flex-row justify-center lg:justify-between items-center gap-5 text-center">
         {/* Left Text */}
         <div className="flex flex-col sm:flex-row flex-wrap items-center gap-4 text-[#D5D5D5] md:text-[16px]">
           <p>© 2025 RipeTwig. All rights reserved.</p>
