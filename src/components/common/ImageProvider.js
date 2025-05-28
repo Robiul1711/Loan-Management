@@ -17,6 +17,8 @@ import blog1 from "../../assets/images/blog1.png";
 import blog2 from "../../assets/images/blog2.png";
 import blog3 from "../../assets/images/blog3.png";
 import licencs from "../../assets/images/licencs.png";
+import blogdetails1 from "../../assets/images/blogdetails1.png";
+import blogdetails2 from "../../assets/images/blogdetails2.png";
 
 export const ImageProvider = {
   check,
@@ -37,5 +39,7 @@ export const ImageProvider = {
   blog1,
   blog2,
   blog3,
-  licencs
+  licencs,
+  blogdetails1,
+  blogdetails2,
 };

@@ -23,8 +23,12 @@ const Navbar = () => {
       <div className="flex items-center justify-between">
         {/* Logo */}
         <Link to="/" onClick={closeMobileMenu} className="text-center">
-          <img src={logo} alt="Company Logo" className="w-auto h-18 ml-3" />
-          <p className="text-[10px] font-medium text-[#823D06] mt-1">
+          <img
+            src={logo}
+            alt="Company Logo"
+            className="w-auto h-8 md:h-18 ml-3"
+          />
+          <p className="hidden md:block text-[10px] font-medium text-[#823D06] mt-1">
             We Understand
           </p>
         </Link>
