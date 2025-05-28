@@ -1,9 +1,12 @@
+import ResouresBanner from "@/components/resouresComponents/ResouresBanner";
 import React from "react";
+import { ScrollRestoration } from "react-router-dom";
 
 const Resources = () => {
   return (
     <div>
-      <p>Resources page</p>
+     <ScrollRestoration/>
+     <ResouresBanner/>
     </div>
   );
 };

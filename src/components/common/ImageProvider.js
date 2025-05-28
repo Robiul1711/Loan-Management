@@ -8,6 +8,8 @@ import homebanner from "../../assets/images/homebanner.png";
 import man1 from "../../assets/images/man1.png";
 import man2 from "../../assets/images/man2.png";
 import man3 from "../../assets/images/man3.png";
+import resoures1 from "../../assets/images/resoures1.png";
+import resoures2 from "../../assets/images/resoures2.png";
 
 export const ImageProvider = {
   check,
@@ -20,4 +22,6 @@ export const ImageProvider = {
   man1,
   man2,
   man3,
+  resoures1,
+  resoures2,
 };
