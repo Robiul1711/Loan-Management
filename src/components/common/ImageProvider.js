@@ -8,6 +8,14 @@ import homebanner from "../../assets/images/homebanner.png";
 import man1 from "../../assets/images/man1.png";
 import man2 from "../../assets/images/man2.png";
 import man3 from "../../assets/images/man3.png";
+import resoures1 from "../../assets/images/resoures1.png";
+import resoures2 from "../../assets/images/resoures2.png";
+import tree from "../../assets/images/tree.png";
+import Fees from "../../assets/images/Fees.png";
+import Security from "../../assets/images/Security.png";
+import blog1 from "../../assets/images/blog1.png";
+import blog2 from "../../assets/images/blog2.png";
+import blog3 from "../../assets/images/blog3.png";
 
 export const ImageProvider = {
   check,
@@ -20,4 +28,12 @@ export const ImageProvider = {
   man1,
   man2,
   man3,
+  resoures1,
+  resoures2,
+  tree,
+  Fees,
+  Security,
+  blog1,
+  blog2,
+  blog3,
 };
