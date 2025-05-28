@@ -11,7 +11,7 @@ import Title from "../common/Title";
 
 const LicencsBanner = () => {
   return (
-    <div className="flex items-center justify-between w-full py-12">
+    <div className="flex flex-col md:flex-row items-center justify-between w-full py-12 gap-y-8 md:gap-0">
       {/* Left Image */}
       <motion.img
         variants={SlideRight(0.2)}
@@ -20,22 +20,18 @@ const LicencsBanner = () => {
         viewport={{ once: true, amount: 0.2 }}
         src={ImageProvider.resoures2}
         alt="left image"
-        className="w-auto h-auto max-w-none object-cover"
-        style={{ marginLeft: 0 }}
+        className="w-full md:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
       />
 
       {/* Center Text Section */}
-      <div className="flex flex-col items-center justify-center w-full min-w-[890px] px-4">
+      <div className="flex flex-col items-center justify-center w-full px-4 sm:px-6 md:px-8 text-center">
         <motion.div
           variants={SlideDown(0.2)}
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, amount: 0.2 }}
         >
-          <Title
-            level="title48"
-            className="leading-14 md:leading-24 text-center"
-          >
+          <Title level="title48" className="leading-[48px] md:leading-[60px]">
             State Licensing
           </Title>
         </motion.div>
@@ -45,9 +41,9 @@ const LicencsBanner = () => {
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, amount: 0.2 }}
-          className="w-full md:w-[30%] my-8"
+          className="w-full max-w-xs sm:max-w-sm md:max-w-sm my-6 md:my-8"
         >
-          <button className="bg-Secondary rounded-4xl w-full text-white px-2 py-3 cursor-pointer">
+          <button className="bg-Secondary rounded-4xl w-full text-white px-4 py-3 cursor-pointer text-base md:text-lg">
             Check your rate
           </button>
         </motion.div>
@@ -61,8 +57,7 @@ const LicencsBanner = () => {
         viewport={{ once: true, amount: 0.2 }}
         src={ImageProvider.resoures1}
         alt="right image"
-        className="w-auto h-auto max-w-none object-cover"
-        style={{ marginRight: 0 }}
+        className="w-full md:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
       />
     </div>
   );

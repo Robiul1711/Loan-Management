@@ -8,7 +8,7 @@ import CountUp from "react-countup";
 const CheckPreview = () => {
   return (
     <div className="bg-[#A0DAF7]">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-5">
+      <div className="flex flex-col lg:flex-row justify-between items-center gap-5">
         <div className="section-padding-x pt-12">
           <motion.div
             variants={SlideDown(0.2)}
@@ -16,7 +16,7 @@ const CheckPreview = () => {
             whileInView={"animate"}
             viewport={{ once: true, amount: 0.2 }}
           >
-            <Title level="title32" className="w-full md:w-[60%] leading-15">
+            <Title level="title32" className="w-full lg:w-[60%] leading-15">
               No credit checks EVER. No Hidden Fees, Just the help you need.
             </Title>
           </motion.div>
@@ -29,7 +29,7 @@ const CheckPreview = () => {
           >
             <Title
               level="title16"
-              className="!text-[#424242] my-4 w-full md:w-[60%]"
+              className="!text-[#424242] my-4 w-full lg:w-[60%]"
             >
               Get the funds you need with a simple, secure, and transparent
               process. Checking your rate takes just minutes and won’t affect
@@ -51,7 +51,7 @@ const CheckPreview = () => {
         initial="initial"
         whileInView={"animate"}
         viewport={{ once: true, amount: 0.2 }}
-        className="flex flex-col md:flex-row justify-between items-center px-4 md:px-[215px] py-14 gap-6 md:gap-0"
+        className="flex flex-col md:flex-row justify-between items-center  px-6 lg:px-[215px]  py-14 gap-6 md:gap-0"
       >
         {[
           {

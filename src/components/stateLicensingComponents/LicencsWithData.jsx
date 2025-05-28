@@ -17,7 +17,7 @@ const LicencsWithData = () => {
         </Title>
       </motion.div>
 
-      <div className="w-full md:w-[54%] mx-auto my-6 space-y-4">
+      <div className="w-full lg:w-[54%] mx-auto my-6 space-y-4">
         <motion.div
           variants={SlideRight(0.2)}
           initial="initial"

@@ -11,7 +11,7 @@ import Title from "../common/Title";
 
 const ResouresBanner = () => {
   return (
-    <div className="flex items-center justify-between w-full py-12">
+    <div className="flex flex-col md:flex-row items-center justify-between w-full py-12 gap-y-8 lg:gap-0">
       {/* Left Image */}
       <motion.img
         variants={SlideRight(0.2)}
@@ -20,12 +20,12 @@ const ResouresBanner = () => {
         viewport={{ once: true, amount: 0.2 }}
         src={ImageProvider.resoures2}
         alt="left image"
-        className="w-auto h-auto max-w-none object-cover"
+        className="w-full lg:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
         style={{ marginLeft: 0 }}
       />
 
       {/* Center Text Section */}
-      <div className="flex flex-col items-center justify-center w-full min-w-[890px] px-4">
+      <div className="flex flex-col items-center justify-center w-full px-4 max-w-screen-xl mx-auto">
         <motion.div
           variants={SlideDown(0.2)}
           initial="initial"
@@ -45,7 +45,7 @@ const ResouresBanner = () => {
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, amount: 0.2 }}
-          className="w-full md:w-[40%] my-8"
+          className="w-full md:max-w-[60%] lg:max-w-[40%] my-8"
         >
           <button className="bg-Secondary rounded-4xl w-full text-white p-2 cursor-pointer">
             Check your rate
@@ -61,7 +61,7 @@ const ResouresBanner = () => {
         viewport={{ once: true, amount: 0.2 }}
         src={ImageProvider.resoures1}
         alt="right image"
-        className="w-auto h-auto max-w-none object-cover"
+        className="w-full lg:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
         style={{ marginRight: 0 }}
       />
     </div>

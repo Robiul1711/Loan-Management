@@ -14,7 +14,7 @@ const ContactUs = () => {
     console.log(data);
   };
   return (
-    <div className="section-padding-x section-padding-y flex flex-col md:flex-row justify-between gap-10">
+    <div className="section-padding-x section-padding-y flex flex-col lg:flex-row justify-between gap-10">
       <ScrollRestoration />
       {/* Contact Info */}
       <div className="w-full md:w-[40%]">
