@@ -11,6 +11,8 @@ import man3 from "../../assets/images/man3.png";
 import resoures1 from "../../assets/images/resoures1.png";
 import resoures2 from "../../assets/images/resoures2.png";
 import tree from "../../assets/images/tree.png";
+import Fees from "../../assets/images/Fees.png";
+import Security from "../../assets/images/Security.png";
 
 export const ImageProvider = {
   check,
@@ -26,4 +28,6 @@ export const ImageProvider = {
   resoures1,
   resoures2,
   tree,
+  Fees,
+  Security,
 };
