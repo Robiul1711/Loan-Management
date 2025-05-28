@@ -3,6 +3,8 @@ import image from "../../../assets/images/authbanner.png";
 import icon from "../../../assets/images/mainicon.png";
 import google from "../../../assets/icon/google.png";
 import { Link, ScrollRestoration } from "react-router-dom";
+import { motion } from "framer-motion";
+import { SlideLeft } from "@/animation/animation";
 
 const Register = () => {
   return (
@@ -17,7 +19,13 @@ const Register = () => {
 
       {/* Overlay with form */}
       <div className="relative z-10 flex justify-center items-center w-full h-full">
-        <div className="bg-[#FFF] py-6 px-10 mx-2 rounded-lg max-w-2xl w-full shadow-lg h-full md:h-[1210px]">
+        <motion.div
+          variants={SlideLeft(0.2)}
+          initial="initial"
+          whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
+          className="bg-[#FFF] py-6 px-10 mx-2 rounded-lg max-w-2xl w-full shadow-lg h-full md:h-[1210px]"
+        >
           <div className="text-center">
             <Link to={"/"}>
               <img src={icon} alt="icon" className="mx-auto mb-2  mt-8" />
@@ -161,7 +169,7 @@ const Register = () => {
               </Link>
             </p>
           </form>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

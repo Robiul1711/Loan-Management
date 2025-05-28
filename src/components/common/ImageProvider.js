@@ -13,6 +13,9 @@ import resoures2 from "../../assets/images/resoures2.png";
 import tree from "../../assets/images/tree.png";
 import Fees from "../../assets/images/Fees.png";
 import Security from "../../assets/images/Security.png";
+import blog1 from "../../assets/images/blog1.png";
+import blog2 from "../../assets/images/blog2.png";
+import blog3 from "../../assets/images/blog3.png";
 
 export const ImageProvider = {
   check,
@@ -30,4 +33,7 @@ export const ImageProvider = {
   tree,
   Fees,
   Security,
+  blog1,
+  blog2,
+  blog3,
 };
