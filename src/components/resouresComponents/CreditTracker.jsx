@@ -1,0 +1,133 @@
+import React from "react";
+import { motion } from "framer-motion";
+import image from "../../assets/images/about.png";
+import {
+  SlideDown,
+  SlideLeft,
+  SlideRight,
+  SlideUp,
+} from "@/animation/animation";
+import Title from "../common/Title";
+
+const CreditTracker = () => {
+  return (
+    <div className="section-padding-x section-padding-y">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+        <motion.div
+          variants={SlideRight(0.2)}
+          initial="initial"
+          whileInView={"animate"}
+          viewport={{ once: true, amount: 0.2 }}
+          className="w-full md:w-[40%]"
+        >
+          <img src={image} alt="" />
+        </motion.div>
+        <div className="w-full md:w-[50%]">
+          <motion.button
+            variants={SlideDown(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
+            className="px-2.5 py-1.5 text-sm text-[#1F3C37] font-medium border-Secondary border rounded-2xl mb-1"
+          >
+            RipeCredit tracker guide
+          </motion.button>
+          <motion.div
+            variants={SlideLeft(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <Title level="title32" className="!text-[#1F3C37] my-3">
+              Grow Your Financial Strength with Every Payment
+            </Title>
+          </motion.div>
+          <motion.div
+            variants={SlideUp(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <Title level="title16">
+              The RipeCredit Tracker is our internal system to reward trust and
+              consistency. We don’t use credit bureaus. We track behavior that
+              matters:
+            </Title>
+          </motion.div>
+          <motion.div
+            variants={SlideLeft(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
+            className="my-6 !font-semibold"
+          >
+            <div className="flex items-start gap-x-3 mb-2">
+              <span className="text-xl leading-none text-[#7E7E7E]">•</span>
+              <Title level="title16" className="mb-0">
+                On-time Payments
+              </Title>
+            </div>
+            <div className="flex items-start gap-x-3 mb-2">
+              <span className="text-xl leading-none text-[#7E7E7E]">•</span>
+              <Title level="title16" className="mb-0">
+                Early Payoffs
+              </Title>
+            </div>
+            <div className="flex items-start gap-x-3 mb-2">
+              <span className="text-xl leading-none text-[#7E7E7E]">•</span>
+              <Title level="title16" className="mb-0">
+                Document Submission Quality
+              </Title>
+            </div>
+            <div className="flex items-start gap-x-3">
+              <span className="text-xl leading-none text-[#7E7E7E]">•</span>
+              <Title level="title16" className="mb-0">
+                Stable Income Patterns
+              </Title>
+            </div>
+          </motion.div>
+          <motion.div
+            variants={SlideUp(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <Title level="title16">
+              Each client starts as a RipeTwig. Track your growth in your client
+              portal. With consistent good actions, your twig becomes a RipeTree
+              — unlocking:
+            </Title>
+          </motion.div>
+          <motion.div
+            variants={SlideLeft(0.2)}
+            initial="initial"
+            whileInView={"animate"}
+            viewport={{ once: true, amount: 0.2 }}
+            className="my-6 !font-semibold"
+          >
+            <div className="flex items-start gap-x-3 mb-2">
+              <span className="text-xl leading-none text-[#7E7E7E]">•</span>
+              <Title level="title16" className="mb-0">
+                Priority funding for future loans
+              </Title>
+            </div>
+            <div className="flex items-start gap-x-3 mb-2">
+              <span className="text-xl leading-none text-[#7E7E7E]">•</span>
+              <Title level="title16" className="mb-0">
+                Lower service fees
+              </Title>
+            </div>
+            <div className="flex items-start gap-x-3 mb-2">
+              <span className="text-xl leading-none text-[#7E7E7E]">•</span>
+              <Title level="title16" className="mb-0">
+                Early access to new tools and rewards
+              </Title>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CreditTracker;

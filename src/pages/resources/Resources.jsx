@@ -1,3 +1,4 @@
+import CreditTracker from "@/components/resouresComponents/CreditTracker";
 import LoanCalculator from "@/components/resouresComponents/LoanCalculator";
 import ResouresBanner from "@/components/resouresComponents/ResouresBanner";
 import React from "react";
@@ -9,6 +10,7 @@ const Resources = () => {
       <ScrollRestoration />
       <ResouresBanner />
       <LoanCalculator />
+      <CreditTracker />
     </div>
   );
 };
