@@ -11,7 +11,7 @@ import Title from "../common/Title";
 
 const ResouresBanner = () => {
   return (
-    <div className="flex items-center justify-between w-full py-8">
+    <div className="flex items-center justify-between w-full py-12">
       {/* Left Image */}
       <motion.img
         variants={SlideRight(0.2)}
