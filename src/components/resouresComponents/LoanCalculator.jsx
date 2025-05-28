@@ -4,7 +4,6 @@ import {
   SlideDown,
   SlideLeft,
   SlideRight,
-  SlideUp,
 } from "@/animation/animation";
 import Title from "../common/Title";
 
