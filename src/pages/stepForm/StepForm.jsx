@@ -1,0 +1,29 @@
+import { SlideDown } from "@/animation/animation";
+import { ImageProvider } from "@/components/common/ImageProvider";
+import Question1 from "@/components/stepFormComponents/Question1";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import Question2 from "@/components/stepFormComponents/Question2";
+
+const StepForm = () => {
+  const [step, setStep] = useState(1);
+  return (
+    <div className="flex justify-between items-end">
+      <div className="w-full lg:w-[55%]">
+        {step === 1 && <Question1 onNext={() => setStep(2)} />}
+        {step === 2 && <Question2 />}
+      </div>
+
+      <motion.div
+        variants={SlideDown(0.2)}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, amount: 0.2 }}
+      >
+        <img src={ImageProvider.halftree} alt="" />
+      </motion.div>
+    </div>
+  );
+};
+
+export default StepForm;

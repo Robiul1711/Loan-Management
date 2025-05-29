@@ -5,6 +5,7 @@ import ContactUs from "@/pages/contactUs/ContactUs";
 import Home from "@/pages/home/Home";
 import Resources from "@/pages/resources/Resources";
 import StateLicensing from "@/pages/stateLicensing/StateLicensing";
+import StepForm from "@/pages/stepForm/StepForm";
 import Login from "@/shared/auth/login/Login";
 import Register from "@/shared/auth/register/Register";
 import { createBrowserRouter } from "react-router-dom";
@@ -44,6 +45,10 @@ const router = createBrowserRouter([
       {
         path: "/blog-details",
         element: <BlogDetails />,
+      },
+      {
+        path: "/step-form",
+        element: <StepForm />,
       },
     ],
   },

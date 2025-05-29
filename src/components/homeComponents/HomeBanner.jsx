@@ -8,6 +8,7 @@ import {
   SlideRight,
   SlideUp,
 } from "@/animation/animation";
+import { Link } from "react-router-dom";
 
 const HomeBanner = () => {
   return (
@@ -32,9 +33,11 @@ const HomeBanner = () => {
           viewport={{ once: true, amount: 0.2 }}
           className="max-w-[70%] md:max-w-[50%] lg:min-w-[40%] my-6 mx-auto lg:mx-0"
         >
-          <button className="bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
-            Check your rate
-          </button>
+          <Link to={"/step-form"}>
+            <button className="bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
+              Check your rate
+            </button>
+          </Link>
         </motion.div>
       </div>
 

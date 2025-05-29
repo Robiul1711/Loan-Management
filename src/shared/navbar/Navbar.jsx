@@ -52,35 +52,37 @@ const Navbar = () => {
 
         <div className="flex items-center gap-[150px]">
           {/* Desktop Navigation */}
-          <nav className="hidden lg:block">
-            <ul className="flex space-x-12  font-medium">
-              {navLinks.map((link, index) => {
-                const isActive = location.pathname === link.href;
-                return (
-                  <li key={index} className="group relative">
-                    <Link
-                      to={link.href}
-                      onClick={closeMobileMenu}
-                      className={`transition duration-300 ${
-                        isActive
-                          ? "text-[#823D06] font-bold"
-                          : "text-Light group-hover:text-[#823D06]"
-                      }`}
-                    >
-                      {link.name}
-                      <span
-                        className={`absolute left-0 -bottom-1 w-full h-0.5 bg-[#823D06] text-[#823D06] origin-left transition-transform duration-300 ${
+          {location.pathname !== "/step-form" && (
+            <nav className="hidden lg:block">
+              <ul className="flex space-x-12  font-medium">
+                {navLinks.map((link, index) => {
+                  const isActive = location.pathname === link.href;
+                  return (
+                    <li key={index} className="group relative">
+                      <Link
+                        to={link.href}
+                        onClick={closeMobileMenu}
+                        className={`transition duration-300 ${
                           isActive
-                            ? "scale-x-100 text-[#823D06]"
-                            : "scale-x-0 group-hover:scale-x-100 "
+                            ? "text-[#823D06] font-bold"
+                            : "text-Light group-hover:text-[#823D06]"
                         }`}
-                      />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+                      >
+                        {link.name}
+                        <span
+                          className={`absolute left-0 -bottom-1 w-full h-0.5 bg-[#823D06] text-[#823D06] origin-left transition-transform duration-300 ${
+                            isActive
+                              ? "scale-x-100 text-[#823D06]"
+                              : "scale-x-0 group-hover:scale-x-100 "
+                          }`}
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          )}
 
           {/* Contact Button */}
           <Link
