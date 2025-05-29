@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <div className="bg-Primary w-full section-padding-x section-padding-y h-full min-h-[570px]">
+    <div className="bg-Primary w-full section-padding-x pt-10 md:pt-[70px] pb-5 md:pb-10 ">
       {/* Top Section */}
       <div className="flex flex-col md:flex-row md:justify-between gap-10">
         {/* Left: Logo & Description */}
@@ -14,7 +14,7 @@ const Footer = () => {
             <img
               src={footer}
               alt="icon"
-              className="mb-4 text-white cursor-pointer"
+              className="mb-4 text-white cursor-pointer w-[60px] sm:w-[80px] md:w-[100px] lg:w-auto"
             />
           </Link>
 
@@ -84,12 +84,12 @@ const Footer = () => {
       </div>
 
       {/* Divider */}
-      <hr className="my-8 border-[#D5D5D5]/40" />
+      <hr className="lg:my-8 my-5 border-[#D5D5D5]/40" />
 
       {/* Bottom Section */}
-      <div className="flex flex-col mlg:flex-row justify-center lg:justify-between items-center gap-5 text-center">
+      <div className="flex flex-col md:flex-row justify-center lg:justify-between items-center gap-5 text-center">
         {/* Left Text */}
-        <div className="flex flex-col sm:flex-row flex-wrap items-center gap-4 text-[#D5D5D5] md:text-[16px]">
+        <div className="flex flex-col  sm:flex-row flex-wrap items-center gap-4 text-[#D5D5D5] md:text-[16px]">
           <p>© 2025 RipeTwig. All rights reserved.</p>
           <p className="underline cursor-pointer">Privacy Policy</p>
           <p className="underline cursor-pointer"> Terms of Service</p>
@@ -97,7 +97,7 @@ const Footer = () => {
         </div>
 
         {/* Right: Social Icons */}
-        <div className="flex items-center text-white gap-3 mr-32 cursor-pointer">
+        <div className="flex items-center mx-auto lg:mx-0 text-white lg:gap-3  cursor-pointer">
           <Instragram />
         </div>
       </div>
