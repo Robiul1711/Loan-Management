@@ -123,12 +123,12 @@ const Question3 = ({ onNext }) => {
         </div>
       </div>
       <div className="flex justify-between items-center gap-6 w-full">
-        <button className="text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer">
+        <button className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer">
           Previous
         </button>
         <button
           onClick={onNext}
-          className="text-lg font-semibold bg-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-white w-full cursor-pointer"
+          className="text-base md:text-lg font-semibold bg-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-white w-full cursor-pointer"
         >
           Next
         </button>
