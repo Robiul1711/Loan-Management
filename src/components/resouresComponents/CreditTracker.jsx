@@ -12,17 +12,17 @@ import Title from "../common/Title";
 const CreditTracker = () => {
   return (
     <div className="section-padding-x section-padding-y">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
         <motion.div
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
           viewport={{ once: true, amount: 0.2 }}
-          className="w-full md:w-[40%]"
+          className="w-full lg:w-[40%]"
         >
-          <img src={image} alt="" />
+          <img className="h-[390px] md:h-auto" src={image} alt="" />
         </motion.div>
-        <div className="w-full md:w-[50%]">
+        <div className="w-full lg:w-[50%]">
           <motion.button
             variants={SlideDown(0.2)}
             initial="initial"

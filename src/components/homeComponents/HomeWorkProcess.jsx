@@ -67,7 +67,7 @@ const HomeWorkProcess = () => {
             </div>
           </motion.div>
         </div>
-        <div className="flex flex-col md:flex-row justify-between items-center gap-5">
+        <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-5">
           <motion.div
             variants={SlideRight(0.2)}
             initial="initial"

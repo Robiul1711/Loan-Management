@@ -8,6 +8,7 @@ import {
   SlideUp,
 } from "@/animation/animation";
 import Title from "../common/Title";
+import { Link } from "react-router-dom";
 
 const ResouresBanner = () => {
   return (
@@ -20,7 +21,7 @@ const ResouresBanner = () => {
         viewport={{ once: true, amount: 0.2 }}
         src={ImageProvider.resoures2}
         alt="left image"
-        className="w-full lg:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
+        className="hidden md:block w-full lg:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
         style={{ marginLeft: 0 }}
       />
 
@@ -34,7 +35,7 @@ const ResouresBanner = () => {
         >
           <Title
             level="title48"
-            className="leading-14 md:leading-24 text-center"
+            className="leading-14 lg:leading-24 text-center"
           >
             Tools & Tips to Support Your Financial Journey
           </Title>
@@ -45,11 +46,13 @@ const ResouresBanner = () => {
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, amount: 0.2 }}
-          className="w-full md:max-w-[60%] lg:max-w-[40%] my-8"
+          className="min-w-[65%] lg:min-w-[35%] my-6 md:my-12 "
         >
-          <button className="bg-Secondary rounded-4xl w-full text-white p-2 cursor-pointer">
-            Check your rate
-          </button>
+          <Link to={"/step-form"}>
+            <button className="bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
+              Check your rate
+            </button>
+          </Link>
         </motion.div>
       </div>
 
@@ -61,7 +64,7 @@ const ResouresBanner = () => {
         viewport={{ once: true, amount: 0.2 }}
         src={ImageProvider.resoures1}
         alt="right image"
-        className="w-full lg:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
+        className="hidden md:block w-full lg:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
         style={{ marginRight: 0 }}
       />
     </div>

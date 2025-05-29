@@ -8,19 +8,20 @@ import {
   SlideRight,
   SlideUp,
 } from "@/animation/animation";
+import { Link } from "react-router-dom";
 
 const HomeBanner = () => {
   return (
-    <div className="flex flex-col lg:flex-row justify-between items-center gap-8 section-padding-x pt-12 md:pt-6">
+    <div className="flex flex-col lg:flex-row justify-between items-center gap-8 section-padding-x  md:pt-6">
       {/* Left Side */}
-      <div className="w-full lg:w-[45%] h-auto lg:h-[45vh]">
+      <div className="w-full lg:w-[45%] h-auto lg:h-[75vh] my-4 lg:my-0">
         <motion.div
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
           viewport={{ once: true, amount: 0.2 }}
         >
-          <Title level="title48" className="leading-14 md:leading-20">
+          <Title level="title48" className="leading-14 lg:leading-20">
             Get The Money You Need - Stress Free!
           </Title>
         </motion.div>
@@ -30,16 +31,18 @@ const HomeBanner = () => {
           initial="initial"
           whileInView={"animate"}
           viewport={{ once: true, amount: 0.2 }}
-          className="w-full sm:w-[80%] lg:w-[45%] my-6"
+          className="max-w-[70%] md:max-w-[50%] lg:min-w-[40%] my-6 mx-auto lg:mx-0"
         >
-          <button className="bg-Secondary rounded-4xl w-full text-white p-2 cursor-pointer">
-            Check your rate
-          </button>
+          <Link to={"/step-form"}>
+            <button className="bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
+              Check your rate
+            </button>
+          </Link>
         </motion.div>
       </div>
 
       {/* Right Side */}
-      <div className="w-full lg:flex-1 lg:relative mt-2 lg:mt-0">
+      <div className="hidden lg:block w-full lg:flex-1 lg:relative mt-2 lg:mt-0">
         <motion.img
           variants={SlideDown(0.2)}
           initial="initial"

@@ -8,6 +8,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ImageProvider } from "../common/ImageProvider";
 import Title from "../common/Title";
+import { Link } from "react-router-dom";
 
 const LicencsBanner = () => {
   return (
@@ -20,7 +21,7 @@ const LicencsBanner = () => {
         viewport={{ once: true, amount: 0.2 }}
         src={ImageProvider.resoures2}
         alt="left image"
-        className="w-full md:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
+        className="hidden md:block w-full md:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
       />
 
       {/* Center Text Section */}
@@ -41,11 +42,13 @@ const LicencsBanner = () => {
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, amount: 0.2 }}
-          className="w-full max-w-xs sm:max-w-sm md:max-w-sm my-6 md:my-8"
+          className="min-w-[65%] lg:min-w-[35%] my-6 md:my-12  mx-auto"
         >
-          <button className="bg-Secondary rounded-4xl w-full text-white px-4 py-3 cursor-pointer text-base md:text-lg">
-            Check your rate
-          </button>
+          <Link to={"/step-form"}>
+            <button className="bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer text-base md:text-lg">
+              Check your rate
+            </button>
+          </Link>
         </motion.div>
       </div>
 
@@ -57,7 +60,7 @@ const LicencsBanner = () => {
         viewport={{ once: true, amount: 0.2 }}
         src={ImageProvider.resoures1}
         alt="right image"
-        className="w-full md:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
+        className="hidden md:block w-full md:w-auto md:max-w-[200px] lg:max-w-[300px] object-cover"
       />
     </div>
   );

@@ -20,7 +20,7 @@ const HomeAboutUs = () => {
           viewport={{ once: true, amount: 0.2 }}
           className="w-full md:w-[40%]"
         >
-          <img src={image} alt="" />
+          <img className="h-[390px] md:h-auto" src={image} alt="image" />
         </motion.div>
         <div className="w-full md:w-[50%]">
           <motion.button

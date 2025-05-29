@@ -19,7 +19,7 @@ import blog3 from "../../assets/images/blog3.png";
 import licencs from "../../assets/images/licencs.png";
 import blogdetails1 from "../../assets/images/blogdetails1.png";
 import blogdetails2 from "../../assets/images/blogdetails2.png";
-
+import halftree from "../../assets/images/halftree.png";
 export const ImageProvider = {
   check,
   one,
@@ -42,4 +42,5 @@ export const ImageProvider = {
   licencs,
   blogdetails1,
   blogdetails2,
+  halftree,
 };

@@ -24,7 +24,7 @@ const PoliciePrivecy = () => {
               initial="initial"
               whileInView={"animate"}
               viewport={{ once: true, amount: 0.2 }}
-              className="text-Primary text-[44px] md:text-[56px] mb-6 font-semibold"
+              className="text-Primary text-[34px] md:text-[44px] lg:text-[56px] mb-6 font-semibold"
             >
               Fees & Policies
             </motion.h3>
@@ -111,7 +111,7 @@ const PoliciePrivecy = () => {
               initial="initial"
               whileInView={"animate"}
               viewport={{ once: true, amount: 0.2 }}
-              className="text-Primary text-[44px] md:text-[56px] mb-6 font-semibold"
+              className="text-Primary text-[34px] md:text-[44px] lg:text-[56px] mb-6 font-semibold"
             >
               Security & Privacy
             </motion.h3>

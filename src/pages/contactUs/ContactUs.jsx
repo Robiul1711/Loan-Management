@@ -102,7 +102,7 @@ const ContactUs = () => {
                 type="text"
                 id="firstName"
                 {...register("firstName", { required: true })}
-                className="px-6 py-5 border border-[#9292924D] rounded-lg w-full"
+                className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
               />
             </div>
             <div className="w-full">
@@ -116,7 +116,7 @@ const ContactUs = () => {
                 type="text"
                 id="lastName"
                 {...register("lastName", { required: true })}
-                className="px-6 py-5 border border-[#9292924D] rounded-lg w-full"
+                className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
               />
             </div>
           </motion.div>
@@ -139,7 +139,7 @@ const ContactUs = () => {
                 type="email"
                 id="email"
                 {...register("email", { required: true })}
-                className="px-6 py-5 border border-[#9292924D] rounded-lg w-full"
+                className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
               />
             </div>
             <div className="w-full">
@@ -153,7 +153,7 @@ const ContactUs = () => {
                 type="tel"
                 id="phone"
                 {...register("phone", { required: true })}
-                className="px-6 py-5 border border-[#9292924D] rounded-lg w-full"
+                className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
               />
             </div>
           </motion.div>
@@ -174,7 +174,7 @@ const ContactUs = () => {
               id="message"
               rows="4"
               {...register("message", { required: true })}
-              className="px-6 py-5 border border-[#9292924D] rounded-lg w-full"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
             ></textarea>
           </motion.div>
 
@@ -202,7 +202,7 @@ const ContactUs = () => {
             whileInView={"animate"}
             viewport={{ once: true, amount: 0.2 }}
             type="submit"
-            className="bg-Secondary text-white px-28 py-4 rounded-4xl mt-2 md:mt-12 cursor-pointer"
+            className="bg-Secondary text-white px-28 py-3 lg:py-4 rounded-4xl mt-2 md:mt-12 cursor-pointer"
           >
             Submit
           </motion.button>

@@ -244,3 +244,8 @@
   background-color: #1f3c37;
   opacity: 1;
 }
+/* date picker */
+.rdp-day_selected {
+  background-color: #3F6534 !important;
+  color: white !important;
+}
