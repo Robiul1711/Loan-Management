@@ -8,6 +8,7 @@ import { ScrollRestoration } from "react-router-dom";
 import Question3 from "@/components/stepFormComponents/Question3";
 import Question4 from "@/components/stepFormComponents/Question4";
 import Question5 from "@/components/stepFormComponents/Question5";
+import Question6 from "@/components/stepFormComponents/Question6";
 
 const StepForm = () => {
   const [step, setStep] = useState(1);
@@ -20,6 +21,7 @@ const StepForm = () => {
         {step === 3 && <Question3 onNext={() => setStep(4)} />}
         {step === 4 && <Question4 onNext={() => setStep(5)} />}
         {step === 5 && <Question5 onNext={() => setStep(6)} />}
+        {step === 6 && <Question6 onNext={() => setStep(7)} />}
       </div>
 
       <motion.div
