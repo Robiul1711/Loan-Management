@@ -1,63 +1,126 @@
-import React from 'react'
-import Title from '../common/Title'
-import principleLogo from '../../assets/images/pincipalLogo.png'
+import React from "react";
+import Title from "../common/Title";
+import principleLogo from "../../assets/images/pincipalLogo.png";
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
 const Data = [
   {
     id: 1,
     img: principleLogo,
-    title: 'Use Our Loan Calculator',
-    text: 'Choose between a $50 or $100 loan. Instantly see your fees, repayment schedule, and payment options.',
+    title: "Use Our Loan Calculator",
+    text: "Choose between a $50 or $100 loan. Instantly see your fees, repayment schedule, and payment options.",
   },
-    {
-        id: 2,
-        img: principleLogo,
-        title: 'Apply Online',
-        text: 'Fill out a modern, secure application with your basic info, income verification, and ID.',
-    },
-    {
-        id: 3,
-        img: principleLogo,
-        title: 'Choose Repayment Terms',
-        text: 'Select weekly or biweekly repayment. You have up to 3 pay cycles to repay in full. ',
-    },
-    {
-        id: 4,
-        img: principleLogo,
-        title: 'Get Approved & Funded ',
-        text: 'If approved, funds are sent quickly via your chosen method (ACH, instant transfer, etc.',
-    },
-    {
-        id: 5,
-        img: principleLogo,
-        title: 'Track Your Loan',
-        text: 'Log into your portal to view loan status, payment due dates, and access your RipeCredit Tracker.',
-    },
+  {
+    id: 2,
+    img: principleLogo,
+    title: "Apply Online",
+    text: "Fill out a modern, secure application with your basic info, income verification, and ID.",
+  },
+  {
+    id: 3,
+    img: principleLogo,
+    title: "Choose Repayment Terms",
+    text: "Select weekly or biweekly repayment. You have up to 3 pay cycles to repay in full.",
+  },
+  {
+    id: 4,
+    img: principleLogo,
+    title: "Get Approved & Funded",
+    text: "If approved, funds are sent quickly via your chosen method (ACH, instant transfer, etc.",
+  },
+  {
+    id: 5,
+    img: principleLogo,
+    title: "Track Your Loan",
+    text: "Log into your portal to view loan status, payment due dates, and access your RipeCredit Tracker.",
+  },
+];
 
-]
-const Principles = () => {
-  return (
-    <div className='py-28 section-padding-x'>
-      <div className='flex flex-col items-center gap-4'>
-        <p className='text-Primary px-5 py-2.5 rounded-full border '>How it works</p>
-        <Title level='title56' className=" w-full text-center">
-          The Principles That Guide Us</Title>
-          <Title level='title18' className="text-[#7E7E7E] max-w-[850px] w-full text-center">At RipeTwig, we’ve made it simple to get the support you need — no hidden terms, no complicated processes. We never charge interest. You only pay a transparent fee.</Title>
-      </div>
-<div className='flex flex-wrap justify-center gap-6 mt-10'>
-    {
-        Data.map((item) => (
-            <div key={item.id} className='p-6 bg-[#F0F6EE] rounded-2xl flex flex-col items-center justify-center gap-4 '>
-<img src={item.img} alt="" className='size-18 p-4 border rounded-full bg-white' />
-<Title level='title24' className='text-center'>{item.title}</Title>
-<Title level='title18' className='text-center text-[#7E7E7E] max-w-[448px]'>{item.text}</Title>
-      </div>
-        ))
+const cardVariants = {
+  offscreen: {
+    y: 50,
+    opacity: 0
+  },
+  onscreen: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      type: "spring",
+      bounce: 0.4,
+      duration: 0.8
     }
-</div>
+  }
+};
 
+const Principles = () => {
+  const [ref, inView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  });
+
+  return (
+    <div className="py-16 md:py-28 section-padding-x" ref={ref}>
+      <motion.div 
+        initial="offscreen"
+        animate={inView ? "onscreen" : "offscreen"}
+        transition={{ staggerChildren: 0.1 }}
+        className="flex flex-col items-center gap-4"
+      >
+        <motion.p 
+          variants={cardVariants}
+          className="text-Primary px-5 py-2.5 rounded-full border"
+        >
+          How it works
+        </motion.p>
+        
+        <motion.div variants={cardVariants}>
+          <Title level="title56" className="w-full text-center">
+            The Principles That Guide Us
+          </Title>
+        </motion.div>
+        
+        <motion.div variants={cardVariants}>
+          <Title
+            level="title18"
+            className="text-[#7E7E7E] max-w-[850px] w-full text-center"
+          >
+            At RipeTwig, we've made it simple to get the support you need — no
+            hidden terms, no complicated processes. We never charge interest. You
+            only pay a transparent fee.
+          </Title>
+        </motion.div>
+      </motion.div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-6 mt-10">
+        {Data.map((item, index) => (
+          <motion.div
+            key={item.id}
+            variants={cardVariants}
+            custom={index}
+            className="p-6 bg-[#F0F6EE] rounded-2xl flex flex-col items-center justify-center gap-4 hover:shadow-lg hover:shadow-[#3F653460] transition-shadow duration-300"
+          >
+            <div className="size-18 p-4 border rounded-full bg-white">
+              <img
+                src={item.img}
+                alt={item.title}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <Title level="title24" className="text-center">
+              {item.title}
+            </Title>
+            <Title
+              level="title18"
+              className="text-center text-[#7E7E7E] max-w-[448px]"
+            >
+              {item.text}
+            </Title>
+          </motion.div>
+        ))}
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Principles
+export default Principles;
