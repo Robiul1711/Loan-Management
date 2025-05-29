@@ -58,7 +58,9 @@ const PaymentCard = () => {
             <p className="my-2 pt-6 text-Primary">For</p>
             <p className="text-Primary text-lg font-medium leading-tight">
               $50 Loan /
-              <span className="ml-2 text-[40px] font-bold">$72 Total</span>
+              <span className="ml-2 text-[28px] md:text-[40px] font-bold">
+                $72 Total
+              </span>
             </p>
             <hr className="my-3 border-Primary" />
             <div className="flex items-start gap-x-3 mt-6 mb-3">
@@ -83,7 +85,7 @@ const PaymentCard = () => {
               </Title>
             </div>
           </div>
-          <button className="mt-6 bg-Secondary rounded-4xl w-full text-white p-2 cursor-pointer">
+          <button className="mt-6 bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
             Get Started
           </button>
         </motion.div>
@@ -103,7 +105,9 @@ const PaymentCard = () => {
             <p className="my-2 pt-6 text-Primary">For</p>
             <p className="text-Primary text-lg font-medium leading-tight">
               $100 Loan /
-              <span className="ml-2 text-[40px] font-bold">$145 Total</span>
+              <span className="ml-2 text-[28px] md:text-[40px] font-bold">
+                $145 Total
+              </span>
             </p>
             <hr className="my-3 border-Primary" />
             <div className="flex items-start gap-x-3 mt-6 mb-3">
@@ -128,7 +132,7 @@ const PaymentCard = () => {
               </Title>
             </div>
           </div>
-          <button className="mt-6 bg-Secondary rounded-4xl w-full text-white p-2 cursor-pointer">
+          <button className="mt-6 bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
             Get Started
           </button>
         </motion.div>
