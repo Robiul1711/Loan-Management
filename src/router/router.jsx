@@ -1,5 +1,11 @@
+import Dashbaord from "@/components/admin/Dashbaord";
+import History from "@/components/admin/History";
+import LoanManagementTools from "@/components/admin/LoanManagementTools";
+import RipCreaditTracker from "@/components/admin/RipCreaditTracker";
+import RipCreditWorks from "@/components/admin/RipCreditWorks";
+import Support from "@/components/admin/Support";
 import BlogDetails from "@/components/resouresComponents/BlogDetails";
-import SuccessfulNotification from "@/components/stepFormComponents/SuccessfulNotification";
+import AdminLayout from "@/layout/AdminLayout";
 import Layout from "@/layout/Layout";
 import About from "@/pages/about/About";
 import ContactUs from "@/pages/contactUs/ContactUs";
@@ -55,6 +61,45 @@ const router = createBrowserRouter([
         path: "/success",
         element: <SuccessfulNotification />,
       },
+    ],
+  },
+
+  // for admin
+
+  {
+    path: "/dashboard",
+    element: (
+   
+        <AdminLayout/>
+
+    ),
+    children: [
+      {
+        path: "/dashboard",
+        element: <Dashbaord />,
+      },
+      {
+        path: "/dashboard/ripeCredit-Tracker",
+        element: <RipCreaditTracker />,
+      },
+      {
+        path: "/dashboard/history",
+        element: <History />,
+      },
+      {
+        path: "/dashboard/loan-management-tools",
+        element: <LoanManagementTools />,
+      },
+      {
+        path: "/dashboard/support",
+        element: <Support />,
+      },
+      {
+        path: "/dashboard/how-ripecredit-works",
+        element: <RipCreditWorks />,
+      },
+
+    
     ],
   },
 ]);
