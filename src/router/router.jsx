@@ -1,4 +1,5 @@
 import BlogDetails from "@/components/resouresComponents/BlogDetails";
+import SuccessfulNotification from "@/components/stepFormComponents/SuccessfulNotification";
 import Layout from "@/layout/Layout";
 import About from "@/pages/about/About";
 import ContactUs from "@/pages/contactUs/ContactUs";
@@ -49,6 +50,10 @@ const router = createBrowserRouter([
       {
         path: "/step-form",
         element: <StepForm />,
+      },
+      {
+        path: "/success",
+        element: <SuccessfulNotification />,
       },
     ],
   },
