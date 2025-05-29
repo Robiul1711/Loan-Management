@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { SlideDown, SlideLeft, SlideRight } from "@/animation/animation";
+import {
+  SlideDown,
+  SlideLeft,
+  SlideRight,
+  SlideUp,
+} from "@/animation/animation";
 import Title from "../common/Title";
 import { Calendar } from "@/components/ui/calendar";
 import { Check, DownDrop, UpDrop } from "../common/icon";
@@ -122,7 +127,13 @@ const Question3 = ({ onNext }) => {
           <p>$24 payment</p>
         </div>
       </div>
-      <div className="flex justify-between items-center gap-6 w-full">
+      <motion.div
+        variants={SlideUp(0.2)}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, amount: 0.2 }}
+        className="flex justify-between items-center gap-6 w-full"
+      >
         <button className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer">
           Previous
         </button>
@@ -132,7 +143,7 @@ const Question3 = ({ onNext }) => {
         >
           Next
         </button>
-      </div>
+      </motion.div>
     </div>
   );
 };

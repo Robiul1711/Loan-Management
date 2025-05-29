@@ -57,6 +57,10 @@ const router = createBrowserRouter([
         path: "/step-form",
         element: <StepForm />,
       },
+      {
+        path: "/success",
+        element: <SuccessfulNotification />,
+      },
     ],
   },
 
