@@ -387,3 +387,36 @@ export const Check = (props) => {
     </svg>
   );
 };
+export const DownDrop = (props) => {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="6" viewBox="0 0 12 6" fill="none" {...props}>
+  <mask id="path-1-inside-1_29958_3156" fill="white">
+    <path d="M0 0H12V6H0V0Z"/>
+  </mask>
+  <g clip-path="url(#paint0_diamond_29958_3156_clip_path)" data-figma-skip-parse="true" mask="url(#path-1-inside-1_29958_3156)"><g transform="matrix(0.006 0 0 0.006 6 0)"><rect x="0" y="0" width="1800" height="1800" fill="url(#paint0_diamond_29958_3156)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1800" height="1800" transform="scale(1 -1)" fill="url(#paint0_diamond_29958_3156)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1800" height="1800" transform="scale(-1 1)" fill="url(#paint0_diamond_29958_3156)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1800" height="1800" transform="scale(-1)" fill="url(#paint0_diamond_29958_3156)" opacity="1" shape-rendering="crispEdges"/></g></g><path d="M0 0V-4.8H-4.8V0H0ZM12 0H16.8V-4.8H12V0ZM12 6V10.8H16.8V6H12ZM0 6H-4.8V10.8H0V6ZM0 0V4.8H12V0V-4.8H0V0ZM12 0H7.2V6H12H16.8V0H12ZM12 6V1.2H0V6V10.8H12V6ZM0 6H4.8V0H0H-4.8V6H0Z" data-figma-gradient-fill="{&quot;type&quot;:&quot;GRADIENT_DIAMOND&quot;,&quot;stops&quot;:[{&quot;color&quot;:{&quot;r&quot;:0.49411764740943909,&quot;g&quot;:0.49411764740943909,&quot;b&quot;:0.49411764740943909,&quot;a&quot;:1.0},&quot;position&quot;:0.99999988079071045},{&quot;color&quot;:{&quot;r&quot;:0.44705882668495178,&quot;g&quot;:0.43529412150382996,&quot;b&quot;:0.43529412150382996,&quot;a&quot;:0.0},&quot;position&quot;:1.0}],&quot;stopsVar&quot;:[{&quot;color&quot;:{&quot;r&quot;:0.49411764740943909,&quot;g&quot;:0.49411764740943909,&quot;b&quot;:0.49411764740943909,&quot;a&quot;:1.0},&quot;position&quot;:0.99999988079071045},{&quot;color&quot;:{&quot;r&quot;:0.44705882668495178,&quot;g&quot;:0.43529412150382996,&quot;b&quot;:0.43529412150382996,&quot;a&quot;:0.0},&quot;position&quot;:1.0}],&quot;transform&quot;:{&quot;m00&quot;:12.0,&quot;m01&quot;:0.0,&quot;m02&quot;:0.0,&quot;m10&quot;:0.0,&quot;m11&quot;:12.0,&quot;m12&quot;:-6.0},&quot;opacity&quot;:1.0,&quot;blendMode&quot;:&quot;NORMAL&quot;,&quot;visible&quot;:true}" mask="url(#path-1-inside-1_29958_3156)"/>
+  <defs>
+    <clipPath id="paint0_diamond_29958_3156_clip_path"><path d="M0 0V-4.8H-4.8V0H0ZM12 0H16.8V-4.8H12V0ZM12 6V10.8H16.8V6H12ZM0 6H-4.8V10.8H0V6ZM0 0V4.8H12V0V-4.8H0V0ZM12 0H7.2V6H12H16.8V0H12ZM12 6V1.2H0V6V10.8H12V6ZM0 6H4.8V0H0H-4.8V6H0Z" mask="url(#path-1-inside-1_29958_3156)"/></clipPath><linearGradient id="paint0_diamond_29958_3156" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="1" stop-color="#7E7E7E"/>
+      <stop offset="1" stop-color="#726F6F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
+  );
+};
+export const UpDrop = (props) => {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="6" viewBox="0 0 12 6" fill="none" {...props}>
+  <mask id="path-1-inside-1_29958_3156" fill="white">
+    <path d="M0 0H12V6H0V0Z"/>
+  </mask>
+  <g clip-path="url(#paint0_diamond_29958_3156_clip_path)" data-figma-skip-parse="true" mask="url(#path-1-inside-1_29958_3156)"><g transform="matrix(0.006 0 0 0.006 6 0)"><rect x="0" y="0" width="1800" height="1800" fill="url(#paint0_diamond_29958_3156)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1800" height="1800" transform="scale(1 -1)" fill="url(#paint0_diamond_29958_3156)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1800" height="1800" transform="scale(-1 1)" fill="url(#paint0_diamond_29958_3156)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1800" height="1800" transform="scale(-1)" fill="url(#paint0_diamond_29958_3156)" opacity="1" shape-rendering="crispEdges"/></g></g><path d="M0 0V-4.8H-4.8V0H0ZM12 0H16.8V-4.8H12V0ZM12 6V10.8H16.8V6H12ZM0 6H-4.8V10.8H0V6ZM0 0V4.8H12V0V-4.8H0V0ZM12 0H7.2V6H12H16.8V0H12ZM12 6V1.2H0V6V10.8H12V6ZM0 6H4.8V0H0H-4.8V6H0Z" data-figma-gradient-fill="{&quot;type&quot;:&quot;GRADIENT_DIAMOND&quot;,&quot;stops&quot;:[{&quot;color&quot;:{&quot;r&quot;:0.49411764740943909,&quot;g&quot;:0.49411764740943909,&quot;b&quot;:0.49411764740943909,&quot;a&quot;:1.0},&quot;position&quot;:0.99999988079071045},{&quot;color&quot;:{&quot;r&quot;:0.44705882668495178,&quot;g&quot;:0.43529412150382996,&quot;b&quot;:0.43529412150382996,&quot;a&quot;:0.0},&quot;position&quot;:1.0}],&quot;stopsVar&quot;:[{&quot;color&quot;:{&quot;r&quot;:0.49411764740943909,&quot;g&quot;:0.49411764740943909,&quot;b&quot;:0.49411764740943909,&quot;a&quot;:1.0},&quot;position&quot;:0.99999988079071045},{&quot;color&quot;:{&quot;r&quot;:0.44705882668495178,&quot;g&quot;:0.43529412150382996,&quot;b&quot;:0.43529412150382996,&quot;a&quot;:0.0},&quot;position&quot;:1.0}],&quot;transform&quot;:{&quot;m00&quot;:12.0,&quot;m01&quot;:0.0,&quot;m02&quot;:0.0,&quot;m10&quot;:0.0,&quot;m11&quot;:12.0,&quot;m12&quot;:-6.0},&quot;opacity&quot;:1.0,&quot;blendMode&quot;:&quot;NORMAL&quot;,&quot;visible&quot;:true}" mask="url(#path-1-inside-1_29958_3156)"/>
+  <defs>
+    <clipPath id="paint0_diamond_29958_3156_clip_path"><path d="M0 0V-4.8H-4.8V0H0ZM12 0H16.8V-4.8H12V0ZM12 6V10.8H16.8V6H12ZM0 6H-4.8V10.8H0V6ZM0 0V4.8H12V0V-4.8H0V0ZM12 0H7.2V6H12H16.8V0H12ZM12 6V1.2H0V6V10.8H12V6ZM0 6H4.8V0H0H-4.8V6H0Z" mask="url(#path-1-inside-1_29958_3156)"/></clipPath><linearGradient id="paint0_diamond_29958_3156" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="1" stop-color="#7E7E7E"/>
+      <stop offset="1" stop-color="#726F6F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
+  );
+};
+
