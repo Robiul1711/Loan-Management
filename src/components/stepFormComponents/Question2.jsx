@@ -9,8 +9,9 @@ import {
 import { Check } from "../common/icon";
 import Title from "../common/Title";
 
-const Question2 = () => {
+const Question2 = ({ onNext }) => {
   const [isLeft, setIsLeft] = useState(true);
+  const progress = 60;
   return (
     <div className="section-padding-x section-padding-y">
       <motion.p
@@ -39,7 +40,7 @@ const Question2 = () => {
         initial="initial"
         whileInView="animate"
         viewport={{ once: true, amount: 0.2 }}
-        className="px-[24px] py-[22px] border border-[#929292] rounded-lg my-6 flex justify-between items-center"
+        className="px-[16px] md:px-[24px] py-[18px] md:py-[22px] border border-[#9292924D] rounded-lg my-6 flex justify-between items-center"
       >
         {/* Left Text */}
         <p
@@ -73,15 +74,6 @@ const Question2 = () => {
           $100
         </p>
       </motion.div>
-      <motion.button
-        variants={SlideUp(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="text-lg font-semibold bg-Secondary px-2 py-2 md:py-5 rounded-4xl text-white w-full my-6 lg:mt-12 cursor-pointer"
-      >
-        Next
-      </motion.button>
       <motion.div
         variants={SlideRight(0.2)}
         initial="initial"
@@ -115,10 +107,67 @@ const Question2 = () => {
         </div>
       </motion.div>
 
-      <div className="border border-[#929292] p-8 rounded-xl my-6">
-        <p className="text-lg text-[#1F3C3799] py-2">payment Amount</p>
-        <Title level="title44">$679</Title>
-      </div>
+      <motion.div
+        variants={SlideLeft(0.2)}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, amount: 0.2 }}
+        className="border border-[#9292924D] p-8 rounded-xl  mt-16"
+      >
+        <p className="text-lg text-[#1F3C3799] py-2 text-center">
+          payment Amount
+        </p>
+        <Title level="title44" className="text-center">
+          $679
+        </Title>
+        {/* Progress Bar */}
+        <div className="w-full h-4 mt-6 bg-[#E9E9E9] rounded-full relative">
+          {/* Filled Progress */}
+          <div
+            className="h-full bg-Secondary transition-all duration-500 rounded-full"
+            style={{ width: `${progress}%` }}
+          />
+
+          {/* End Ball */}
+          <div
+            className="absolute -top-1 w-6 h-6  border-2 border-white  bg-Secondary rounded-full shadow-md transition-all duration-500 z-10"
+            style={{ left: `calc(${progress}% - 16px)` }}
+          />
+        </div>
+
+        <p className="text-[#1F3C3799] text-lg my-6">15 days remaining</p>
+        <div className="text-Primary text-lg mt-4 space-y-2">
+          <div className="flex justify-between items-center">
+            <p>Origination fee</p>
+            <p>$10</p>
+          </div>
+          <div className="flex justify-between items-center">
+            <p>Service fee</p>
+            <p>$12</p>
+          </div>
+          <hr className="my-4" />
+
+          <div className="flex justify-between items-center font-semibold">
+            <p>Total fees:</p>
+            <p>$22</p>
+          </div>
+          <div className="flex justify-between items-center">
+            <p>Original amount</p>
+            <p>$55</p>
+          </div>
+          <hr className="my-4" />
+          <div className="flex justify-between items-center font-semibold">
+            <p>Total payment:</p>
+            <p>$10</p>
+          </div>
+          <button
+            onClick={onNext}
+            className="text-lg font-semibold bg-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-white w-full cursor-pointer"
+          >
+            Next
+          </button>
+        </div>
+      </motion.div>
     </div>
   );
 };

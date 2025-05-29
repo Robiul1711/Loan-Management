@@ -39,7 +39,7 @@ const Question1 = ({ onNext }) => {
         initial="initial"
         whileInView="animate"
         viewport={{ once: true, amount: 0.2 }}
-        className="px-[24px] py-[22px] border border-[#929292] rounded-lg my-6 flex justify-between items-center"
+        className="px-[16px] md:px-[24px] py-[18px] md:py-[22px] border border-[#9292924D] rounded-lg my-6 flex justify-between items-center"
       >
         {/* Left Text */}
         <p
