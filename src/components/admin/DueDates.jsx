@@ -1,0 +1,107 @@
+
+import React, { useState } from "react";
+import { Radio, Table } from "antd";
+
+// Define columns with conditional status rendering
+const columns = [
+  {
+    title: "Type",
+    dataIndex: "name",
+    render: (text) => <a>{text}</a>,
+  },
+  {
+    title: "Amount",
+    dataIndex: "amount",
+  },
+  {
+    title: "Loans Issue Date",
+    dataIndex: "loanissuedate",
+  },
+  {
+    title: "Payment Close Date",
+    dataIndex: "status",
+  },
+  {
+    dataIndex: "view",
+    render: (text) => (
+      <span className="underline text-lg cursor-pointer hover:text-blue-800 transition">
+        {text}
+      </span>
+    ),
+  },
+];
+
+// Sample table data
+const data = [
+  {
+    key: "1",
+    name: "John Brown",
+    amount: 32,
+    loanissuedate: "12-09-25",
+    status: "12-09-25",
+      view: "view",
+  },
+  {
+    key: "2",
+    name: "Jim Green",
+    amount: 42,
+    loanissuedate: "12-09-25",
+    status: "12-09-25",
+      view: "view",
+  },
+  {
+    key: "3",
+    name: "Joe Black",
+    amount: 32,
+    loanissuedate: "12-09-25",
+    status: "12-09-25",
+      view: "view",
+  },
+  {
+    key: "4",
+    name: "Disabled User",
+    amount: 99,
+    loanissuedate: "12-09-25",
+    status: "12-09-25",
+    view: "view",
+  },
+];
+
+// Row selection config
+const rowSelection = {
+  onChange: (selectedRowKeys, selectedRows) => {
+    console.log(
+      `selectedRowKeys: ${selectedRowKeys}`,
+      "selectedRows: ",
+      selectedRows
+    );
+  },
+};
+
+const DueDates = () => {
+  const [selectionType, setSelectionType] = useState("checkbox");
+
+  return (
+    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm">
+      <div className="">
+        <p className="text-lg text-Primary font-bold">Due Dates</p>
+        <Radio.Group
+          onChange={(e) => setSelectionType(e.target.value)}
+          value={selectionType}
+          className="mt-2"
+        >
+   
+        </Radio.Group>
+      </div>
+
+      <Table
+        rowSelection={Object.assign({ type: selectionType }, rowSelection)}
+        columns={columns}
+        dataSource={data}
+        pagination={false}
+      />
+    </div>
+  );
+};
+
+export default DueDates;

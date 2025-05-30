@@ -249,3 +249,66 @@
   background-color: #3F6534 !important;
   color: white !important;
 }
+:where(.css-dev-only-do-not-override-5uvb3z).ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #3F6534 !important;
+  border-color: #3F6534 !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-checkbox-indeterminate .ant-checkbox-inner:after
+{
+  background-color: #3F6534 !important;
+}
+
+:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper .ant-table-thead >tr>th {
+  background-color: #BCDDB0 !important;
+  color: #3F6534 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper table{
+  border: 1px solid #BCDDB0 !important;
+  border-radius: 12px !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z) a{
+  color: #3F6534 !important;
+}
+.ant-table-tbody{
+  font-size: 18px !important;
+  color: #3F6534 !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper .ant-table-pagination{
+  display: none !important;
+}
+
+
+:where(.css-dev-only-do-not-override-5uvb3z).ant-select-single:not(.ant-select-customize-input) .ant-select-selector{
+  padding: 0 24px !important;
+  border-radius: 12px !important;
+  /* border: 1px solid #BCDDB0 !important; */
+  color: #3F6534 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+
+}
+
+
+/* step bar */
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps .ant-steps-item-finish .ant-steps-item-icon >.ant-steps-icon .ant-steps-icon-dot{
+  background-color: #3F6534 !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps .ant-steps-item-process .ant-steps-item-icon >.ant-steps-icon .ant-steps-icon-dot{
+  background-color: #3F6534 !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps .ant-steps-item-finish>.ant-steps-item-container>.ant-steps-item-tail::after{
+  background-color: #3F6534 !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps .ant-steps-item-process>.ant-steps-item-container>.ant-steps-item-tail::after{
+  background-color: #3F6534 !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps.ant-steps-dot .ant-steps-item-tail{
+  top: 7.5px !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps.ant-steps-dot .ant-steps-item-icon .ant-steps-icon-dot{
+  height: 200% !important;
+  width: 200% !important;
+
+}
