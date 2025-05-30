@@ -1,9 +1,83 @@
-import React from 'react'
-
+import React from "react";
+import Title from "../common/Title";
+import { GoArrowUpRight } from "react-icons/go";
+import { DollarIcon, Schedule, Warning } from "../common/adminIcon/DashboardIcons";
+import LoanStatus from "../dashboard_components/LoanStatus";
+import UpcomingDates from "../dashboard_components/UpcomingDates";
+import HistoryOfPastLoans from "../dashboard_components/HistoryOfPastLoans";
+import { Link } from "react-router-dom";
+const data = [
+  {
+    title: "Total loan balance",
+    count: "$1500",
+    loan: "",
+    date: "12% increase from last month",
+    icon: <DollarIcon />,
+ 
+  },
+  {
+    title: "Repayment schedule",
+    count: "12.20.25",
+    loan: "for gas loan",
+    date: "Same date",
+           icon: <Schedule />,
+  },
+  {
+    title: "Payment due date",
+    count: "05.20.25",
+    loan: "for family loan",
+    date: "Same date",
+        icon: <Warning />,
+  },
+];
 const Dashbaord = () => {
   return (
-    <div className='text-black'>Dashbaord</div>
-  )
-}
+    <div className="text-Primary">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-[32px] font-bold">Dashboard</h1>
+          <p>Welcome back.</p>
+        </div>
+<Link to={"/dashboard/request-a-loan"}  className="relative overflow-hidden group bg-transparent text-lg font-semibold border-2 border-Primary rounded-full px-8 py-4 h-[60px] w-xs cursor-pointer  hover:bg-Secondary/10   inline-flex items-center justify-center">
+  <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-[-100%] whitespace-nowrap">
+    + Request a new loan
+  </span>
+  <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 translate-y-full group-hover:translate-y-0 whitespace-nowrap">
+    + Request a new loan
+  </span>
+</Link>
 
-export default Dashbaord
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+        {
+          data.map((item, index) => {
+            return (
+                   <div key={index} className="p-6 bg-[#BCDDB0] rounded-2xl relative overflow-hidden">
+        <p className="text-lg">{item.title}</p>
+        <div className="flex items-baseline gap-1 mt-2.5">
+          <h1 className="text-[32px] font-bold">{item.count}</h1>
+          <Title level="title12">{item.loan}</Title>
+        </div>
+        <div className="flex items-center justify-between mt-16">
+          <p className="text-sm flex items-center gap-1 ">
+            <GoArrowUpRight /> {item.date}
+          </p>
+        </div>
+        <div className="absolute -bottom-4 -right-4 size-28 aspect-square rounded-full bg-Primary flex justify-center items-center text-center">
+          {item.icon}
+        </div>
+      </div>
+            );
+          })
+        }
+      </div>
+        <div className="my-8 gap-4 flex items-center w-full justify-between rounded-2xl">
+          <LoanStatus />
+          <UpcomingDates />
+        </div>
+        <HistoryOfPastLoans />
+    </div>
+  );
+};
+
+export default Dashbaord;

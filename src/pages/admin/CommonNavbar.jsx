@@ -2,17 +2,19 @@ import {
   AvatarIcon,
   NotificationIcon,
 } from "@/components/common/adminIcon/CustomIcon";
-import React from "react";
+import React, { use } from "react";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button"; // Assuming you're using shadcn/ui
+import { MdArrowForwardIos } from "react-icons/md";
 
 const CommonNavbar = ({ open, setOpen }) => {
+  const {pathname} = useLocation();
   return (
     <div className="flex items-center gap-5 justify-between w-full">
       <div className="flex items-center gap-4">
@@ -22,8 +24,13 @@ const CommonNavbar = ({ open, setOpen }) => {
         >
           <GiHamburgerMenu color="black" size={26} />
         </span>
+<div className="flex items-center gap-4">
+        <Link to={`/dashboard`} className="text-[#1F3C37] text-[24px] font-semibold">Dashboard</Link>
+        {pathname === "/dashboard/request-a-loan" && <MdArrowForwardIos className="text-[#1F3C37]"/>}
+     {pathname === "/dashboard/request-a-loan" && <p className="text-[#1F3C37] text-[24px] font-semibold">Request a new loan</p>}
+        
 
-        <p className="text-[#1F3C37] text-[24px] font-semibold">Dashboard</p>
+</div>
       </div>
 
       <div className="flex items-start md:gap-4 gap-2">

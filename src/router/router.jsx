@@ -4,7 +4,10 @@ import LoanManagementTools from "@/components/admin/LoanManagementTools";
 import RipCreaditTracker from "@/components/admin/RipCreaditTracker";
 import RipCreditWorks from "@/components/admin/RipCreditWorks";
 import Support from "@/components/admin/Support";
+import LoanDetails from "@/components/dashboard_components/LoanDetails";
+import RequestALoan from "@/components/dashboard_components/RequestALoan";
 import BlogDetails from "@/components/resouresComponents/BlogDetails";
+import SuccessfulNotification from "@/components/stepFormComponents/SuccessfulNotification";
 import AdminLayout from "@/layout/AdminLayout";
 import Layout from "@/layout/Layout";
 import About from "@/pages/about/About";
@@ -79,12 +82,20 @@ const router = createBrowserRouter([
         element: <Dashbaord />,
       },
       {
+        path: "/dashboard/request-a-loan",
+        element: <RequestALoan />,
+      },
+      {
         path: "/dashboard/ripeCredit-Tracker",
         element: <RipCreaditTracker />,
       },
       {
         path: "/dashboard/history",
         element: <History />,
+      },
+      {
+        path: "/dashboard/loan-details",
+        element: <LoanDetails />,
       },
       {
         path: "/dashboard/loan-management-tools",

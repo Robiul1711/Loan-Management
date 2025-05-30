@@ -21,6 +21,7 @@ const AdminLayout = () => {
       icon: <DashboardIcon />,
       text: "Dashboard",
       path: "/dashboard",
+      extra_path:"/dashboard/request-a-loan",
       sublink: false,
     },
     {
@@ -36,6 +37,7 @@ const AdminLayout = () => {
       text: "History",
       path: "/dashboard/history",
       sublink: false,
+        extra_path:"/dashboard/loan-details",
     },
     {
       id: 4,
