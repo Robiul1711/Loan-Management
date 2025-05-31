@@ -16,7 +16,7 @@ import { FaAngleDown } from "react-icons/fa6";
 const CommonNavbar = ({ open, setOpen }) => {
   const { pathname } = useLocation();
   return (
-    <div className="flex items-center gap-5 justify-between w-full py-6 px-0 sm:px-6 sm:bg-[#F9FCF8] rounded-2xl">
+    <div className="flex items-center gap-5 justify-between w-full py-3 md:py-6 px-0 sm:px-6 sm:bg-[#F9FCF8] rounded-2xl">
       <div className="flex items-center gap-4">
         <span
           onClick={() => setOpen(!open)}
