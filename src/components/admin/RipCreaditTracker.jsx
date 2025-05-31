@@ -79,15 +79,14 @@ const RipCreaditTracker = () => {
         <Button
           onClick={prev}
           disabled={current === 0}
-          className="border-Primary text-Primary"
+          className="border-Primary text-Primary w-[100px] !bg-transparent !border !border-solid !shadow-none"
         >
           Previous
         </Button>
         <Button
-          type="primary"
           onClick={next}
           disabled={current === stageLabels.length - 1}
-          className="bg-Primary border-none"
+          className="!bg-Secondary w-[100px] !border-none !text-white"
         >
           Next
         </Button>

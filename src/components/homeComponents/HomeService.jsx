@@ -3,6 +3,7 @@ import Title from "../common/Title";
 import { Education, Emergency, Family, Food, Gas } from "../common/icon";
 import { motion } from "framer-motion";
 import { SlideDown, SlideRight, SlideUp } from "@/animation/animation";
+import { Link } from "react-router-dom";
 
 const HomeService = () => {
   return (
@@ -39,7 +40,7 @@ const HomeService = () => {
         viewport={{ once: true, amount: 0.2 }}
         className="flex flex-wrap justify-center items-stretch gap-6 mt-12"
       >
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300 flex flex-col justify-between">
           <Gas className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -57,11 +58,13 @@ const HomeService = () => {
             costs so you can commute, travel, or deliver without interruption.
           </Title>
 
-          <button className="px-6 py-1 mt-2 border border-Secondary text-Secondary font-semibold rounded-full cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
-            Borrow
-          </button>
+          <Link to={"/step-form"} className="mt-auto">
+            <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full  cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
+              Borrow
+            </button>
+          </Link>
         </div>
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300 flex flex-col justify-between">
           <Education className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -79,12 +82,13 @@ const HomeService = () => {
             certifications, or online courses—no collateral or long waits
             required
           </Title>
-
-          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full  cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
-            Borrow
-          </button>
+          <Link to={"/step-form"} className="mt-auto">
+            <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full  cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
+              Borrow
+            </button>
+          </Link>
         </div>
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300 flex flex-col justify-between">
           <Food className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -102,11 +106,13 @@ const HomeService = () => {
             groceries and essentials when money is tight
           </Title>
 
-          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold cursor-pointer rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
-            Borrow
-          </button>
+          <Link to={"/step-form"} className="mt-auto">
+            <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full  cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
+              Borrow
+            </button>
+          </Link>
         </div>
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300 flex flex-col justify-between">
           <Family className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -123,11 +129,13 @@ const HomeService = () => {
             Caring for your "family", baby supplies, and other family matters.
           </Title>
 
-          <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold cursor-pointer rounded-full hover:bg-Secondary hover:text-white transition-all duration-300">
-            Borrow
-          </button>
+          <Link to={"/step-form"} className="mt-auto">
+            <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full  cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
+              Borrow
+            </button>
+          </Link>
         </div>
-        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300">
+        <div className="bg-[#F0F6EE] max-w-md w-full p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:shadow-[#3F653460] transition-shadow duration-300 flex flex-col justify-between">
           <Emergency className="bg-Secondary p-3 h-16 w-16 rounded-full mx-auto mb-4 text-white" />
 
           <Title
@@ -145,9 +153,11 @@ const HomeService = () => {
             repair, get fast access to funds when you need them most
           </Title>
 
-          <button className="px-6 py-1 mt-2 border border-Secondary text-Secondary font-semibold rounded-full cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
-            Borrow
-          </button>
+          <Link to={"/step-form"} className="mt-auto">
+            <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full  cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
+              Borrow
+            </button>
+          </Link>
         </div>
       </motion.div>
     </div>
