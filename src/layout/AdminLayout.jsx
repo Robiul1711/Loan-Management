@@ -2,6 +2,7 @@ import {
   DashboardIcon,
   HistoryIcon,
   LoanIcon,
+  SettingIcon,
   SupportIcon,
   TrakerIcon,
   WorksIcon,
@@ -59,6 +60,13 @@ const AdminLayout = () => {
       text: "How RipeCredit Works",
       path: "/dashboard/how-ripecredit-works",
       sublink: false,
+    },
+    {
+      id: 6,
+      icon: <SettingIcon />,
+      text: "Setting",
+      sublink: false,
+            path: "/dashboard/setting",
     },
 
     // {

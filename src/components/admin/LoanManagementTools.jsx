@@ -1,10 +1,11 @@
 import React from "react";
-import HistoryData from "../dashboard_components/HistoryData";
 import DueDates from "./DueDates";
 import { RecycleIcon } from "../common/adminIcon/DashboardIcons";
 import UpcommingInstallment from "./UpcommingInstallment";
+import MyTotalLoans from "./MyTotalLoans";
 
 const LoanManagementTools = () => {
+  
   return (
     <div className="h-screen bg-[#F9FCF8] rounded-2xl p-6">
       <UpcommingInstallment />
@@ -13,7 +14,7 @@ const LoanManagementTools = () => {
           <DueDates />
         </div>
         <div className="w-1/2">
-        <DueDates />
+     <MyTotalLoans />
         </div>
       </div>
       <div className="flex justify-between w-full p-4 rounded-2xl mt-5 bg-[#BCDDB0]">
