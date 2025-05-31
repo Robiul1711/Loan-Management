@@ -55,9 +55,11 @@ const SideBar = ({ sidebar, open, setOpen }) => {
         bg-[#1F3C37] backdrop-blur-md lg:px-8 px-4 flex flex-col gap-8 shadow-md xlg:static fixed transition-all duration-300`}
       >
         {/* Logo */}
-        <div className="flex justify-center items-center">
-          <img src={Logo} alt="Safe" className="h-24 object-contain" />
-        </div>
+        <Link to={"/"}>
+          <div className="flex justify-center items-center">
+            <img src={Logo} alt="Safe" className="h-24 object-contain" />
+          </div>
+        </Link>
 
         {/* Navigation */}
         <div className="flex flex-col gap-3">

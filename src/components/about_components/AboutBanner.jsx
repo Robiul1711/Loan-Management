@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import Title from "../common/Title";
 import aboutBanner from "../../assets/images/aboutBanner.png";
+import { Link } from "react-router-dom";
 
 // Animation variants
 const containerVariants = {
@@ -43,7 +44,10 @@ const AboutBanner = () => {
         </motion.p>
 
         <motion.div variants={itemVariants}>
-          <Title level="title56" className="max-w-[660px] w-full mx-auto lg:mx-0">
+          <Title
+            level="title56"
+            className="max-w-[660px] w-full mx-auto lg:mx-0"
+          >
             Discover the Journey of Our Brand
           </Title>
         </motion.div>
@@ -63,12 +67,14 @@ const AboutBanner = () => {
           </Title>
         </motion.div>
 
-        <motion.button
-          variants={itemVariants}
-          className="bg-Secondary text-white px-10 py-2.5 rounded-full mx-auto lg:mx-0 cursor-pointer"
-        >
-          Check your rate
-        </motion.button>
+        <Link to={"/step-form"}>
+          <motion.button
+            variants={itemVariants}
+            className="bg-Secondary text-white px-10 py-2.5 rounded-full mx-auto lg:mx-0 cursor-pointer"
+          >
+            Check your rate
+          </motion.button>
+        </Link>
       </motion.div>
 
       {/* Right Image Content */}
@@ -90,4 +96,3 @@ const AboutBanner = () => {
 };
 
 export default AboutBanner;
-

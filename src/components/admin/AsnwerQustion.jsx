@@ -8,7 +8,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-
 const AsnwerQustion = () => {
   const [openItem, setOpenItem] = useState(null);
   const faqData = [
@@ -40,8 +39,8 @@ const AsnwerQustion = () => {
   ];
 
   return (
-    <div className="relative rounded-2xl p-6 w-full bg-[#F0F6EE] ">
-        <p className="text-lg text-Primary font-bold">Answer your questions</p>
+    <div className="relative rounded-2xl py-6 px-2 sm:px-6 w-full bg-[#F0F6EE] ">
+      <p className="text-lg text-Primary font-bold">Answer your questions</p>
       <motion.div
         variants={SlideUp(0.2)}
         initial="initial"
@@ -74,4 +73,3 @@ const AsnwerQustion = () => {
 };
 
 export default AsnwerQustion;
-

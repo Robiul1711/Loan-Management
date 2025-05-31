@@ -22,7 +22,7 @@ const AdminLayout = () => {
       icon: <DashboardIcon />,
       text: "Dashboard",
       path: "/dashboard",
-      extra_path:"/dashboard/request-a-loan",
+      extra_path: "/dashboard/request-a-loan",
       sublink: false,
     },
     {
@@ -38,7 +38,7 @@ const AdminLayout = () => {
       text: "History",
       path: "/dashboard/history",
       sublink: false,
-        extra_path:"/dashboard/loan-details",
+      extra_path: "/dashboard/loan-details",
     },
     {
       id: 4,
@@ -66,7 +66,7 @@ const AdminLayout = () => {
       icon: <SettingIcon />,
       text: "Setting",
       sublink: false,
-            path: "/dashboard/setting",
+      path: "/dashboard/setting",
     },
 
     // {
@@ -101,7 +101,7 @@ const AdminLayout = () => {
       <div className="flex  h-screen min-h-screen w-full">
         <SideBar open={Open} setOpen={setOpen} sidebar={sideBar} />
         <div className="flex-1 bg-dark text-white flex flex-col overflow-auto custom-scrollbar">
-          <div className=" flex flex-col lg:gap-10 gap-5 lg:py-6 py-3 lg:px-[30px] px-5 ">
+          <div className=" flex flex-col lg:gap-10 gap-5 lg:py-6 py-3 lg:px-[30px] px-2.5 sm:px-5">
             <CommonNavbar open={Open} setOpen={setOpen} />
             <Outlet />
           </div>

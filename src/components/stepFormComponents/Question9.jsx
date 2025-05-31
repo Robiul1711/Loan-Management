@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ScrollRestoration } from "react-router-dom";
 import {
@@ -11,6 +11,29 @@ import Title from "../common/Title";
 import { ImageProvider } from "../common/ImageProvider";
 
 const Question9 = ({ onNext, onPrevious }) => {
+  const [fields, setFields] = useState([
+    { id: 1, label: "Loan Amount", value: "$50" },
+    { id: 2, label: "Loan Purpose", value: "Gas" },
+    { id: 3, label: "Name", value: "Esther Howard" },
+    { id: 4, label: "Birth Day", value: "Esther Howard" },
+    { id: 5, label: "Address", value: "Esther Howard" },
+    { id: 6, label: "Phone Number", value: "Esther Howard" },
+    { id: 7, label: "Income", value: "Esther Howard" },
+  ]);
+  const [editIndex, setEditIndex] = useState(null);
+  const [editValue, setEditValue] = useState("");
+
+  const handleEditClick = (index, value) => {
+    setEditIndex(index);
+    setEditValue(value);
+  };
+
+  const handleBlur = (index) => {
+    const updated = [...fields];
+    updated[index].value = editValue;
+    setFields(updated);
+    setEditIndex(null);
+  };
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
@@ -36,153 +59,49 @@ const Question9 = ({ onNext, onPrevious }) => {
       </motion.div>
 
       <form className=" my-6 space-y-4 pt-4 md:pt-12">
-        <motion.div
-          variants={SlideLeft(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          className="relative"
-        >
-          <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
-            <div className="flex flex-col text-left">
-              <span className="text-sm text-gray-400 pb-1">Loan Amount</span>
-              <span className="text-base md:text-lg text-Primary font-medium">
-                $50
-              </span>
-            </div>
-            <img
-              src={ImageProvider.edit}
-              alt="Edit"
-              className="w-6 h-6 cursor-pointer"
-            />
-          </div>
-        </motion.div>
-        <motion.div
-          variants={SlideRight(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          className="relative"
-        >
-          <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
-            <div className="flex flex-col text-left">
-              <span className="text-sm text-gray-400 pb-1">Loan purpose</span>
-              <span className="text-base md:text-lg text-Primary font-medium">
-                Gas
-              </span>
-            </div>
-            <img
-              src={ImageProvider.edit}
-              alt="Edit"
-              className="w-6 h-6 cursor-pointer"
-            />
-          </div>
-        </motion.div>
-        <motion.div
-          variants={SlideLeft(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          className="relative"
-        >
-          <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
-            <div className="flex flex-col text-left">
-              <span className="text-sm text-gray-400 pb-1">Name</span>
-              <span className="text-base md:text-lg text-Primary font-medium">
-                Esther Howard
-              </span>
-            </div>
-            <img
-              src={ImageProvider.edit}
-              alt="Edit"
-              className="w-6 h-6 cursor-pointer"
-            />
-          </div>
-        </motion.div>
-        <motion.div
-          variants={SlideRight(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          className="relative"
-        >
-          <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
-            <div className="flex flex-col text-left">
-              <span className="text-sm text-gray-400 pb-1">Birth Day</span>
-              <span className="text-base md:text-lg text-Primary font-medium">
-                Esther Howard
-              </span>
-            </div>
-            <img
-              src={ImageProvider.edit}
-              alt="Edit"
-              className="w-6 h-6 cursor-pointer"
-            />
-          </div>
-        </motion.div>
-        <motion.div
-          variants={SlideLeft(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          className="relative"
-        >
-          <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
-            <div className="flex flex-col text-left">
-              <span className="text-sm text-gray-400 pb-1">Address</span>
-              <span className="text-base md:text-lg text-Primary font-medium">
-                Esther Howard
-              </span>
-            </div>
-            <img
-              src={ImageProvider.edit}
-              alt="Edit"
-              className="w-6 h-6 cursor-pointer"
-            />
-          </div>
-        </motion.div>
-        <motion.div
-          variants={SlideRight(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          className="relative"
-        >
-          <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
-            <div className="flex flex-col text-left">
-              <span className="text-sm text-gray-400 pb-1">Phone Number</span>
-              <span className="text-base md:text-lg text-Primary font-medium">
-                Esther Howard
-              </span>
-            </div>
-            <img
-              src={ImageProvider.edit}
-              alt="Edit"
-              className="w-6 h-6 cursor-pointer"
-            />
-          </div>
-        </motion.div>
-        <motion.div
-          variants={SlideLeft(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          className="relative"
-        >
-          <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
-            <div className="flex flex-col text-left">
-              <span className="text-sm text-gray-400 pb-1">Income</span>
-              <span className="text-base md:text-lg text-Primary font-medium">
-                Esther Howard
-              </span>
-            </div>
-            <img
-              src={ImageProvider.edit}
-              alt="Edit"
-              className="w-6 h-6 cursor-pointer"
-            />
-          </div>
-        </motion.div>
+        {fields.map((field, index) => {
+          const animation = index % 2 === 0 ? SlideLeft(0.2) : SlideRight(0.2);
+          return (
+            <motion.div
+              key={field.id}
+              variants={animation}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true, amount: 0.2 }}
+              className="relative"
+            >
+              <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
+                <div className="flex flex-col text-left">
+                  <span className="text-sm text-gray-400 pb-1">
+                    {field.label}
+                  </span>
+
+                  {editIndex === index ? (
+                    <input
+                      type="text"
+                      value={editValue}
+                      onChange={(e) => setEditValue(e.target.value)}
+                      onBlur={() => handleBlur(index)}
+                      autoFocus
+                      className="text-base md:text-lg text-Primary font-medium bg-transparent border-b border-Primary outline-none"
+                    />
+                  ) : (
+                    <span className="text-base md:text-lg text-Primary font-medium">
+                      {field.value}
+                    </span>
+                  )}
+                </div>
+
+                <img
+                  src={ImageProvider.edit}
+                  alt="Edit"
+                  className="w-6 h-6 cursor-pointer"
+                  onClick={() => handleEditClick(index, field.value)}
+                />
+              </div>
+            </motion.div>
+          );
+        })}
       </form>
       <motion.div
         variants={SlideUp(0.2)}

@@ -6,7 +6,12 @@ import StageThree from "../ripe_Creadit_Tracker/StageThree";
 import StageFour from "../ripe_Creadit_Tracker/StageFour";
 
 // Step labels
-const stageLabels = ["Stage 1-Seedling", "Stage 2-Twig", "Stage 3-Growing Twig", "Stage 4-RipeTree"];
+const stageLabels = [
+  "Stage 1-Seedling",
+  "Stage 2-Twig",
+  "Stage 3-Growing Twig",
+  "Stage 4-RipeTree",
+];
 
 // Step popover dots
 const customDot = (dot, { status, index }) => (
@@ -49,15 +54,15 @@ const RipCreaditTracker = () => {
 
   return (
     <div className="text-Secondary bg-[#F9FCF8] min-h-screen p-6 rounded-2xl">
-      <div className="flex items-center justify-between gap-4">
-        <div className="w-full md:w-1/2">
-          <h1 className="text-[32px] font-bold">
+      <div className="flex flex-col xl:flex-row lg:items-center justify-between lg:gap-4">
+        <div className="w-full xl:w-1/2">
+          <h1 className="text-[22px] lg:text-[32px] font-bold">
             RipeTwig - RipeCredit Tracker Stages
           </h1>
           <p className="text-lg font-bold">{stageLabels[current]}</p>
         </div>
 
-        <div className="w-full md:w-1/2">
+        <div className="w-full xl:w-1/2 mt-6 xl:mt-0">
           <Steps
             current={current}
             progressDot={customDot}

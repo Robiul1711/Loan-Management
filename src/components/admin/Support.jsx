@@ -5,15 +5,18 @@ import AsnwerQustion from "./AsnwerQustion";
 
 const Support = () => {
   return (
-    <div className="p-6 md:p-10 bg-[#F9FCF8] min-h-screen rounded-2xl w-full">
+    <div className="py-6 px-0 sm:px-6 md:p-10 bg-[#F9FCF8] min-h-screen rounded-2xl w-full">
       <Title level="title32">Contact us</Title>
 
-      <div className="mt-6 flex flex-col md:flex-row gap-6">
+      <div className="mt-6 flex flex-col lg:flex-row gap-6">
         {/* Form Section */}
-        <form className="w-full md:w-1/2 bg-white border rounded-2xl p-6 text-Primary space-y-5">
+        <form className="w-full lg:w-1/2 bg-white border rounded-2xl p-6 text-Primary space-y-5">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="w-full">
-              <label htmlFor="firstName" className="block text-base font-medium mb-2">
+              <label
+                htmlFor="firstName"
+                className="block text-base font-medium mb-2"
+              >
                 First name
               </label>
               <input
@@ -25,7 +28,10 @@ const Support = () => {
             </div>
 
             <div className="w-full">
-              <label htmlFor="lastName" className="block text-base font-medium mb-2">
+              <label
+                htmlFor="lastName"
+                className="block text-base font-medium mb-2"
+              >
                 Last name
               </label>
               <input
@@ -50,7 +56,10 @@ const Support = () => {
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-base font-medium mb-2">
+            <label
+              htmlFor="message"
+              className="block text-base font-medium mb-2"
+            >
               Message
             </label>
             <textarea
@@ -70,8 +79,8 @@ const Support = () => {
         </form>
 
         {/* Image Section */}
-        <div className="w-full md:w-1/2 flex ">
-           <AsnwerQustion/>
+        <div className="w-full lg:w-1/2 flex ">
+          <AsnwerQustion />
         </div>
       </div>
     </div>
