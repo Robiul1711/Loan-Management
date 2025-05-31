@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { SlideDown, SlideLeft, SlideRight } from "@/animation/animation";
 import Title from "../common/Title";
 import { ImageProvider } from "../common/ImageProvider";
+import { Link } from "react-router-dom";
 
 const PaymentCard = () => {
   return (
@@ -85,9 +86,12 @@ const PaymentCard = () => {
               </Title>
             </div>
           </div>
-          <button className="mt-6 bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
-            Get Started
-          </button>
+
+          <Link to={"/step-form"}>
+            <button className="mt-6 bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
+              Get Started
+            </button>
+          </Link>
         </motion.div>
         <motion.div
           variants={SlideLeft(0.2)}
@@ -132,9 +136,11 @@ const PaymentCard = () => {
               </Title>
             </div>
           </div>
-          <button className="mt-6 bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
-            Get Started
-          </button>
+          <Link to={"/step-form"}>
+            <button className="mt-6 bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer">
+              Get Started
+            </button>
+          </Link>
         </motion.div>
       </div>
     </div>

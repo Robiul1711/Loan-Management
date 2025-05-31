@@ -59,14 +59,62 @@ const CommonNavbar = ({ open, setOpen }) => {
       </div>
 
       <div className="flex items-start md:gap-4 gap-2">
-        <Link
-          to={`#`}
-          className="w-[40px] h-[40px] aspect-square rounded-full bg-[#3F6534] flex justify-center items-center text-center"
-        >
-          <span>
-            <NotificationIcon />
-          </span>
-        </Link>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Link
+              to={`#`}
+              className="w-[40px] h-[40px] aspect-square rounded-full bg-[#3F6534] flex justify-center items-center text-center"
+            >
+              <span>
+                <NotificationIcon />
+              </span>
+            </Link>
+          </PopoverTrigger>
+          <PopoverContent className="w-sm lg:w-xl p-4 mt-2 mr-4 md:mr-0 rounded-lg shadow-lg space-y-2">
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+              <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
+                <AvatarIcon />
+              </div>
+              <div className="flex flex-col">
+                <p className="font-semibold ">
+                  Your Family loan’s{" "}
+                  <span className="text-Secondary">2nd milestone</span> is near
+                  by. Paid{" "}
+                  <span className="text-Secondary">date 12 June 2025</span>
+                </p>
+                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
+              </div>
+            </div>
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+              <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#1FB4FF] flex justify-center items-center">
+                <AvatarIcon />
+              </div>
+              <div className="flex flex-col">
+                <p className="font-semibold ">
+                  Your Family loan’s{" "}
+                  <span className="text-Secondary">2nd milestone</span> is near
+                  by. Paid{" "}
+                  <span className="text-Secondary">date 12 June 2025</span>
+                </p>
+                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
+              </div>
+            </div>
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+              <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
+                <AvatarIcon />
+              </div>
+              <div className="flex flex-col">
+                <p className="font-semibold ">
+                  Your Family loan’s{" "}
+                  <span className="text-Secondary">2nd milestone</span> is near
+                  by. Paid{" "}
+                  <span className="text-Secondary">date 12 June 2025</span>
+                </p>
+                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
+              </div>
+            </div>
+          </PopoverContent>
+        </Popover>
 
         <Popover>
           <PopoverTrigger asChild>
@@ -87,47 +135,22 @@ const CommonNavbar = ({ open, setOpen }) => {
               </span>
             </div>
           </PopoverTrigger>
-          <PopoverContent className="w-sm lg:w-xl p-4 rounded-lg shadow-lg space-y-2">
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
-              <div className="w-12 h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
-                <AvatarIcon />
+          <PopoverContent className="mt-2 mr-4 md:mr-0">
+            <div className="flex flex-col gap-3 p-4">
+              <div className="flex flex-col items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-[#3F6534] flex justify-center items-center">
+                  <AvatarIcon />
+                </div>
+                <div>
+                  <p className="font-semibold text-[#3F6534]">
+                    Andrew Sebastian
+                  </p>
+                  <p className="text-sm text-gray-500">andrew@example.com</p>
+                </div>
               </div>
-              <div className="flex flex-col">
-                <p className="font-semibold ">
-                  Your Family loan’s{" "}
-                  <span className="text-Secondary">2nd milestone</span> is near
-                  by. Paid{" "}
-                  <span className="text-Secondary">date 12 June 2025</span>
-                </p>
-                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
-              </div>
-            </div>
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
-              <div className="w-12 h-10 rounded-full bg-[#1FB4FF] flex justify-center items-center">
-                <AvatarIcon />
-              </div>
-              <div className="flex flex-col">
-                <p className="font-semibold ">
-                  Your Family loan’s{" "}
-                  <span className="text-Secondary">2nd milestone</span> is near
-                  by. Paid{" "}
-                  <span className="text-Secondary">date 12 June 2025</span>
-                </p>
-                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
-              </div>
-            </div>
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
-              <div className="w-12 h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
-                <AvatarIcon />
-              </div>
-              <div className="flex flex-col">
-                <p className="font-semibold ">
-                  Your Family loan’s{" "}
-                  <span className="text-Secondary">2nd milestone</span> is near
-                  by. Paid{" "}
-                  <span className="text-Secondary">date 12 June 2025</span>
-                </p>
-                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
+              <div className="  my-2"></div>
+              <div className="w-full py-2 px-4 rounded-xl text-center border-[1px] text-red-500 hover:text-red-600 hover:bg-red-50">
+                Logout
               </div>
             </div>
           </PopoverContent>
