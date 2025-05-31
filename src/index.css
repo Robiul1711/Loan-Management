@@ -232,6 +232,7 @@
 .bg-custom {
   background: var(--color-bg-custom);
 }
+/* sefat custom design start */
 
 /* swiper */
 .mySwiper .swiper-pagination {
@@ -246,69 +247,131 @@
 }
 /* date picker */
 .rdp-day_selected {
-  background-color: #3F6534 !important;
+  background-color: #3f6534 !important;
   color: white !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-checkbox-checked .ant-checkbox-inner {
-  background-color: #3F6534 !important;
-  border-color: #3F6534 !important;
+
+/* select */
+.custom-select {
+  margin: 20px 0px;
+  font-size: 18px;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-checkbox-indeterminate .ant-checkbox-inner:after
-{
-  background-color: #3F6534 !important;
+.custom-select .ant-select-selection-item {
+  font-size: 16px !important;
 }
 
-:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper .ant-table-thead >tr>th {
-  background-color: #BCDDB0 !important;
-  color: #3F6534 !important;
+.custom-select .ant-select-selector {
+  padding: 26px 10px;
+  border: 1px solid #ccc;
+  transition: border 0.3s;
+}
+
+.custom-select.ant-select-focused .ant-select-selector {
+  border-color: #3f6534 !important;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+.custom-select:hover .ant-select-selector {
+  border-color: #3f6534 !important;
+}
+.ant-select-item-option {
+  font-size: 16px;
+  margin-top: 5px;
+  padding: 12px 16px;
+}
+.ant-select-item-option-active {
+  background-color: #f0f0f0 !important;
+  color: #3f6534 !important;
+}
+
+.p-datepicker-calendar td.p-highlight {
+  background-color: #3f6534 !important;
+  color: white !important;
+  border-radius: 50% !important;
+}
+
+/* sefat custom design end */
+
+:where(.css-dev-only-do-not-override-5uvb3z).ant-checkbox-checked
+  .ant-checkbox-inner {
+  background-color: #3f6534 !important;
+  border-color: #3f6534 !important;
+}
+:where(.css-dev-only-do-not-override-5uvb3z).ant-checkbox-indeterminate
+  .ant-checkbox-inner:after {
+  background-color: #3f6534 !important;
+}
+
+:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper
+  .ant-table-thead
+  > tr
+  > th {
+  background-color: #bcddb0 !important;
+  color: #3f6534 !important;
   font-size: 18px !important;
   font-weight: 700 !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper table{
-  border: 1px solid #BCDDB0 !important;
+:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper table {
+  border: 1px solid #bcddb0 !important;
   border-radius: 12px !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z) a{
-  color: #3F6534 !important;
+:where(.css-dev-only-do-not-override-5uvb3z) a {
+  color: #3f6534 !important;
 }
-.ant-table-tbody{
+.ant-table-tbody {
   font-size: 18px !important;
-  color: #3F6534 !important;
+  color: #3f6534 !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper .ant-table-pagination{
+:where(.css-dev-only-do-not-override-5uvb3z).ant-table-wrapper
+  .ant-table-pagination {
   display: none !important;
 }
 
-
-:where(.css-dev-only-do-not-override-5uvb3z).ant-select-single:not(.ant-select-customize-input) .ant-select-selector{
+:where(.css-dev-only-do-not-override-5uvb3z).ant-select-single:not(
+    .ant-select-customize-input
+  )
+  .ant-select-selector {
   padding: 0 24px !important;
   border-radius: 12px !important;
   /* border: 1px solid #BCDDB0 !important; */
-  color: #3F6534 !important;
+  color: #3f6534 !important;
   font-size: 18px !important;
   font-weight: 600 !important;
-
 }
-
 
 /* step bar */
-:where(.css-dev-only-do-not-override-5uvb3z).ant-steps .ant-steps-item-finish .ant-steps-item-icon >.ant-steps-icon .ant-steps-icon-dot{
-  background-color: #3F6534 !important;
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps
+  .ant-steps-item-finish
+  .ant-steps-item-icon
+  > .ant-steps-icon
+  .ant-steps-icon-dot {
+  background-color: #3f6534 !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-steps .ant-steps-item-process .ant-steps-item-icon >.ant-steps-icon .ant-steps-icon-dot{
-  background-color: #3F6534 !important;
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps
+  .ant-steps-item-process
+  .ant-steps-item-icon
+  > .ant-steps-icon
+  .ant-steps-icon-dot {
+  background-color: #3f6534 !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-steps .ant-steps-item-finish>.ant-steps-item-container>.ant-steps-item-tail::after{
-  background-color: #3F6534 !important;
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps
+  .ant-steps-item-finish
+  > .ant-steps-item-container
+  > .ant-steps-item-tail::after {
+  background-color: #3f6534 !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-steps .ant-steps-item-process>.ant-steps-item-container>.ant-steps-item-tail::after{
-  background-color: #3F6534 !important;
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps
+  .ant-steps-item-process
+  > .ant-steps-item-container
+  > .ant-steps-item-tail::after {
+  background-color: #3f6534 !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-steps.ant-steps-dot .ant-steps-item-tail{
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps.ant-steps-dot
+  .ant-steps-item-tail {
   top: 7.5px !important;
 }
-:where(.css-dev-only-do-not-override-5uvb3z).ant-steps.ant-steps-dot .ant-steps-item-icon .ant-steps-icon-dot{
+:where(.css-dev-only-do-not-override-5uvb3z).ant-steps.ant-steps-dot
+  .ant-steps-item-icon
+  .ant-steps-icon-dot {
   height: 200% !important;
   width: 200% !important;
-
 }

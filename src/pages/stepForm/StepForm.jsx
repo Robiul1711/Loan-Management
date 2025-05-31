@@ -22,14 +22,33 @@ const StepForm = () => {
       <div className="w-full lg:w-[55%]">
         {step === 1 && <Question1 onNext={() => setStep(2)} />}
         {step === 2 && <Question2 onNext={() => setStep(3)} />}
-        {step === 3 && <Question3 onNext={() => setStep(4)} />}
-        {step === 4 && <Question4 onNext={() => setStep(5)} />}
-        {step === 5 && <Question5 onNext={() => setStep(6)} />}
-        {step === 6 && <Question6 onNext={() => setStep(7)} />}
-        {step === 7 && <Question7 onNext={() => setStep(8)} />}
-        {step === 8 && <Question8 onNext={() => setStep(9)} />}
-        {step === 9 && <Question9 onNext={() => setStep(10)} />}
-        {step === 10 && <Question10 onNext={() => setStep(11)} />}
+        {step === 3 && (
+          <Question3 onNext={() => setStep(4)} onPrevious={() => setStep(2)} />
+        )}
+        {step === 4 && (
+          <Question4 onNext={() => setStep(5)} onPrevious={() => setStep(3)} />
+        )}
+        {step === 5 && (
+          <Question5 onNext={() => setStep(6)} onPrevious={() => setStep(4)} />
+        )}
+        {step === 6 && (
+          <Question6 onNext={() => setStep(7)} onPrevious={() => setStep(5)} />
+        )}
+        {step === 7 && (
+          <Question7 onNext={() => setStep(8)} onPrevious={() => setStep(6)} />
+        )}
+        {step === 8 && (
+          <Question8 onNext={() => setStep(9)} onPrevious={() => setStep(7)} />
+        )}
+        {step === 9 && (
+          <Question9 onNext={() => setStep(10)} onPrevious={() => setStep(8)} />
+        )}
+        {step === 10 && (
+          <Question10
+            onNext={() => setStep(11)}
+            onPrevious={() => setStep(9)}
+          />
+        )}
       </div>
 
       <motion.div

@@ -8,16 +8,11 @@ import {
 } from "@/animation/animation";
 import Title from "../common/Title";
 import { ScrollRestoration } from "react-router-dom";
-import { DownDrop, UpDrop } from "../common/icon";
-const options = ["Income Type", "Income Type1", "Income Type2"];
+import { Select } from "antd";
 
-const Question6 = ({ onNext }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedOption, setSelectedOption] = useState("Income Type");
-
-  const handleSelect = (option) => {
-    setSelectedOption(option);
-    setIsOpen(false);
+const Question6 = ({ onNext, onPrevious }) => {
+  const handleChange = (value) => {
+    console.log(`selected ${value}`);
   };
   return (
     <div className="section-padding-x section-padding-y h-auto lg:h-[85vh]">
@@ -45,29 +40,23 @@ const Question6 = ({ onNext }) => {
 
       {/* dropdown */}
       <motion.div
-        onClick={() => setIsOpen(!isOpen)}
         variants={SlideLeft(0.2)}
         initial="initial"
         whileInView="animate"
         viewport={{ once: true, amount: 0.2 }}
-        className="px-[16px] md:px-[24px] py-[18px] md:py-[22px] border border-[#9292924D] rounded-lg my-6 flex justify-between items-center"
       >
-        <p>{selectedOption}</p>
-        {isOpen ? <UpDrop /> : <DownDrop />}
+        <Select
+          className="custom-select"
+          style={{ width: "100%", height: "62px" }}
+          defaultValue="Income-type"
+          onChange={handleChange}
+          options={[
+            { value: "Income-type", label: "Income-type" },
+            { value: "Expese-type", label: "Expese-type" },
+            { value: "Income-type", label: "Income-type" },
+          ]}
+        />
       </motion.div>
-      {isOpen && (
-        <div className="px-[16px] md:px-[24px] py-4 mb-6 bg-[#F0F6EE] rounded-lg border border-t-0 border-[#9292924D] space-y-2">
-          {options.map((option) => (
-            <p
-              key={option}
-              className="cursor-pointer hover:underline"
-              onClick={() => handleSelect(option)}
-            >
-              {option}
-            </p>
-          ))}
-        </div>
-      )}
 
       <motion.div
         variants={SlideUp(0.2)}
@@ -76,7 +65,10 @@ const Question6 = ({ onNext }) => {
         viewport={{ once: true, amount: 0.2 }}
         className="flex justify-between items-center gap-6 w-full mt-4 md:mt-12"
       >
-        <button className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer">
+        <button
+          onClick={onPrevious}
+          className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
+        >
           Previous
         </button>
         <button

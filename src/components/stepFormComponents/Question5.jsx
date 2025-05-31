@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   SlideDown,
@@ -8,8 +8,10 @@ import {
 } from "@/animation/animation";
 import Title from "../common/Title";
 import { ScrollRestoration } from "react-router-dom";
+import OTPInput from "react-otp-input";
 
-const Question5 = ({ onNext }) => {
+const Question5 = ({ onNext, onPrevious }) => {
+  const [OTP, setOTP] = useState("");
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
@@ -65,21 +67,17 @@ const Question5 = ({ onNext }) => {
         className="my-6 pb-6"
       >
         <div className="flex items-center gap-6 w-full">
-          <div className="w-[134px] h-[100px] border border-[#9292924D] rounded-lg flex justify-center items-center text-[28px] text-Primary">
-            5
-          </div>
-          <div className="w-[134px] h-[100px] border border-[#9292924D] rounded-lg flex justify-center items-center text-[28px] text-Primary">
-            {/* empty */}
-          </div>
-          <div className="w-[134px] h-[100px] border border-[#9292924D] rounded-lg flex justify-center items-center text-[28px] text-Primary">
-            {/* empty */}
-          </div>
-          <div className="w-[134px] h-[100px] border border-[#9292924D] rounded-lg flex justify-center items-center text-[28px] text-Primary">
-            {/* empty */}
-          </div>
-          <div className="w-[134px] h-[100px] border border-[#9292924D] rounded-lg flex justify-center items-center text-[28px] text-Primary">
-            {/* empty */}
-          </div>
+          <OTPInput
+            value={OTP}
+            onChange={setOTP}
+            numInputs={4}
+            renderInput={(props) => (
+              <input
+                {...props}
+                className="w-[134px] h-[100px] border bg-Primary border-[#9292924D] rounded-lg text-[28px] text-[#3F6534] text-center outline-none"
+              />
+            )}
+          />
         </div>
       </motion.div>
 
@@ -90,7 +88,10 @@ const Question5 = ({ onNext }) => {
         viewport={{ once: true, amount: 0.2 }}
         className="flex justify-between items-center gap-6 w-full"
       >
-        <button className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer">
+        <button
+          onClick={onPrevious}
+          className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
+        >
           Previous
         </button>
         <button

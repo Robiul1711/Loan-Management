@@ -1,27 +1,20 @@
 import React, { useState } from "react";
 import { ScrollRestoration } from "react-router-dom";
 import { motion } from "framer-motion";
-import { SlideDown, SlideLeft, SlideRight, SlideUp } from "@/animation/animation";
+import {
+  SlideDown,
+  SlideLeft,
+  SlideRight,
+  SlideUp,
+} from "@/animation/animation";
 import Title from "../common/Title";
-import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
-import { format } from "date-fns";
+import CalendarModal from "../common/adminIcon/CalenderModal";
 
-const Question4 = ({ onNext }) => {
-  const [selected, setSelected] = useState();
-  const [selected1, setSelected1] = useState();
-  const [isOpen, setIsOpen] = useState(false);
-  const [isOpen1, setIsOpen1] = useState(false);
+const Question4 = ({ onNext, onPrevious }) => {
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
 
-  const handleDateSelect = (date) => {
-    setSelected(date);
-    setIsOpen(false);
-  };
-
-  const handleDateSelect1 = (date) => {
-    setSelected1(date);
-    setIsOpen1(false);
-  };
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
@@ -78,7 +71,7 @@ const Question4 = ({ onNext }) => {
           />
         </div>
         {/* date picker */}
-        <div className="relative">
+        {/* <div className="relative" ref={ref}>
           <div
             onClick={() => setIsOpen(!isOpen)}
             className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full flex justify-between items-center cursor-pointer bg-white"
@@ -98,7 +91,13 @@ const Question4 = ({ onNext }) => {
               />
             </div>
           )}
-        </div>
+        </div> */}
+        <CalendarModal
+          label="Start Date"
+          selectedDate={startDate}
+          setSelectedDate={setStartDate}
+          placeholder="Birth Date"
+        />
         <div className="flex flex-col md:flex-row gap-6">
           <input
             type="text"
@@ -181,27 +180,13 @@ const Question4 = ({ onNext }) => {
             />
           </div>
           {/* date picker */}
-          <div className="relative">
-            <div
-              onClick={() => setIsOpen1(!isOpen)}
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full flex justify-between items-center cursor-pointer bg-white"
-            >
-              <span className="text-gray-700">
-                {selected1 ? format(selected1, "dd/MM/yyyy") : "Birth Date"}
-              </span>
-              <span className="text-gray-400 text-sm">DD / MM / YYYY</span>
-            </div>
 
-            {isOpen1 && (
-              <div className="absolute top-full left-0 mt-1 mb-4 z-50 bg-white shadow-lg border rounded-xl w-[320px]">
-                <DayPicker
-                  mode="single"
-                  selected={selected1}
-                  onSelect={handleDateSelect1}
-                />
-              </div>
-            )}
-          </div>
+          <CalendarModal
+            label="End Date"
+            selectedDate={endDate}
+            setSelectedDate={setEndDate}
+            placeholder="Birth Date"
+          />
           <div className="flex flex-col md:flex-row gap-6">
             <input
               type="text"
@@ -235,7 +220,10 @@ const Question4 = ({ onNext }) => {
         viewport={{ once: true, amount: 0.2 }}
         className="flex justify-between items-center gap-6 w-full"
       >
-        <button className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer">
+        <button
+          onClick={onPrevious}
+          className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
+        >
           Previous
         </button>
         <button
