@@ -35,10 +35,12 @@ const data = [
 ];
 const Dashbaord = () => {
   return (
-    <div className="text-Primary sm:bg-[#F9FCF8] sm:p-6">
+    <div className="text-Primary sm:bg-[#F9FCF8] py-6 px-0 sm:px-6">
       <div className="flex items-center flex-wrap gap-4 justify-between">
         <div>
-          <h1 className="md:text-[32px] text-xl sm:text-2xl font-bold">Hi Andrew!</h1>
+          <h1 className="md:text-[32px] text-xl sm:text-2xl font-bold">
+            Hi Andrew!
+          </h1>
           <p>Welcome back.</p>
         </div>
         <Link
@@ -53,7 +55,7 @@ const Dashbaord = () => {
           </span>
         </Link>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
         {data.map((item, index) => {
           return (
             <div
@@ -70,7 +72,7 @@ const Dashbaord = () => {
                   <GoArrowUpRight /> {item.date}
                 </p>
               </div>
-              <div className="absolute -bottom-4 -right-4 size-24 sm:size-28 aspect-square rounded-full bg-Primary flex justify-center items-center text-center">
+              <div className="absolute -bottom-4 -right-4 size-18 md:size-22 lg:size-28 aspect-square rounded-full bg-Primary flex justify-center items-center text-center">
                 {item.icon}
               </div>
             </div>

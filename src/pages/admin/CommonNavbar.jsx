@@ -16,7 +16,7 @@ import { FaAngleDown } from "react-icons/fa6";
 const CommonNavbar = ({ open, setOpen }) => {
   const { pathname } = useLocation();
   return (
-    <div className="flex items-center gap-5 justify-between w-full p-6 bg-[#F9FCF8] rounded-2xl">
+    <div className="flex items-center gap-5 justify-between w-full py-6 px-0 sm:px-6 sm:bg-[#F9FCF8] rounded-2xl">
       <div className="flex items-center gap-4">
         <span
           onClick={() => setOpen(!open)}
@@ -27,20 +27,31 @@ const CommonNavbar = ({ open, setOpen }) => {
         <div className="flex items-center gap-4">
           <Link
             to={`/dashboard`}
-            className="text-[#1F3C37] text-[24px] font-semibold"
+            className="text-[#1F3C37] text-[18px] md:text-[24px] font-semibold"
           >
-            {pathname === "/dashboard" ? "Dashboard" : pathname === "/dashboard/ripeCredit-Tracker" && "RipeCredit Tracker" || pathname === "/dashboard/history" && "History" || pathname === "/dashboard/loan-details" && "Loan Details" || pathname === "/dashboard/loan-management-tools" && "Loan Management Tools" || pathname === "/dashboard/support" && "Support" || pathname === "/dashboard/how-ripecredit-works" && "How RipeCredit Works" || pathname === "/dashboard/setting" && "Settings"}
-            
+            {pathname === "/dashboard"
+              ? "Dashboard"
+              : (pathname === "/dashboard/ripeCredit-Tracker" &&
+                  "RipeCredit Tracker") ||
+                (pathname === "/dashboard/history" && "History") ||
+                (pathname === "/dashboard/loan-details" && "Loan Details") ||
+                (pathname === "/dashboard/loan-management-tools" &&
+                  "Loan Management Tools") ||
+                (pathname === "/dashboard/support" && "Support") ||
+                (pathname === "/dashboard/how-ripecredit-works" &&
+                  "How RipeCredit Works") ||
+                (pathname === "/dashboard/setting" && "Settings")}
           </Link>
           {pathname === "/dashboard/request-a-loan" && (
             <>
-           <p className="text-[#1F3C37] text-[24px] font-semibold">
-         Dashboard
-            </p> <MdArrowForwardIos className="text-[#1F3C37]" />
+              <p className="text-[#1F3C37] text-[18px] md:text-[24px] font-semibold">
+                Dashboard
+              </p>{" "}
+              <MdArrowForwardIos className="text-[#1F3C37]" />
             </>
           )}
           {pathname === "/dashboard/request-a-loan" && (
-            <p className="text-[#1F3C37] text-[24px] font-semibold">
+            <p className="hidden lg:block text-[#1F3C37] text-[24px] font-semibold">
               Request a new loan
             </p>
           )}
@@ -72,52 +83,53 @@ const CommonNavbar = ({ open, setOpen }) => {
                 <p className="text-sm text-[#81868A] font-normal">Active</p>
               </div>
               <span>
-              <FaAngleDown className="text-[#3F6534] text-xl ml-2"/>
-
+                <FaAngleDown className="text-[#3F6534] text-xl ml-2" />
               </span>
             </div>
           </PopoverTrigger>
-          <PopoverContent className="w-xl p-4 rounded-lg shadow-lg space-y-2">
-         
-              <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
-                <div className="w-12 h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
-                  <AvatarIcon />
-                </div>
-                <div className="flex flex-col">
-                  <p className="font-semibold ">
-                    Your Family loan’s <span className="text-Secondary">2nd milestone</span>  is near by. Paid <span className="text-Secondary">date 12 June 2025</span>
-                  </p>
-                  <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
-                
-                </div>
+          <PopoverContent className="w-sm lg:w-xl p-4 rounded-lg shadow-lg space-y-2">
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+              <div className="w-12 h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
+                <AvatarIcon />
               </div>
-              <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
-                <div className="w-12 h-10 rounded-full bg-[#1FB4FF] flex justify-center items-center">
-                  <AvatarIcon />
-                </div>
-                <div className="flex flex-col">
-                  <p className="font-semibold ">
-                    Your Family loan’s <span className="text-Secondary">2nd milestone</span>  is near by. Paid <span className="text-Secondary">date 12 June 2025</span>
-                  </p>
-                  <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
-                
-                </div>
+              <div className="flex flex-col">
+                <p className="font-semibold ">
+                  Your Family loan’s{" "}
+                  <span className="text-Secondary">2nd milestone</span> is near
+                  by. Paid{" "}
+                  <span className="text-Secondary">date 12 June 2025</span>
+                </p>
+                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
               </div>
-              <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
-                <div className="w-12 h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
-                  <AvatarIcon />
-                </div>
-                <div className="flex flex-col">
-                  <p className="font-semibold ">
-                    Your Family loan’s <span className="text-Secondary">2nd milestone</span>  is near by. Paid <span className="text-Secondary">date 12 June 2025</span>
-                  </p>
-                  <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
-                
-                </div>
+            </div>
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+              <div className="w-12 h-10 rounded-full bg-[#1FB4FF] flex justify-center items-center">
+                <AvatarIcon />
               </div>
-             
-           
-          
+              <div className="flex flex-col">
+                <p className="font-semibold ">
+                  Your Family loan’s{" "}
+                  <span className="text-Secondary">2nd milestone</span> is near
+                  by. Paid{" "}
+                  <span className="text-Secondary">date 12 June 2025</span>
+                </p>
+                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
+              </div>
+            </div>
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+              <div className="w-12 h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
+                <AvatarIcon />
+              </div>
+              <div className="flex flex-col">
+                <p className="font-semibold ">
+                  Your Family loan’s{" "}
+                  <span className="text-Secondary">2nd milestone</span> is near
+                  by. Paid{" "}
+                  <span className="text-Secondary">date 12 June 2025</span>
+                </p>
+                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
+              </div>
+            </div>
           </PopoverContent>
         </Popover>
       </div>

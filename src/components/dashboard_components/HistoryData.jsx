@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Radio, Table } from "antd";
 
@@ -39,7 +38,7 @@ const data = [
     amount: 32,
     loanissuedate: "12-09-25",
     status: "12-09-25",
-      view: "view",
+    view: "view",
   },
   {
     key: "2",
@@ -47,7 +46,7 @@ const data = [
     amount: 42,
     loanissuedate: "12-09-25",
     status: "12-09-25",
-      view: "view",
+    view: "view",
   },
   {
     key: "3",
@@ -55,7 +54,7 @@ const data = [
     amount: 32,
     loanissuedate: "12-09-25",
     status: "12-09-25",
-      view: "view",
+    view: "view",
   },
   {
     key: "4",
@@ -82,16 +81,16 @@ const HistoryData = () => {
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
-    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm">
+    <div className="border py-6 px-2 sm:px-6 rounded-2xl w-full bg-white shadow-sm overflow-x-auto">
       <div className="">
-        <p className="text-lg text-Primary font-bold">History of past loans and payments</p>
+        <p className="text-lg text-Primary font-bold">
+          History of past loans and payments
+        </p>
         <Radio.Group
           onChange={(e) => setSelectionType(e.target.value)}
           value={selectionType}
           className="mt-2"
-        >
-   
-        </Radio.Group>
+        ></Radio.Group>
       </div>
 
       <Table
@@ -99,6 +98,8 @@ const HistoryData = () => {
         columns={columns}
         dataSource={data}
         pagination={false}
+        responsive
+        scroll={{ x: "max-content" }}
       />
     </div>
   );

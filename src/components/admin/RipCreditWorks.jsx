@@ -30,7 +30,7 @@ const steps = [
 
 const RipCreditWorks = () => {
   return (
-    <div className="bg-[#F9FCF8] h-screen  p-6 rounded-xl w-full">
+    <div className="sm:bg-[#F9FCF8] h-screen py-6 px-0 sm:px-6  rounded-xl w-full">
       <div className="grid md:grid-cols-3 grid-cols-1 gap-y-8 text-center md:text-left  rounded-2xl p-10 relative bg-white">
         {steps.map((step, index) => (
           <div key={index} className="relative px-2">
@@ -45,7 +45,9 @@ const RipCreditWorks = () => {
             </div>
 
             {/* Title */}
-            <h3 className="font-semibold mt-3 text-lg text-Secondary">{step.title}</h3>
+            <h3 className="font-semibold mt-3 text-lg text-Secondary">
+              {step.title}
+            </h3>
 
             {/* Description */}
             <p className=" text-Secondary mt-1">{step.description}</p>

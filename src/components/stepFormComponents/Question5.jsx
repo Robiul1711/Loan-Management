@@ -70,11 +70,20 @@ const Question5 = ({ onNext, onPrevious }) => {
           <OTPInput
             value={OTP}
             onChange={setOTP}
-            numInputs={4}
+            numInputs={5}
+            inputStyle={{
+              width: "calc(14vw)",
+              maxWidth: "165px",
+              minWidth: "50px",
+              height: "calc(15vw)",
+              maxHeight: "120px",
+              marginRight: "18px",
+              boxSizing: "border-box",
+            }}
             renderInput={(props) => (
               <input
                 {...props}
-                className="w-[134px] h-[100px] border bg-Primary border-[#9292924D] rounded-lg text-[28px] text-[#3F6534] text-center outline-none"
+                className=" border border-[#9292924D] rounded-lg text-[28px] text-[#3F6534] text-center outline-none"
               />
             )}
           />
@@ -90,7 +99,7 @@ const Question5 = ({ onNext, onPrevious }) => {
       >
         <button
           onClick={onPrevious}
-          className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
+          className="text-base md:text-xl font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
         >
           Previous
         </button>

@@ -4,6 +4,7 @@ import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { SlideDown, SlideLeft, SlideUp } from "@/animation/animation";
 import CountUp from "react-countup";
+import { Link } from "react-router-dom";
 
 const CheckPreview = () => {
   return (
@@ -36,9 +37,11 @@ const CheckPreview = () => {
               your credit score. Let’s make your goals a reality—start your
               application today.
             </Title>
-            <button className="px-18 text-center py-2 md:py-3.5 bg-Secondary text-[14px] rounded-2xl mt-3 text-white cursor-pointer">
-              Check your rate
-            </button>
+            <Link to={"/step-form"}>
+              <button className="px-18 text-center py-2 md:py-3.5 bg-Secondary text-[14px] rounded-2xl mt-3 text-white cursor-pointer">
+                Check your rate
+              </button>
+            </Link>
           </motion.div>
         </div>
         <div>

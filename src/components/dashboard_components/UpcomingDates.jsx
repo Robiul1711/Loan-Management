@@ -34,11 +34,7 @@ const columns = [
       }
 
       return (
-        <span
-          className={`px-3 py-1 rounded-[8px]  ${bgColor}`}
-        >
-          {status}
-        </span>
+        <span className={`px-3 py-1 rounded-[8px]  ${bgColor}`}>{status}</span>
       );
     },
   },
@@ -91,7 +87,7 @@ const UpcomingDates = () => {
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
-    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm">
+    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm overflow-x-auto">
       <div className="">
         <p className="text-lg text-Primary font-bold">Upcoming Dates</p>
         <Radio.Group
@@ -108,6 +104,8 @@ const UpcomingDates = () => {
         columns={columns}
         dataSource={data}
         pagination={false}
+        responsive
+        scroll={{ x: "max-content" }}
       />
     </div>
   );

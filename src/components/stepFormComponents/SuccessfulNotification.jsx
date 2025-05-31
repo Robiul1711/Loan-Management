@@ -52,7 +52,7 @@ const SuccessfulNotification = () => {
             initial="initial"
             whileInView={"animate"}
             viewport={{ once: true, amount: 0.2 }}
-            className="bg-Secondary rounded-4xl min-w-[30%] text-white px-2 py-2 md:py-3.5 cursor-pointer mt-4 md:mt-10"
+            className="bg-Secondary rounded-4xl min-w-[50%] md:min-w-[30%] text-white px-2 py-2 md:py-3.5 cursor-pointer mt-4 md:mt-10"
           >
             Back To Home
           </motion.button>
