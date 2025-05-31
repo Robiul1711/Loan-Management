@@ -25,10 +25,7 @@ const CommonNavbar = ({ open, setOpen }) => {
           <GiHamburgerMenu color="black" size={26} />
         </span>
         <div className="flex items-center gap-4">
-          <Link
-            to={`/dashboard`}
-            className="text-[#1F3C37] text-[18px] md:text-[24px] font-semibold"
-          >
+          <span className="text-[#1F3C37] text-[18px] md:text-[24px] font-semibold">
             {pathname === "/dashboard"
               ? "Dashboard"
               : (pathname === "/dashboard/ripeCredit-Tracker" &&
@@ -41,12 +38,15 @@ const CommonNavbar = ({ open, setOpen }) => {
                 (pathname === "/dashboard/how-ripecredit-works" &&
                   "How RipeCredit Works") ||
                 (pathname === "/dashboard/setting" && "Settings")}
-          </Link>
+          </span>
           {pathname === "/dashboard/request-a-loan" && (
             <>
-              <p className="text-[#1F3C37] text-[18px] md:text-[24px] font-semibold">
+              <Link
+                to="/dashboard"
+                className="text-[#1F3C37] text-[18px] md:text-[24px] font-semibold hover:underline"
+              >
                 Dashboard
-              </p>{" "}
+              </Link>
               <MdArrowForwardIos className="text-[#1F3C37]" />
             </>
           )}
