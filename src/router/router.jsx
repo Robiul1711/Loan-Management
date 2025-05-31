@@ -11,6 +11,7 @@ import SuccessfulNotification from "@/components/stepFormComponents/SuccessfulNo
 import AdminLayout from "@/layout/AdminLayout";
 import Layout from "@/layout/Layout";
 import About from "@/pages/about/About";
+import AccountSetting from "@/pages/account_setting/AccountSetting";
 import ContactUs from "@/pages/contactUs/ContactUs";
 import Home from "@/pages/home/Home";
 import Resources from "@/pages/resources/Resources";
@@ -108,6 +109,10 @@ const router = createBrowserRouter([
       {
         path: "/dashboard/how-ripecredit-works",
         element: <RipCreditWorks />,
+      },
+      {
+        path: "/dashboard/setting",
+        element: <AccountSetting />,
       },
 
     

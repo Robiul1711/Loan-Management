@@ -1,7 +1,7 @@
 
 export const DollarIcon = (props) => {
   return (
-<svg xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51" fill="none">
+<svg className="size-10  xl:size-auto" xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51" fill="none">
   <path d="M18.5669 30.354C18.5669 33.0415 20.6294 35.2082 23.1919 35.2082H28.4211C30.6502 35.2082 32.4627 33.3123 32.4627 30.979C32.4627 28.4373 31.3586 27.5415 29.7127 26.9582L21.3169 24.0415C19.6711 23.4582 18.5669 22.5623 18.5669 20.0207C18.5669 17.6873 20.3794 15.7915 22.6086 15.7915H27.8377C30.4002 15.7915 32.4627 17.9582 32.4627 20.6457" stroke="white" stroke-width="2.52083" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M25.5 13V38" stroke="white" stroke-width="2.52083" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M31.7503 46.3337H19.2503C8.83366 46.3337 4.66699 42.167 4.66699 31.7503V19.2503C4.66699 8.83366 8.83366 4.66699 19.2503 4.66699H31.7503C42.167 4.66699 46.3337 8.83366 46.3337 19.2503V31.7503C46.3337 42.167 42.167 46.3337 31.7503 46.3337Z" stroke="white" stroke-width="2.52083" stroke-linecap="round" stroke-linejoin="round"/>
@@ -10,7 +10,7 @@ export const DollarIcon = (props) => {
 };
 export const Schedule = (props) => {
   return (
-<svg xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51" fill="none">
+<svg className="size-10  xl:size-auto" xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51" fill="none">
   <path d="M25.5 12.0835H46.3333" stroke="white" stroke-width="2.52" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M30.125 4.6665H41.7083C45.4167 4.6665 46.3333 5.58317 46.3333 9.24984V17.8123C46.3333 21.479 45.4167 22.3957 41.7083 22.3957H30.125C26.4167 22.3957 25.5 21.479 25.5 17.8123V9.24984C25.5 5.58317 26.4167 4.6665 30.125 4.6665Z" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M4.66699 36.0417H25.5003" stroke="white" stroke-width="2.52" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
@@ -22,7 +22,7 @@ export const Schedule = (props) => {
 };
 export const Warning = (props) => {
   return (
-<svg xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51" fill="none">
+<svg className="size-10  xl:size-auto" xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51" fill="none">
   <path d="M25.5 19.25V29.6667" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M25.5001 45.104H12.8751C5.64598 45.104 2.62515 39.9373 6.12514 33.6248L12.6251 21.9165L18.7501 10.9165C22.4585 4.229 28.5418 4.229 32.2501 10.9165L38.3751 21.9373L44.8751 33.6457C48.3751 39.9582 45.3335 45.1248 38.1251 45.1248H25.5001V45.104Z" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M25.4883 35.9167H25.507" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>

@@ -13,12 +13,9 @@ const columns = [
     title: "Amount",
     dataIndex: "amount",
   },
+
   {
-    title: "Loans Issue Date",
-    dataIndex: "loanissuedate",
-  },
-  {
-    title: "Payment Close Date",
+    title: "Due Dates",
     dataIndex: "status",
   },
   {
@@ -37,7 +34,7 @@ const data = [
     key: "1",
     name: "John Brown",
     amount: 32,
-    loanissuedate: "12-09-25",
+
     status: "12-09-25",
       view: "view",
   },
@@ -45,7 +42,7 @@ const data = [
     key: "2",
     name: "Jim Green",
     amount: 42,
-    loanissuedate: "12-09-25",
+
     status: "12-09-25",
       view: "view",
   },
@@ -53,7 +50,7 @@ const data = [
     key: "3",
     name: "Joe Black",
     amount: 32,
-    loanissuedate: "12-09-25",
+
     status: "12-09-25",
       view: "view",
   },
@@ -61,7 +58,7 @@ const data = [
     key: "4",
     name: "Disabled User",
     amount: 99,
-    loanissuedate: "12-09-25",
+
     status: "12-09-25",
     view: "view",
   },
