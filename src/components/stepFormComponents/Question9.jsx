@@ -10,7 +10,7 @@ import {
 import Title from "../common/Title";
 import { ImageProvider } from "../common/ImageProvider";
 
-const Question9 = ({ onNext }) => {
+const Question9 = ({ onNext, onPrevious }) => {
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
@@ -46,7 +46,9 @@ const Question9 = ({ onNext }) => {
           <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
             <div className="flex flex-col text-left">
               <span className="text-sm text-gray-400 pb-1">Loan Amount</span>
-              <span className="text-base md:text-lg text-Primary font-medium">$50</span>
+              <span className="text-base md:text-lg text-Primary font-medium">
+                $50
+              </span>
             </div>
             <img
               src={ImageProvider.edit}
@@ -65,7 +67,9 @@ const Question9 = ({ onNext }) => {
           <div className="w-full px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg flex justify-between items-center">
             <div className="flex flex-col text-left">
               <span className="text-sm text-gray-400 pb-1">Loan purpose</span>
-              <span className="text-base md:text-lg text-Primary font-medium">Gas</span>
+              <span className="text-base md:text-lg text-Primary font-medium">
+                Gas
+              </span>
             </div>
             <img
               src={ImageProvider.edit}
@@ -187,7 +191,10 @@ const Question9 = ({ onNext }) => {
         viewport={{ once: true, amount: 0.2 }}
         className="flex justify-between items-center gap-6 w-full mt-4 md:mt-12"
       >
-        <button className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer">
+        <button
+          onClick={onPrevious}
+          className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
+        >
           Previous
         </button>
         <button
