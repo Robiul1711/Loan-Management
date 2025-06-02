@@ -11,6 +11,7 @@ const columns = [
   {
     title: "Amount",
     dataIndex: "amount",
+    render: (amount) => amount.toLocaleString(),
   },
   {
     title: "Date",
@@ -45,28 +46,28 @@ const data = [
   {
     key: "1",
     name: "John Brown",
-    amount: 32,
+    amount: 1300,
     date: "12-09-25",
     status: "Repayment",
   },
   {
     key: "2",
     name: "Jim Green",
-    amount: 42,
+    amount: 1999,
     date: "12-09-25",
     status: "Due",
   },
   {
     key: "3",
     name: "Joe Black",
-    amount: 32,
+    amount: 8222,
     date: "12-09-25",
     status: "Repayment",
   },
   {
     key: "4",
     name: "Disabled User",
-    amount: 99,
+    amount: 1199,
     date: "12-09-25",
     status: "Due",
   },

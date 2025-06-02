@@ -1,3 +1,4 @@
+import { Select } from "antd";
 import { useForm } from "react-hook-form";
 
 const PersonalInfoForm = () => {
@@ -9,6 +10,9 @@ const PersonalInfoForm = () => {
 
   const onSubmit = (data) => {
     console.log(data);
+  };
+  const handleChange = (value) => {
+    console.log(`selected ${value}`);
   };
   return (
     <div className="max-w-xl sm:p-6 bg-[#fff] rounded-2xl sm:shadow-md">
@@ -32,7 +36,9 @@ const PersonalInfoForm = () => {
               className="w-full px-3 py-2 border border-gray-300 rounded-md"
             />
             {errors.firstName && (
-              <p className="text-red-500 text-sm mt-1">{errors.firstName.message}</p>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.firstName.message}
+              </p>
             )}
           </div>
           <div>
@@ -46,13 +52,17 @@ const PersonalInfoForm = () => {
               className="w-full px-3 py-2 border border-gray-300 rounded-md"
             />
             {errors.lastName && (
-              <p className="text-red-500 text-sm mt-1">{errors.lastName.message}</p>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.lastName.message}
+              </p>
             )}
           </div>
         </div>
 
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Email
+          </label>
           <input
             type="email"
             placeholder="michelle.rivera@example.com"
@@ -71,17 +81,23 @@ const PersonalInfoForm = () => {
           <input
             type="tel"
             placeholder="(270)555-0117"
-            {...register("phoneNumber", { required: "Phone number is required" })}
+            {...register("phoneNumber", {
+              required: "Phone number is required",
+            })}
             className="w-full px-3 py-2 border border-gray-300 rounded-md"
           />
           {errors.phoneNumber && (
-            <p className="text-red-500 text-sm mt-1">{errors.phoneNumber.message}</p>
+            <p className="text-red-500 text-sm mt-1">
+              {errors.phoneNumber.message}
+            </p>
           )}
         </div>
 
         <div className="grid grid-cols-2 gap-4 mb-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              City
+            </label>
             <input
               type="text"
               placeholder="Korbach"
@@ -93,22 +109,40 @@ const PersonalInfoForm = () => {
             )}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
-            <input
-              type="text"
-              placeholder="Musterstrabe Berline"
-              {...register("state", { required: "State is required" })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md"
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              State
+            </label>
+            <Select
+              className="w-full custom-select-xl"
+              defaultValue="Musterstrabe Berline"
+              onChange={handleChange}
+              options={[
+                {
+                  value: "Musterstrabe Berline",
+                  label: "Musterstrabe Berline",
+                },
+                { value: "Calif", label: "Calif" },
+                { value: "pak", label: "Pak" },
+                { value: "Calif", label: "Calif" },
+                { value: "ind", label: "Ind" },
+                { value: "ban", label: "Ban" },
+                { value: "Calif", label: "Calif" },
+                { value: "pak", label: "Pak" },
+              ]}
             />
             {errors.state && (
-              <p className="text-red-500 text-sm mt-1">{errors.state.message}</p>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.state.message}
+              </p>
             )}
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-4 mb-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Zip Code</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Zip Code
+            </label>
             <input
               type="text"
               placeholder="45314"
@@ -116,19 +150,28 @@ const PersonalInfoForm = () => {
               className="w-full px-3 py-2 border border-gray-300 rounded-md"
             />
             {errors.zipCode && (
-              <p className="text-red-500 text-sm mt-1">{errors.zipCode.message}</p>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.zipCode.message}
+              </p>
             )}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Gender</label>
-            <input
-              type="text"
-              placeholder="Male"
-              {...register("gender", { required: "Gender is required" })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md"
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Gender
+            </label>
+            <Select
+              className="w-full custom-select-xl"
+              defaultValue="Female"
+              onChange={handleChange}
+              options={[
+                { value: "Female", label: "Female" },
+                { value: "Male", label: "Male" },
+              ]}
             />
             {errors.gender && (
-              <p className="text-red-500 text-sm mt-1">{errors.gender.message}</p>
+              <p className="text-red-500 text-sm mt-1">
+                {errors.gender.message}
+              </p>
             )}
           </div>
         </div>

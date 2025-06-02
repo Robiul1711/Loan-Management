@@ -17,11 +17,6 @@ const Footer = () => {
               className="mb-4 text-white cursor-pointer w-[60px] sm:w-[80px] md:w-[100px] lg:w-auto"
             />
           </Link>
-
-          <p className="text-[#D5D5D5] leading-relaxed">
-            Lorem ipsum dolor sit amet consectetur. <br /> Orci amet blandit
-            nunc amet quam sit.
-          </p>
         </div>
 
         {/* Right: Links */}
@@ -72,12 +67,11 @@ const Footer = () => {
             </p>
             <ul className="text-[#D5D5D5] space-y-3  flex flex-col items-start">
               <li className="cursor-pointer">Learn</li>
-              <li className="cursor-pointer">Credit Score</li>
               <li className="cursor-pointer">Loan Calculator</li>
               <li className="cursor-pointer">Payment Calculator</li>
-              <li className="cursor-pointer">Interest Calculator</li>
-              <li className="cursor-pointer">Inflation Calculator</li>
-              <li className="cursor-pointer">Help center</li>
+              <Link to={"/contact"}>
+                <li className="cursor-pointer">Help center</li>
+              </Link>
             </ul>
           </div>
         </div>

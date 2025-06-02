@@ -40,9 +40,9 @@ const CalendarModal = ({
         className="px-4 py-3.5 border border-[#9292924D] rounded-lg w-full flex justify-between items-center cursor-pointer bg-white"
       >
         <span className="text-gray-700">
-          {selectedDate ? format(selectedDate, "dd/MM/yyyy") : placeholder}
+          {selectedDate ? format(selectedDate, "MM/dd/yyyy") : placeholder}
         </span>
-        <span className="text-gray-400 text-sm">DD / MM / YYYY</span>
+        <span className="text-gray-400 text-sm">MM / DD / YYYY</span>
       </div>
       {isOpen && (
         <div className="absolute top-full left-0 mt-1 z-50 bg-white shadow-lg border rounded-xl w-[320px]">
