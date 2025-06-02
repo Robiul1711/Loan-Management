@@ -5,6 +5,7 @@ import "react-day-picker/dist/style.css";
 import { format } from "date-fns";
 import { Select } from "antd";
 import { CheckIcon } from "../common/adminIcon/DashboardIcons";
+import CalendarModal from "../common/adminIcon/CalenderModal";
 const options = [
   { label: "gold", value: "gold" },
   { label: "lime", value: "lime" },
@@ -20,17 +21,11 @@ const labelRender = (props) => {
 };
 const RequestALoan = () => {
   const [isLeft, setIsLeft] = useState(true);
-  const [isOpen, setIsOpen] = useState(false);
-  const [isOpen1, setIsOpen1] = useState(false);
-  const [selected1, setSelected1] = useState();
+  const [startDate, setStartDate] = useState(null);
 
-  const handleDateSelect1 = (date) => {
-    setSelected1(date);
-    setIsOpen1(false);
-  };
   return (
     <div className="p-6 bg-[#F9FCF8] rounded-2xl w-full">
-      <Title level="title32">Your New Debit is $100</Title>
+      <Title level="title32">Loan</Title>
       <div className="mt-4 flex flex-col lg:flex-row gap-4 w-full justify-between rounded-2xl ">
         <div className="p-6 bg-white border rounded-2xl w-full lg:w-[50%]">
           <Title level="title18" className="text-Primary !font-semibold">
@@ -73,36 +68,20 @@ const RequestALoan = () => {
                 $100
               </p>
             </div>
-            <label htmlFor="name" className="block text-lg font-medium ">
+            <label htmlFor="name" className="block text-lg font-medium pt-4">
               Select your pay schedule
             </label>
-            <div className="relative">
-              <div
-                onClick={() => setIsOpen1(!isOpen)}
-                className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full flex justify-between items-center cursor-pointer bg-white"
-              >
-                <span className="text-gray-700">
-                  {selected1 ? format(selected1, "dd/MM/yyyy") : "Birth Date"}
-                </span>
-                <span className="text-gray-400 text-sm">DD / MM / YYYY</span>
-              </div>
-
-              {isOpen1 && (
-                <div className="absolute top-full left-0 mt-1 mb-4 z-50 bg-white shadow-lg border rounded-xl w-[320px]">
-                  <DayPicker
-                    mode="single"
-                    selected={selected1}
-                    onSelect={handleDateSelect1}
-                  />
-                </div>
-              )}
-            </div>
+            <CalendarModal
+              selectedDate={startDate}
+              setSelectedDate={setStartDate}
+              placeholder="Birth Date"
+            />
             <div>
               <label
                 htmlFor="name"
                 className="block text-lg  mb-2 font-medium "
               >
-                When will you get the money?
+                What is your pay cycle?
               </label>
               <Select
                 labelRender={labelRender}

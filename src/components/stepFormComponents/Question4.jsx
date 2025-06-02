@@ -10,11 +10,15 @@ import {
 import Title from "../common/Title";
 import "react-day-picker/dist/style.css";
 import CalendarModal from "../common/adminIcon/CalenderModal";
+import { Select } from "antd";
 
 const Question4 = ({ onNext, onPrevious }) => {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
 
+  const handleChange = (value) => {
+    console.log(`selected ${value}`);
+  };
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
@@ -70,28 +74,6 @@ const Question4 = ({ onNext, onPrevious }) => {
             className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
           />
         </div>
-        {/* date picker */}
-        {/* <div className="relative" ref={ref}>
-          <div
-            onClick={() => setIsOpen(!isOpen)}
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full flex justify-between items-center cursor-pointer bg-white"
-          >
-            <span className="text-gray-700">
-              {selected ? format(selected, "dd/MM/yyyy") : "Birth Date"}
-            </span>
-            <span className="text-gray-400 text-sm">DD / MM / YYYY</span>
-          </div>
-
-          {isOpen && (
-            <div className="absolute top-full left-0 mt-1 mb-4 z-50 bg-white shadow-lg border rounded-xl w-[320px]">
-              <DayPicker
-                mode="single"
-                selected={selected}
-                onSelect={handleDateSelect}
-              />
-            </div>
-          )}
-        </div> */}
         <CalendarModal
           label="Start Date"
           selectedDate={startDate}
@@ -110,16 +92,26 @@ const Question4 = ({ onNext, onPrevious }) => {
             className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
           />
         </div>
-        <div className="flex flex-col md:flex-row gap-6">
-          <input
-            type="text"
-            placeholder="State"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+        <div className="flex flex-col md:flex-row items-center gap-6">
+          <Select
+            className="custom-select"
+            style={{ width: "100%", height: "62px" }}
+            defaultValue="State"
+            onChange={handleChange}
+            options={[
+              { value: "Ariz", label: "Ariz" },
+              { value: "Calif", label: "Calif" },
+              { value: "uk", label: "Uk" },
+              { value: "us", label: "Us" },
+              { value: "ind", label: "Ind" },
+              { value: "ban", label: "Ban" },
+              { value: "pak", label: "Pak" },
+            ]}
           />
           <input
             type="text"
             placeholder="ZIP Code"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 h-[62px] border border-[#9292924D] rounded-lg w-full"
           />
         </div>
       </motion.form>
@@ -199,16 +191,26 @@ const Question4 = ({ onNext, onPrevious }) => {
               className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
             />
           </div>
-          <div className="flex flex-col md:flex-row gap-6">
-            <input
-              type="text"
-              placeholder="State"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          <div className="flex flex-col md:flex-row items-center gap-6">
+            <Select
+              className="custom-select"
+              style={{ width: "100%", height: "62px" }}
+              defaultValue="State"
+              onChange={handleChange}
+              options={[
+                { value: "Ariz", label: "Ariz" },
+                { value: "Calif", label: "Calif" },
+                { value: "uk", label: "Uk" },
+                { value: "us", label: "Us" },
+                { value: "ind", label: "Ind" },
+                { value: "ban", label: "Ban" },
+                { value: "pak", label: "Pak" },
+              ]}
             />
             <input
               type="text"
               placeholder="ZIP Code"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 h-[62px] border border-[#9292924D] rounded-lg w-full"
             />
           </div>
         </motion.form>

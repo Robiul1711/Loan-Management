@@ -70,8 +70,8 @@ const CommonNavbar = ({ open, setOpen }) => {
               </span>
             </Link>
           </PopoverTrigger>
-          <PopoverContent className="w-sm lg:w-xl p-4 mt-2 mr-4 md:mr-0 rounded-lg shadow-lg space-y-2">
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+          <PopoverContent className="w-sm lg:w-xl mt-2 mr-4 md:mr-0 rounded-lg shadow-lg space-y-3">
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4 mx-2">
               <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
                 <AvatarIcon />
               </div>
@@ -80,12 +80,12 @@ const CommonNavbar = ({ open, setOpen }) => {
                   Your Family loan’s{" "}
                   <span className="text-Secondary">2nd milestone</span> is near
                   by. Paid{" "}
-                  <span className="text-Secondary">date 12 June 2025</span>
+                  <span className="text-Secondary">date June 12, 2025</span>
                 </p>
                 <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
               </div>
             </div>
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4 mx-2">
               <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#1FB4FF] flex justify-center items-center">
                 <AvatarIcon />
               </div>
@@ -94,12 +94,12 @@ const CommonNavbar = ({ open, setOpen }) => {
                   Your Family loan’s{" "}
                   <span className="text-Secondary">2nd milestone</span> is near
                   by. Paid{" "}
-                  <span className="text-Secondary">date 12 June 2025</span>
+                  <span className="text-Secondary">date June 12, 2025</span>
                 </p>
                 <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
               </div>
             </div>
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4">
+            <div className="flex border p-3 rounded-2xl shadow-sm gap-4 mx-2">
               <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
                 <AvatarIcon />
               </div>
@@ -108,7 +108,7 @@ const CommonNavbar = ({ open, setOpen }) => {
                   Your Family loan’s{" "}
                   <span className="text-Secondary">2nd milestone</span> is near
                   by. Paid{" "}
-                  <span className="text-Secondary">date 12 June 2025</span>
+                  <span className="text-Secondary">date June 12, 2025</span>
                 </p>
                 <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
               </div>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   SlideDown,
@@ -12,6 +12,23 @@ import OTPInput from "react-otp-input";
 
 const Question5 = ({ onNext, onPrevious }) => {
   const [OTP, setOTP] = useState("");
+  const [seconds, setSeconds] = useState(56);
+  const [resendAvailable, setResendAvailable] = useState(false);
+
+  useEffect(() => {
+    if (seconds > 0) {
+      const timer = setTimeout(() => setSeconds(seconds - 1), 1000);
+      return () => clearTimeout(timer);
+    } else {
+      setResendAvailable(true);
+    }
+  }, [seconds]);
+
+  const handleResend = () => {
+    setOTP("");
+    setSeconds(56);
+    setResendAvailable(false);
+  };
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
@@ -43,19 +60,9 @@ const Question5 = ({ onNext, onPrevious }) => {
         viewport={{ once: true, amount: 0.2 }}
       >
         <Title level="title18" className="my-4">
-          Enter the ETP code that we sent your email m******y@gmail.com, Be
-          careful not to share code with anyone
-        </Title>
-      </motion.div>
-      <motion.div
-        variants={SlideLeft(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <Title level="title18" className="my-4 md:mt-8">
-          We've sent a 6-digit verification code to your email. Check your spam
-          folder in case you didn't receive the code.
+          We'e sent a 6-digit verification code to your m*****y@gmail.com email.
+          Check your spam/junk folder in case you didn't receive the code.
+          Please do not share this code with anyone.
         </Title>
       </motion.div>
 
@@ -66,7 +73,7 @@ const Question5 = ({ onNext, onPrevious }) => {
         viewport={{ once: true, amount: 0.2 }}
         className="my-6 pb-6"
       >
-        <div className="flex items-center gap-6 w-full">
+        <div className="flex flex-col items-center gap-6 w-full lg:ml-20">
           <OTPInput
             value={OTP}
             onChange={setOTP}
@@ -83,10 +90,26 @@ const Question5 = ({ onNext, onPrevious }) => {
             renderInput={(props) => (
               <input
                 {...props}
-                className=" border border-[#9292924D] rounded-lg text-[28px] text-[#3F6534] text-center outline-none"
+                className=" border border-[#9292924D] rounded-lg text-[38px] text-[#3F6534] text-center outline-none"
               />
             )}
           />
+          <div className="py-8">
+            {!resendAvailable ? (
+              <p className="">
+                You can resend the code in{" "}
+                <span className="text-[#3F6534] font-medium">{seconds}</span>{" "}
+                Seconds
+              </p>
+            ) : (
+              <button
+                onClick={handleResend}
+                className="text-[#3F6534] underline hover:text-[#3F6534] transition-all duration-150"
+              >
+                Resend Code
+              </button>
+            )}
+          </div>
         </div>
       </motion.div>
 

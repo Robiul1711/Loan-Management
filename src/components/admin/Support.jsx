@@ -1,6 +1,5 @@
 import React from "react";
 import Title from "../common/Title";
-import FAQ from "../common/FAQ";
 import AsnwerQustion from "./AsnwerQustion";
 
 const Support = () => {
@@ -11,6 +10,9 @@ const Support = () => {
       <div className="mt-6 flex flex-col lg:flex-row gap-6">
         {/* Form Section */}
         <form className="w-full lg:w-1/2 bg-white border rounded-2xl p-6 text-Primary space-y-5">
+          <h2 className="text-xl font-medium mb-4">
+            Please provide your information
+          </h2>
           <div className="flex flex-col md:flex-row gap-4">
             <div className="w-full">
               <label

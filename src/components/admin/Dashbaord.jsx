@@ -13,7 +13,7 @@ import { Link } from "react-router-dom";
 const data = [
   {
     title: "Total loan balance",
-    count: "$1500",
+    count: "$1,500",
     loan: "",
     date: "12% increase from last month",
     icon: <DollarIcon />,
@@ -43,17 +43,22 @@ const Dashbaord = () => {
           </h1>
           <p>Welcome back.</p>
         </div>
-        <Link
-          to={"/dashboard/request-a-loan"}
-          className="relative overflow-hidden group bg-transparent text-lg font-semibold border-2 border-Primary rounded-full px-8 py-2 sm:py-4 h-[40px] sm:h-[60px] w-[250px] sm:w-[270px] md:w-xs cursor-pointer  hover:bg-Secondary/10   inline-flex items-center justify-center"
-        >
-          <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-[-100%] whitespace-nowrap">
-            + Request a new loan
-          </span>
-          <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 translate-y-full group-hover:translate-y-0 whitespace-nowrap">
-            + Request a new loan
-          </span>
-        </Link>
+        <div className="flex flex-col md:flex-row items-center gap-5">
+          <Link
+            to={"/dashboard/request-a-loan"}
+            className="relative overflow-hidden group bg-transparent text-lg font-semibold border-2 border-Primary rounded-full px-8 py-2 sm:py-4 h-[40px] sm:h-[60px] w-[250px] sm:w-[270px] md:w-xs cursor-pointer  hover:bg-Secondary/10   inline-flex items-center justify-center"
+          >
+            <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-[-100%] whitespace-nowrap">
+              + Request a new loan
+            </span>
+            <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 translate-y-full group-hover:translate-y-0 whitespace-nowrap">
+              + Request a new loan
+            </span>
+          </Link>
+          <button className="text-lg font-semibold border-2 bg-Secondary text-white rounded-full px-8 py-2 sm:py-4 h-[40px] sm:h-[60px] w-[230px] sm:w-[250px] md:w-xs cursor-pointer  inline-flex items-center justify-center">
+            Make Payment
+          </button>
+        </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
         {data.map((item, index) => {

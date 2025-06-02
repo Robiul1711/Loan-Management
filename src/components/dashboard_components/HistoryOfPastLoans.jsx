@@ -11,10 +11,11 @@ const columns = [
   {
     title: "Amount",
     dataIndex: "amount",
+    render: (amount) => amount.toLocaleString(),
   },
   {
-    title: "loans Issue Date",
-    dataIndex: "loanissuedate",
+    title: "Loans",
+    dataIndex: "loans",
   },
   {
     title: "Payment Close Date",
@@ -27,29 +28,29 @@ const data = [
   {
     key: "1",
     name: "John Brown",
-    amount: 32,
-    loanissuedate: "12-09-25",
+    amount: 1132,
+    loans: "12-09-25",
     status: "12-09-25",
   },
   {
     key: "2",
     name: "Jim Green",
-    amount: 42,
-    loanissuedate: "12-09-25",
+    amount: 2242,
+    loans: "12-09-25",
     status: "12-09-25",
   },
   {
     key: "3",
     name: "Joe Black",
-    amount: 32,
-    loanissuedate: "12-09-25",
+    amount: 3332,
+    loans: "12-09-25",
     status: "12-09-25",
   },
   {
     key: "4",
     name: "Disabled User",
-    amount: 99,
-    loanissuedate: "12-09-25",
+    amount: 1199,
+    loans: "12-09-25",
     status: "12-09-25",
   },
 ];

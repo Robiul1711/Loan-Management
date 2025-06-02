@@ -34,7 +34,7 @@ const AsnwerQustion = () => {
     {
       question: "How long does it take to get approved ?",
       answer:
-        "We aim to respond within 24-48 hours after you submit a consultation request.",
+        "You will pay a flat service fee - which depends on the loan you choose, and a $10 origination fee upon approval.",
     },
   ];
 
