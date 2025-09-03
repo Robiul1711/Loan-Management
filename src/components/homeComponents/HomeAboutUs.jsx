@@ -8,8 +8,16 @@ import {
   SlideRight,
   SlideUp,
 } from "@/animation/animation";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const HomeAboutUs = () => {
+    const axiosPublic = useAxiosPublic();
+  const { data: aboutSection } = useQuery({
+    queryKey: ["about-section"],
+    queryFn: () => axiosPublic.get("/cms/home-page/about-section"),
+  });
+  console.log(aboutSection?.data?.data);
   return (
     <div className="section-padding-x section-padding-y">
       <div className="flex flex-col md:flex-row justify-between items-center gap-6">
@@ -20,7 +28,7 @@ const HomeAboutUs = () => {
           viewport={{ once: true, amount: 0.2 }}
           className="w-full md:w-[40%]"
         >
-          <img className="h-[390px] md:h-auto" src={image} alt="image" />
+          <img className="h-[390px] md:h-auto" src={aboutSection?.data?.data?.image || image} alt="image" />
         </motion.div>
         <div className="w-full md:w-[50%]">
           <motion.button
@@ -30,7 +38,7 @@ const HomeAboutUs = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="px-2.5 py-1.5 text-sm text-[#1F3C37] border-Secondary border rounded-2xl mb-1"
           >
-            About Us
+           {aboutSection?.data?.data?.title}
           </motion.button>
           <motion.div
             variants={SlideLeft(0.2)}
@@ -39,7 +47,7 @@ const HomeAboutUs = () => {
             viewport={{ once: true, amount: 0.2 }}
           >
             <Title level="title32" className="!text-[#1F3C37] my-3">
-              Empowering You with Smarter Financial Choices
+              {aboutSection?.data?.data?.sub_title}
             </Title>
           </motion.div>
           <motion.div
@@ -49,11 +57,7 @@ const HomeAboutUs = () => {
             viewport={{ once: true, amount: 0.2 }}
           >
             <Title level="title16">
-              We're a mission-driven lending platform created to make personal
-              loans more accessible, transparent, and tailored to real life. By
-              combining smart technology with a human-first approach, we help
-              people get the funds they need—without the stress or complexity of
-              traditional lending.
+              {aboutSection?.data?.data?.description}
             </Title>
           </motion.div>
         </div>
