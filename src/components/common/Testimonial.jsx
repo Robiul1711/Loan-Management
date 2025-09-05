@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { SlideDown, SlideRight, SlideUp } from "@/animation/animation";
 import Title from "./Title";
-import { Star } from "./icon";
 import { ImageProvider } from "./ImageProvider";
 
 // swiper
@@ -12,14 +11,15 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
+import StarRating from "./StarRating";
 const Testimonial = () => {
-      const axiosPublic = useAxiosPublic();
+  const axiosPublic = useAxiosPublic();
 
   const { data: testimonial } = useQuery({
     queryKey: ["tesimonial-section"],
     queryFn: () => axiosPublic.get("/cms/home-page/testimonial-section"),
   });
-console.log(testimonial?.data?.data?.contents);
+
   return (
     <div className="section-padding-x section-padding-y">
       <div className="text-center">
@@ -78,13 +78,10 @@ console.log(testimonial?.data?.data?.contents);
             <SwiperSlide key={index}>
               <div className="max-w-lg w-full p-6 border rounded-2xl h-full flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-1.5 py-2">
-                    <Star />
-                    <Star />
-                    <Star />
-                    <Star />
-                    <Star />
-                  </div>
+                  {console.log(review.stars)}
+                  {/* Dynamic Rating */}
+
+            <StarRating rating={Number(review.stars) || 0} size={22} activeColor="#facc15" inactiveColor="#e5e7eb" />
 
                   <Title level="title16" className="py-6">
                     {review.tagline}
@@ -92,12 +89,16 @@ console.log(testimonial?.data?.data?.contents);
                 </div>
 
                 <div className="flex items-center gap-4 mt-4">
-                  <img src={review.image} alt="image" className="w-12 h-12" />
+                  <img
+                    src={review.image}
+                    alt={review.name}
+                    className="w-12 h-12 rounded-full object-cover"
+                  />
                   <div>
                     <h2 className="text-Primary text-[22px] font-semibold">
                       {review.name}
                     </h2>
-                    <p className="text-Light">{review.position}</p>
+                    <p className="text-Light">{review.designation}</p>
                   </div>
                 </div>
               </div>

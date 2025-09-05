@@ -8,8 +8,16 @@ import {
   SlideUp,
 } from "@/animation/animation";
 import Title from "../common/Title";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 
 const CreditTracker = () => {
+            const axiosPublic = useAxiosPublic();
+
+  const { data: ripeCredit } = useQuery({
+    queryKey: ["ripe-credit-tracker-section"],
+    queryFn: () => axiosPublic.get("/cms/resource-page/ripe-credit-tracker-section"),
+  });
   return (
     <div className="section-padding-x section-padding-y">
       <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
@@ -20,7 +28,7 @@ const CreditTracker = () => {
           viewport={{ once: true, amount: 0.2 }}
           className="w-full lg:w-[40%]"
         >
-          <img className="h-[390px] md:h-auto" src={image} alt="" />
+          <img className="h-[390px] md:h-auto" src={ ripeCredit?.data?.data?.image || image} alt="" />
         </motion.div>
         <div className="w-full lg:w-[50%]">
           <motion.button
@@ -30,7 +38,7 @@ const CreditTracker = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="px-2.5 py-1.5 text-sm text-[#1F3C37] font-medium border-Secondary border rounded-2xl mb-1"
           >
-            RipeCredit tracker guide
+            {ripeCredit?.data?.data?.title}
           </motion.button>
           <motion.div
             variants={SlideLeft(0.2)}
@@ -39,7 +47,7 @@ const CreditTracker = () => {
             viewport={{ once: true, amount: 0.2 }}
           >
             <Title level="title32" className="!text-[#1F3C37] my-3">
-              Grow Your Financial Strength with Every Payment
+              {ripeCredit?.data?.data?.sub_title}
             </Title>
           </motion.div>
           <motion.div
@@ -49,12 +57,13 @@ const CreditTracker = () => {
             viewport={{ once: true, amount: 0.2 }}
           >
             <Title level="title16">
-              The RipeCredit Tracker is our internal system to reward trust and
-              consistency. We don’t use credit bureaus. We track behavior that
-              matters:
+              <span dangerouslySetInnerHTML={{ __html:     ripeCredit?.data?.data?.description }}>
+
+          
+              </span>
             </Title>
           </motion.div>
-          <motion.div
+          {/* <motion.div
             variants={SlideLeft(0.2)}
             initial="initial"
             whileInView={"animate"}
@@ -123,7 +132,7 @@ const CreditTracker = () => {
                 Early access to new tools and rewards
               </Title>
             </div>
-          </motion.div>
+          </motion.div> */}
         </div>
       </div>
     </div>

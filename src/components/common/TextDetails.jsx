@@ -2,8 +2,17 @@ import React from "react";
 import Title from "./Title";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight, SlideUp } from "@/animation/animation";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const TextDetails = () => {
+        const axiosPublic = useAxiosPublic();
+
+  const { data: CustomSection } = useQuery({
+    queryKey: ["custom-text-section"],
+    queryFn: () => axiosPublic.get("/cms/home-page/custom-text-section"),
+  });
+console.log(CustomSection?.data?.data);
   return (
     <>
       <hr />
@@ -15,19 +24,17 @@ const TextDetails = () => {
           viewport={{ once: true, amount: 0.2 }}
           className="mx-2"
         >
-          <Title level="title16">
-            Lorem ipsum dolor sit amet consectetur. Orci amet blandit nunc amet
-            quam sit. In faucibus ullamcorper dis venenatis scelerisque
-            placerat. Nulla in consequat orci laoreet. Nisl consectetur amet
-            amet et ac. Nisl vitae accumsan etiam morbi augue egestas orci
-            molestie tempor. Amet augue blandit aliquam pellentesque mauris
-            eleifend neque odio molestie. In congue eget massa pretium consequat
-            ipsum adipiscing sed. Pharetra semper id quam nisl. Vitae egestas
-            habitant sapien aenean.
-          </Title>
+<Title level="title16">
+  <span
+    dangerouslySetInnerHTML={{
+      __html: CustomSection?.data?.data?.description || "",
+    }}
+  />
+</Title>
+
         </motion.div>
 
-        <motion.div
+        {/* <motion.div
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
@@ -46,10 +53,10 @@ const TextDetails = () => {
             placerat lobortis quam amet lorem. Tortor libero eget enim ornare
             viverra odio a.
           </Title>
-        </motion.div>
+        </motion.div> */}
 
-        <hr className="my-12" />
-        <motion.div
+        {/* <hr className="my-12" /> */}
+        {/* <motion.div
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
@@ -268,7 +275,7 @@ const TextDetails = () => {
             arcu ultrices. Pellentesque et commodo sed non placerat lobortis
             quam amet lorem. Tortor libero eget enim ornare viverra odio a.
           </Title>
-        </motion.div>
+        </motion.div> */}
       </div>
     </>
   );

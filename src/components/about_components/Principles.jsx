@@ -3,6 +3,8 @@ import Title from "../common/Title";
 import principleLogo from "../../assets/images/pincipalLogo.png";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const Data = [
   {
@@ -54,6 +56,12 @@ const cardVariants = {
 };
 
 const Principles = () => {
+          const axiosPublic = useAxiosPublic();
+
+  const { data: HowItWorks } = useQuery({
+    queryKey: ["how-it-works-section"],
+    queryFn: () => axiosPublic.get("/cms/about-page/how-it-works-section"),
+  });
   const [ref, inView] = useInView({
     threshold: 0.1,
     triggerOnce: true
@@ -71,12 +79,12 @@ const Principles = () => {
           variants={cardVariants}
           className="text-Primary px-5 py-2.5 rounded-full border"
         >
-          How it works
+         {HowItWorks?.data?.data?.title}
         </motion.p>
         
         <motion.div variants={cardVariants}>
           <Title level="title56" className="w-full text-center">
-            The Principles That Guide Us
+         {HowItWorks?.data?.data?.sub_title}
           </Title>
         </motion.div>
         
@@ -85,15 +93,13 @@ const Principles = () => {
             level="title18"
             className="text-[#7E7E7E] max-w-[850px] w-full text-center"
           >
-            At RipeTwig, we've made it simple to get the support you need — no
-            hidden terms, no complicated processes. We never charge interest. You
-            only pay a transparent fee.
+            {HowItWorks?.data?.data?.description}
           </Title>
         </motion.div>
       </motion.div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-6 mt-10">
-        {Data.map((item, index) => (
+        {HowItWorks?.data?.data?.contents?.map((item, index) => (
           <motion.div
             key={item.id}
             variants={cardVariants}
@@ -102,7 +108,7 @@ const Principles = () => {
           >
             <div className="size-18 p-4 border rounded-full bg-white">
               <img
-                src={item.img}
+                src={item.image}
                 alt={item.title}
                 className="w-full h-full object-contain"
               />
@@ -114,7 +120,7 @@ const Principles = () => {
               level="title18"
               className="text-center text-[#7E7E7E] max-w-[448px]"
             >
-              {item.text}
+              {item.description}
             </Title>
           </motion.div>
         ))}

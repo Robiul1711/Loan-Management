@@ -2,22 +2,32 @@ import React from "react";
 import footer from "../../assets/icon/footer.png";
 import { Instragram } from "@/components/common/icon";
 import { Link } from "react-router-dom";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const Footer = () => {
+            const axiosPublic = useAxiosPublic();
+
+  const { data: Footer } = useQuery({
+    queryKey: ["footer"],
+    queryFn: () => axiosPublic.get("/cms/system-info"),
+  });
   return (
     <div className="bg-Primary w-full section-padding-x pt-10 md:pt-[70px] pb-5 md:pb-10 ">
       {/* Top Section */}
       <div className="flex flex-col md:flex-row md:justify-between gap-10">
         {/* Left: Logo & Description */}
-        <div className="lg:w-[40%]">
-          <Link to={"/"}>
-            <img
-              src={footer}
-              alt="icon"
-              className="mb-4 text-white cursor-pointer w-[60px] sm:w-[80px] md:w-[100px] lg:w-auto"
-            />
-          </Link>
-        </div>
+      <div className="lg:w-[40%]">
+  <Link to={"/"}>
+ <img
+  src={Footer?.data?.data?.logo || footer}
+  alt="icon"
+  className="mb-4 text-white cursor-pointer w-[80px] sm:w-[100px] md:w-[120px] lg:w-[140px] object-contain"
+/>
+
+  </Link>
+</div>
+
 
         {/* Right: Links */}
         <div className="lg:w-[60%] grid grid-cols-2 lg:grid-cols-3 gap-8">
@@ -84,7 +94,7 @@ const Footer = () => {
       <div className="flex flex-col md:flex-row justify-center lg:justify-between items-center gap-5 text-center">
         {/* Left Text */}
         <div className="flex flex-col  sm:flex-row flex-wrap items-center gap-4 text-[#D5D5D5] md:text-[16px]">
-          <p>© 2025 RipeTwig. All rights reserved.</p>
+          <p>{Footer?.data?.data?.copyright_text}</p>
           <p className="underline cursor-pointer">Privacy Policy</p>
           <p className="underline cursor-pointer"> Terms of Service</p>
           <p className="underline cursor-pointer">Cookies Settings</p>

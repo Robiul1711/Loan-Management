@@ -9,8 +9,17 @@ import { motion } from "framer-motion";
 import { ImageProvider } from "../common/ImageProvider";
 import Title from "../common/Title";
 import { Link } from "react-router-dom";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const LicencsBanner = () => {
+            const axiosPublic = useAxiosPublic();
+
+  const { data: StateLicensingHero } = useQuery({
+    queryKey: ["StateLicensingHero"],
+    queryFn: () => axiosPublic.get("/cms/state-licensing-page/hero-section"),
+  });
+  console.log(StateLicensingHero?.data?.data);
   return (
     <div className="flex flex-col md:flex-row items-center justify-between w-full py-12 gap-y-8 md:gap-0">
       {/* Left Image */}
@@ -33,7 +42,7 @@ const LicencsBanner = () => {
           viewport={{ once: true, amount: 0.2 }}
         >
           <Title level="title48" className="leading-[48px] md:leading-[60px]">
-            State Licensing
+           {StateLicensingHero?.data?.data?.title}
           </Title>
         </motion.div>
 
@@ -46,7 +55,7 @@ const LicencsBanner = () => {
         >
           <Link to={"/step-form"}>
             <button className="bg-Secondary rounded-4xl w-full text-white px-2 py-2 md:py-3.5 cursor-pointer text-base md:text-lg">
-              Check your rate
+           {StateLicensingHero?.data?.data?.button_text}
             </button>
           </Link>
         </motion.div>

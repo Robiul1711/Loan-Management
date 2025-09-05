@@ -3,7 +3,8 @@ import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animation";
 import Title from "../common/Title";
 
-const LicencsWithData = () => {
+const LicencsWithData = ({ stateData }) => {
+  console.log(stateData);
   return (
     <div className="section-padding-x section-padding-y border-t text-center">
       <motion.div
@@ -13,12 +14,15 @@ const LicencsWithData = () => {
         viewport={{ once: true, amount: 0.2 }}
       >
         <Title level="title32" className="!text-[#1F3C37] pb-6">
-          NMLS ID No. 936133
+         {stateData?.section_title}
         </Title>
       </motion.div>
 
       <div className="w-full lg:w-[54%] mx-auto my-6 space-y-4">
-        <motion.div
+        {
+          stateData?.contents?.map((item, index) => (
+     <motion.div
+          key={index}
           variants={SlideRight(0.2)}
           initial="initial"
           whileInView={"animate"}
@@ -26,18 +30,19 @@ const LicencsWithData = () => {
           className="text-start"
         >
           <h2 className="text-[22px] md:text-[32px] text-Primary font-medium mb-2">
-            Arizona
+            {item?.title}
           </h2>
           <div className="bg-[#F0F6EE] p-5 rounded-lg">
-            <p className="text-[#7E7E7E] pb-1">
-              Arizona Consumer Lender License No. CL-0945473
+            <p className="text-[#7E7E7E] pb-1" dangerouslySetInnerHTML={{ __html: item?.description }}>
+             
             </p>
-            <p className="text-[#4294FF] underline">
-              Arizona Consumer Lender License No. CL-0945473
-            </p>
+      
           </div>
         </motion.div>
-        <motion.div
+          ))
+        }
+   
+        {/* <motion.div
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
@@ -443,7 +448,7 @@ const LicencsWithData = () => {
               999-6642.
             </p>
           </div>
-        </motion.div>
+        </motion.div> */}
       </div>
     </div>
   );

@@ -18,6 +18,7 @@ const FAQ = () => {
     queryKey: ["faq-section"],
     queryFn: () => axiosPublic.get("/cms/home-page/faq-section"),
   });
+  console.log(faq?.data?.data);
   const [openItem, setOpenItem] = useState(null);
 
   return (
@@ -62,10 +63,10 @@ const FAQ = () => {
   >
     <AccordionItem value={`item-${index}`}>
       <AccordionTrigger className="text-[14px] md:text-[22px] pl-4 font-bold cursor-pointer">
-        {item.title}
+        {item.question}
       </AccordionTrigger>
       <AccordionContent className="font-light border-t p-4 border-white/40 data-[state=open]:text-white data-[state=open]:bg-[#3F6534]">
-        {item.description}
+        {item.answer}
       </AccordionContent>
     </AccordionItem>
   </Accordion>
