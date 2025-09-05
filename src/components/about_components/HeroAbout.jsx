@@ -4,8 +4,21 @@ import aboutRight from "../../assets/images/aboutRight.png";
 import Title from "../common/Title";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const HeroAbout = () => {
+          const axiosPublic = useAxiosPublic();
+
+  const { data: ourVision } = useQuery({
+    queryKey: ["our-vision-section"],
+    queryFn: () => axiosPublic.get("/cms/about-page/our-vision-section"),
+  });
+  const { data: ourmission } = useQuery({
+    queryKey: ["our-mission-section"],
+    queryFn: () => axiosPublic.get("/cms/about-page/our-mission-section"),
+  });
+  console.log(ourmission?.data?.data);
   const controls = useAnimation();
   const [ref1, inView1] = useInView({
     threshold: 0.1,
@@ -72,7 +85,7 @@ const HeroAbout = () => {
           className="w-full lg:w-1/2 flex items-center justify-center order-2 lg:order-1"
         >
           <img 
-            src={aboutLeft} 
+            src={ourVision?.data?.data?.image || aboutLeft} 
             alt="Our vision illustration" 
             className="max-w-full h-auto"
           />
@@ -86,24 +99,18 @@ const HeroAbout = () => {
             variants={itemVariants}
             className="text-Primary px-5 py-2.5 rounded-full border flex items-start"
           >
-            Our Vision
+           {ourVision?.data?.data?.title}
           </motion.p>
           
           <motion.div variants={itemVariants}>
             <Title level="title56" className="w-full">
-              A New Standard for Lending
+              {ourVision?.data?.data?.sub_title}
             </Title>
           </motion.div>
           
           <motion.div variants={itemVariants}>
             <Title level="title18" className="text-[#7E7E7E] w-full">
-              We envision a future where short-term loans are built on clarity,
-              compassion, and empowerment — not confusion and hidden costs. Our
-              goal is to redefine lending by removing interest, ensuring fee
-              transparency, and rewarding responsible borrowers. Through
-              innovative tools like our Ripetwig-to-Ripetree loyalty tracker and
-              flexible repayment options, we're creating a system that supports
-              financial growth and trust.
+              {ourVision?.data?.data?.description}
             </Title>
           </motion.div>
         </motion.div>
@@ -125,26 +132,18 @@ const HeroAbout = () => {
             variants={itemVariants}
             className="text-Primary px-5 py-2.5 rounded-full border flex items-start"
           >
-            Our Mission
+           {ourmission?.data?.data?.title}
           </motion.p>
           
           <motion.div variants={itemVariants}>
             <Title level="title56" className="w-full">
-              Lending with Purpose, Built on Trust
+            {ourmission?.data?.data?.sub_title}
             </Title>
           </motion.div>
           
           <motion.div variants={itemVariants}>
             <Title level="title18" className="text-[#7E7E7E] w-full">
-              At RipeTwig, our mission is to provide transparent, interest-free
-              loans to those who have been overlooked or denied by traditional
-              lenders. We exist to support working individuals who need small
-              financial assistance for everyday life, offering fair solutions
-              without judgment. Rejecting the predatory practices of high interest
-              and profit-driven systems, we offer small, fair loans to those in
-              need, ensuring that our clients are never just numbers. We believe
-              in treating every customer with understanding, respect, and a
-              commitment to their financial well-being.
+            {ourmission?.data?.data?.description}
             </Title>
           </motion.div>
         </motion.div>
@@ -154,7 +153,7 @@ const HeroAbout = () => {
           className="w-full lg:w-1/2 flex items-center justify-center order-1 lg:order-2"
         >
           <img 
-            src={aboutRight} 
+            src={ourmission?.data?.data?.image || aboutRight} 
             alt="Our mission illustration" 
             className="max-w-full h-auto"
           />

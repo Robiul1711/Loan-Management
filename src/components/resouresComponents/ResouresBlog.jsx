@@ -4,8 +4,17 @@ import { SlideDown, SlideLeft, SlideUp } from "@/animation/animation";
 import Title from "../common/Title";
 import { ImageProvider } from "../common/ImageProvider";
 import { Link } from "react-router-dom";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const ResouresBlog = () => {
+            const axiosPublic = useAxiosPublic();
+
+  const { data: OurLatestBlogs } = useQuery({
+    queryKey: ["OurLatestBlogs"],
+    queryFn: () => axiosPublic.get("/cms/resource-page/blogs-section"),
+  });
+  console.log(OurLatestBlogs?.data?.data);
   return (
     <div className="section-padding-x section-padding-y">
       <div className="text-center">
@@ -16,7 +25,7 @@ const ResouresBlog = () => {
           viewport={{ once: true, amount: 0.2 }}
           className="px-2.5 py-1.5 text-sm text-[#1F3C37] border-Secondary border rounded-2xl mb-1"
         >
-          Blogs
+     {OurLatestBlogs?.data?.data?.section_title}
         </motion.button>
 
         <motion.div
@@ -27,7 +36,7 @@ const ResouresBlog = () => {
         >
           {" "}
           <Title level="title32" className="!text-[#1F3C37]">
-            Our Latest Blogs
+          {OurLatestBlogs?.data?.data?.title}
           </Title>
         </motion.div>
       </div>
@@ -53,37 +62,7 @@ const ResouresBlog = () => {
           </Link>
         </div>
 
-        <div className="border border-[#9292924D] rounded-xl p-8 shadow-md hover:shadow-lg transition-all duration-300 bg-white">
-          <img src={ImageProvider.blog2} alt="image" />
-          <Title level="title24" className="mt-3 py-4 !text-Primary">
-            Understand small-dollar loans
-          </Title>
-          <Title level="title16">
-            Lorem ipsum dolor sit amet consectetur. Tincidunt sit nam
-            condimentum turpis a...
-          </Title>
-          <Link to={"/blog-details"}>
-            <button className="font-semibold underline mt-10 text-Secondary cursor-pointer">
-              Learn More
-            </button>
-          </Link>
-        </div>
 
-        <div className="border border-[#9292924D] rounded-xl p-8 shadow-md hover:shadow-lg transition-all duration-300 bg-white">
-          <img src={ImageProvider.blog3} alt="image" />
-          <Title level="title24" className="mt-3 py-4 !text-Primary">
-            Avoid payday traps
-          </Title>
-          <Title level="title16">
-            Lorem ipsum dolor sit amet consectetur. Tincidunt sit nam
-            condimentum turpis a...
-          </Title>
-          <Link to={"/blog-details"}>
-            <button className="font-semibold underline mt-10 text-Secondary cursor-pointer">
-              Learn More
-            </button>
-          </Link>
-        </div>
       </motion.div>
     </div>
   );

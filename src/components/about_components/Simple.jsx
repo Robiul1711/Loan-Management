@@ -3,8 +3,17 @@ import sun from "../../assets/images/sun.png";
 import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const Simple = () => {
+          const axiosPublic = useAxiosPublic();
+
+  const { data: serviceSection } = useQuery({
+    queryKey: ["service-section"],
+    queryFn: () => axiosPublic.get("/cms/about-page/our-services-section"),
+  });
+  console.log(serviceSection?.data?.data);
   const [ref, inView] = useInView({
     threshold: 0.2,
     triggerOnce: true
@@ -25,7 +34,7 @@ const Simple = () => {
   return (
     <div 
       ref={ref}
-      style={{ backgroundImage: `url(${sun})` }}
+      style={{ backgroundImage: `url(${serviceSection?.data?.data?.image})` }}
       className="relative  sm:w-full h-[100vh] md:h-[120vh] lg:h-[150vh] bg-cover bg-center  bg-no-repeat"
     >
       {/* Background overlay for better text readability */}
@@ -42,7 +51,7 @@ const Simple = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          Our Services
+          {serviceSection?.data?.data?.title}
         </motion.p>
         
         <motion.div
@@ -50,7 +59,7 @@ const Simple = () => {
           transition={{ type: "spring", stiffness: 300 }}
         >
           <Title level="title56" className="w-full text-center  drop-shadow-md">
-            Simple, Clear, Supportive
+            {serviceSection?.data?.data?.description}
           </Title>
         </motion.div>
       </motion.div>

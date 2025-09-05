@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import Title from "../common/Title";
 import aboutBanner from "../../assets/images/aboutBanner.png";
 import { Link } from "react-router-dom";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 // Animation variants
 const containerVariants = {
@@ -26,6 +28,12 @@ const itemVariants = {
 };
 
 const AboutBanner = () => {
+        const axiosPublic = useAxiosPublic();
+
+  const { data: aboutHero } = useQuery({
+    queryKey: ["about-hero-section"],
+    queryFn: () => axiosPublic.get("/cms/about-page/hero-section"),
+  });
   return (
     <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-20 section-padding-x pt-10 pb-10 lg:pb-0">
       {/* Left Text Content with staggered motion */}
@@ -40,7 +48,7 @@ const AboutBanner = () => {
           variants={itemVariants}
           className="text-Primary px-5 py-2.5 rounded-full border mx-auto lg:mx-0"
         >
-          Our story
+    {aboutHero?.data?.data?.title}
         </motion.p>
 
         <motion.div variants={itemVariants}>
@@ -48,7 +56,7 @@ const AboutBanner = () => {
             level="title56"
             className="max-w-[660px] w-full mx-auto lg:mx-0"
           >
-            Discover the Journey of Our Brand
+         {aboutHero?.data?.data?.sub_title}
           </Title>
         </motion.div>
 
@@ -57,13 +65,7 @@ const AboutBanner = () => {
             level="title18"
             className="text-[#7E7E7E] max-w-[798px] w-full mx-auto lg:mx-0"
           >
-            We started with a simple mission — to offer fast, fair, and
-            transparent loans to everyday people. Built on the belief that
-            financial help should be accessible and honest, our journey began
-            with the goal of supporting communities through life’s unexpected
-            moments. Every loan we offer is backed by our promise of no
-            interest, clear fees, and a commitment to helping you grow — not
-            hold you back.
+          {aboutHero?.data?.data?.description}
           </Title>
         </motion.div>
 
@@ -72,7 +74,7 @@ const AboutBanner = () => {
             variants={itemVariants}
             className="bg-Secondary text-white px-10 py-2.5 rounded-full mx-auto lg:mx-0 cursor-pointer"
           >
-            Check your rate
+          {aboutHero?.data?.data?.button_text}
           </motion.button>
         </Link>
       </motion.div>
@@ -86,7 +88,7 @@ const AboutBanner = () => {
         viewport={{ once: true }}
       >
         <img
-          src={aboutBanner}
+          src={aboutHero?.data?.data?.image || aboutBanner}
           alt="About Banner"
           className="w-full max-w-[500px] h-auto"
         />

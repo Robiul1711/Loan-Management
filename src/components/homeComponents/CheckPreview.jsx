@@ -49,7 +49,7 @@ const CheckPreview = () => {
         </div>
       </div>
 
-      <motion.div
+      {/* <motion.div
         variants={SlideLeft(0.2)}
         initial="initial"
         whileInView={"animate"}
@@ -102,17 +102,17 @@ const CheckPreview = () => {
               <p className="text-[#424242] text-sm -mt-2">{item.label}</p>
             </div>
 
-            {/* Dot Separator */}
+     
             {index < arr.length - 1 && (
               <>
-                {/* For desktop (horizontal row) */}
+         
                 <div className="hidden md:flex items-center mx-6">
                   <span className="text-[#1F3C37] text-[10px] font-bold">
                     ●
                   </span>
                 </div>
 
-                {/* For mobile (vertical column) */}
+              
                 <div className="flex md:hidden justify-center my-2">
                   <span className="text-[#1F3C37] text-[10px] font-bold">
                     ●
@@ -122,7 +122,7 @@ const CheckPreview = () => {
             )}
           </React.Fragment>
         ))}
-      </motion.div>
+      </motion.div> */}
     </div>
   );
 };

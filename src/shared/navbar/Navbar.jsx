@@ -7,7 +7,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Resources", href: "/resources" },
-  // { name: "State Licensing", href: "/licensing" },
+  { name: "State Licensing", href: "/licensing" },
   { name: "Contact Us", href: "/contact" },
 ];
 
