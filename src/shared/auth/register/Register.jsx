@@ -5,167 +5,196 @@ import google from "../../../assets/icon/google.png";
 import { Link, ScrollRestoration } from "react-router-dom";
 import { motion } from "framer-motion";
 import { SlideLeft } from "@/animation/animation";
+import { useForm } from "react-hook-form";
 
 const Register = () => {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm();
+
+  const onSubmit = (data) => {
+    console.log("Form Data:", data);
+    // TODO: call your API here
+  };
+
   return (
-    <div className="relative w-full h-full md:h-[1370px] py-6">
+    <div className="relative w-full min-h-screen py-6">
       <ScrollRestoration />
+
       {/* Background Image */}
       <img
         src={image}
         alt="Background"
-        className="absolute inset-0 w-full h-full object-fill z-0"
+        className="absolute inset-0 w-full h-full object-cover z-0"
       />
 
       {/* Overlay with form */}
-      <div className="relative z-10 flex justify-center items-center w-full h-full">
+      <div className="relative z-10 flex justify-center items-center w-full min-h-screen">
         <motion.div
           variants={SlideLeft(0.2)}
           initial="initial"
           whileInView={"animate"}
           viewport={{ once: true, amount: 0.2 }}
-          className="bg-[#FFF] py-6 px-10 mx-2 rounded-lg max-w-2xl w-full shadow-lg h-full md:h-[1210px]"
+          className="bg-white py-10 px-8 sm:px-12 rounded-2xl max-w-2xl w-full shadow-xl"
         >
+          {/* Logo + Heading */}
           <div className="text-center">
             <Link to={"/"}>
-              <img src={icon} alt="icon" className="mx-auto mb-2  mt-8" />
-              <p className="text-sm text-[#823D06] font-medium">
-                We Understand
-              </p>
+              <img src={icon} alt="icon" className="mx-auto mb-3 w-14 h-14" />
+              <p className="text-sm text-[#823D06] font-medium">We Understand</p>
             </Link>
-            <h2 className="text-[32px] md:text-[52px] font-semibold text-Primary mt-6">
+            <h2 className="text-3xl md:text-4xl font-semibold text-Primary mt-6">
               Welcome to RipeTwig
             </h2>
-            <p className="text-sm text-Light mt-1 w-full md:w-[90%] mx-auto">
+            <p className="text-sm text-Light mt-2 w-full md:w-[85%] mx-auto">
               Join RipeTwig and take your first step toward stress-free,
               transparent, and interest-free microloans.
             </p>
           </div>
-          <form className="space-y-6 mt-10">
+
+          {/* Form Start */}
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-10">
             {/* First and Last Name */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label
-                  htmlFor="firstName"
-                  className="block text-base md:text-[20px] font-bold text-Primary mb-1"
-                >
+                <label className="block text-sm font-semibold text-Primary mb-1">
                   First Name
                 </label>
                 <input
                   type="text"
-                  id="firstName"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary"
+                  {...register("firstName", { required: "First name is required" })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
                 />
+                {errors.firstName && (
+                  <span className="text-red-500 text-xs">{errors.firstName.message}</span>
+                )}
               </div>
 
               <div>
-                <label
-                  htmlFor="lastName"
-                  className="block text-base md:text-[20px] font-bold text-Primary mb-1"
-                >
+                <label className="block text-sm font-semibold text-Primary mb-1">
                   Last Name
                 </label>
                 <input
                   type="text"
-                  id="lastName"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary"
+                  {...register("lastName", { required: "Last name is required" })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
                 />
+                {errors.lastName && (
+                  <span className="text-red-500 text-xs">{errors.lastName.message}</span>
+                )}
               </div>
             </div>
 
             {/* Email */}
             <div>
-              <label
-                htmlFor="email"
-                className="block text-base md:text-[20px] font-bold text-Primary mb-1"
-              >
+              <label className="block text-sm font-semibold text-Primary mb-1">
                 Email Address
               </label>
               <input
                 type="email"
-                id="email"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary"
+                {...register("email", {
+                  required: "Email is required",
+                  pattern: { value: /^\S+@\S+$/i, message: "Invalid email format" },
+                })}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
               />
+              {errors.email && (
+                <span className="text-red-500 text-xs">{errors.email.message}</span>
+              )}
             </div>
 
             {/* Phone Number */}
             <div>
-              <label
-                htmlFor="phone"
-                className="block text-base md:text-[20px] font-bold text-Primary mb-1"
-              >
+              <label className="block text-sm font-semibold text-Primary mb-1">
                 Phone Number
               </label>
               <input
                 type="tel"
-                id="phone"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary"
+                {...register("phone", {
+                  required: "Phone number is required",
+                  pattern: {
+                    value: /^[0-9]{10,15}$/,
+                    message: "Invalid phone number",
+                  },
+                })}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
               />
+              {errors.phone && (
+                <span className="text-red-500 text-xs">{errors.phone.message}</span>
+              )}
             </div>
 
             {/* Password */}
             <div>
-              <label
-                htmlFor="password"
-                className="block text-base md:text-[20px] font-bold text-Primary mb-1"
-              >
+              <label className="block text-sm font-semibold text-Primary mb-1">
                 Password
               </label>
               <input
                 type="password"
-                id="password"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary"
+                {...register("password", {
+                  required: "Password is required",
+                  minLength: { value: 6, message: "Password must be at least 6 characters" },
+                })}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
               />
+              {errors.password && (
+                <span className="text-red-500 text-xs">{errors.password.message}</span>
+              )}
             </div>
 
             {/* Confirm Password */}
             <div>
-              <label
-                htmlFor="confirmPassword"
-                className="block text-base md:text-[20px] font-bold text-Primary mb-1"
-              >
+              <label className="block text-sm font-semibold text-Primary mb-1">
                 Confirm Password
               </label>
               <input
                 type="password"
-                id="confirmPassword"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary"
+                {...register("confirmPassword", {
+                  required: "Please confirm password",
+                  validate: (value) =>
+                    value === watch("password") || "Passwords do not match",
+                })}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
               />
+              {errors.confirmPassword && (
+                <span className="text-red-500 text-xs">
+                  {errors.confirmPassword.message}
+                </span>
+              )}
             </div>
 
             {/* Submit Button */}
-
             <button
               type="submit"
-              className="w-full  bg-Secondary text-white py-2.5 px-4 rounded-3xl hover:bg-PrimaryDark transition duration-300 cursor-pointer"
+              className="w-full bg-Secondary text-white py-3 rounded-full text-lg font-medium hover:bg-PrimaryDark transition"
             >
               Register
             </button>
-            <div className="flex justify-center items-center gap-4 my-4">
-              <hr className=" w-full" />
-              <p>or</p>
-              <hr className="w-full" />
+
+            {/* Divider */}
+            <div className="flex items-center gap-4 my-4">
+              <hr className="flex-1 border-gray-300" />
+              <span className="text-gray-500 text-sm">or</span>
+              <hr className="flex-1 border-gray-300" />
             </div>
 
             {/* Google Signup */}
             <button
               type="button"
-              className="w-full flex items-center justify-center gap-2 border border-gray-300 py-2.5 px-4 rounded-3xl hover:bg-gray-50 transition duration-300 cursor-pointer"
+              className="w-full flex items-center justify-center gap-3 border border-gray-300 py-3 rounded-full hover:bg-gray-50 transition"
             >
               <img src={google} alt="Google" className="w-5 h-5" />
-              <p className="text-Secondary">Sign up with Google</p>
+              <span className="text-Secondary font-medium">Sign up with Google</span>
             </button>
 
             {/* Sign-in Redirect Text */}
-            <p className="text-center text-sm text-gray-600 py-4">
+            <p className="text-center text-sm text-gray-600 pt-4">
               Already have an account?{" "}
-              <Link to={"/login"}>
-                <a
-                  href="/signin"
-                  className="text-Secondary font-medium underline"
-                >
-                  Sign in
-                </a>
+              <Link to={"/login"} className="text-Secondary font-medium underline">
+                Sign in
               </Link>
             </p>
           </form>
