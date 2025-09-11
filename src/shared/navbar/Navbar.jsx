@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/images/mainicon.png";
 import { Menu, X } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import UserDropdown from "./UserDropdown";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -15,7 +17,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const menuRef = useRef(null);
-
+  const { token } = useAuth();
   const toggleMobileMenu = () => setMobileOpen(!mobileOpen);
   const closeMobileMenu = () => setMobileOpen(false);
 
@@ -85,12 +87,16 @@ const Navbar = () => {
           )}
 
           {/* Contact Button */}
-          <Link
-            to="/login"
-            className="hidden lg:inline-block bg-[#A0DAF7] text-black font-semibold py-2 px-6 lg:py-3 lg:px-10 rounded-full hover:opacity-90 transition"
-          >
-            Log In
-          </Link>
+          {token ? (
+            <UserDropdown />
+          ) : (
+            <Link
+              to="/login"
+              className="hidden lg:inline-block bg-[#A0DAF7] text-black font-semibold py-2 px-6 lg:py-3 lg:px-10 rounded-full hover:opacity-90 transition"
+            >
+              Log In
+            </Link>
+          )}
         </div>
 
         {/* Mobile Toggle */}

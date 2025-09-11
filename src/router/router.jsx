@@ -17,8 +17,12 @@ import Home from "@/pages/home/Home";
 import Resources from "@/pages/resources/Resources";
 import StateLicensing from "@/pages/stateLicensing/StateLicensing";
 import StepForm from "@/pages/stepForm/StepForm";
+import ForgotPassword from "@/shared/auth/ForgotPassword";
 import Login from "@/shared/auth/login/Login";
+import OtpSection from "@/shared/auth/OtpSection";
 import Register from "@/shared/auth/register/Register";
+import ResetOtpSection from "@/shared/auth/ResetOtpSection";
+import ResetPassword from "@/shared/auth/ResetPassword";
 import { createBrowserRouter } from "react-router-dom";
 const router = createBrowserRouter([
   {
@@ -50,6 +54,22 @@ const router = createBrowserRouter([
         element: <Login />,
       },
       {
+        path: "/verify-otp",
+        element: <OtpSection />,
+      },
+      {
+        path: "/forgot-password",
+        element: <ForgotPassword />,
+      },
+      {
+        path: "/reset-otp",
+        element: <ResetOtpSection />,
+      },
+      {
+        path: "/reset-password",
+        element: <ResetPassword />,
+      },
+      {
         path: "/register",
         element: <Register />,
       },
@@ -72,11 +92,7 @@ const router = createBrowserRouter([
 
   {
     path: "/dashboard",
-    element: (
-   
-        <AdminLayout/>
-
-    ),
+    element: <AdminLayout />,
     children: [
       {
         path: "/dashboard",
@@ -114,8 +130,6 @@ const router = createBrowserRouter([
         path: "/dashboard/setting",
         element: <AccountSetting />,
       },
-
-    
     ],
   },
 ]);

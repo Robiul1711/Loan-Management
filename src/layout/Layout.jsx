@@ -5,7 +5,7 @@ import { Outlet, useLocation } from "react-router-dom";
 const Layout = () => {
   const location = useLocation();
   const hideNavbar =
-    location.pathname === "/login" || location.pathname === "/register";
+    location.pathname === "/login" || location.pathname === "/register" || location.pathname===`/verify-otp` || location.pathname===`/forgot-password` || location.pathname ===`/reset-password` || location.pathname===`/reset-otp`;
   return (
     <>
       {!hideNavbar && <Navbar />}
