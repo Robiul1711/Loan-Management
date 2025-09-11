@@ -2,5 +2,6 @@
 import { createContext } from "react";
 
 const AuthContext = createContext();
+const EmailContext = createContext();
 
-export { AuthContext };
+export { AuthContext, EmailContext };

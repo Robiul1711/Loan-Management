@@ -2,10 +2,15 @@ import React from "react";
 import image from "../../../assets/images/authbanner.png";
 import icon from "../../../assets/images/mainicon.png";
 import google from "../../../assets/icon/google.png";
-import { Link, ScrollRestoration } from "react-router-dom";
+import { Link, ScrollRestoration, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { SlideLeft } from "@/animation/animation";
 import { useForm } from "react-hook-form";
+import { useMutation } from "@tanstack/react-query";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { toast } from "react-toastify";
+import { BeatLoader } from "react-spinners";
+import { useEmail } from "@/hooks/useEmail";
 
 const Register = () => {
   const {
@@ -15,9 +20,27 @@ const Register = () => {
     formState: { errors },
   } = useForm();
 
+  const axiosPublic = useAxiosPublic();
+  const navigate = useNavigate();
+  const { setEmail } = useEmail();
+
+  const signUpMutation = useMutation({
+    mutationFn: async (body) => {
+      const res = await axiosPublic.post(`/register`, body);
+      return res.data;
+    },
+    onSuccess: (response) => {
+      toast.success(response?.message);
+      navigate(`/verify-otp`);
+    },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message);
+    },
+  });
+
   const onSubmit = (data) => {
-    console.log("Form Data:", data);
-    // TODO: call your API here
+    setEmail(data?.email);
+    signUpMutation.mutate(data);
   };
 
   return (
@@ -44,7 +67,9 @@ const Register = () => {
           <div className="text-center">
             <Link to={"/"}>
               <img src={icon} alt="icon" className="mx-auto mb-3 w-14 h-14" />
-              <p className="text-sm text-[#823D06] font-medium">We Understand</p>
+              <p className="text-sm text-[#823D06] font-medium">
+                We Understand
+              </p>
             </Link>
             <h2 className="text-3xl md:text-4xl font-semibold text-Primary mt-6">
               Welcome to RipeTwig
@@ -57,35 +82,21 @@ const Register = () => {
 
           {/* Form Start */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-10">
-            {/* First and Last Name */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-semibold text-Primary mb-1">
-                  First Name
-                </label>
-                <input
-                  type="text"
-                  {...register("firstName", { required: "First name is required" })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
-                />
-                {errors.firstName && (
-                  <span className="text-red-500 text-xs">{errors.firstName.message}</span>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-Primary mb-1">
-                  Last Name
-                </label>
-                <input
-                  type="text"
-                  {...register("lastName", { required: "Last name is required" })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
-                />
-                {errors.lastName && (
-                  <span className="text-red-500 text-xs">{errors.lastName.message}</span>
-                )}
-              </div>
+            {/* Full Name */}
+            <div>
+              <label className="block text-sm font-semibold text-Primary mb-1">
+                Full Name
+              </label>
+              <input
+                type="text"
+                {...register("name", { required: "Full name is required" })}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
+              />
+              {errors.name && (
+                <span className="text-red-500 text-xs">
+                  {errors.name.message}
+                </span>
+              )}
             </div>
 
             {/* Email */}
@@ -97,33 +108,17 @@ const Register = () => {
                 type="email"
                 {...register("email", {
                   required: "Email is required",
-                  pattern: { value: /^\S+@\S+$/i, message: "Invalid email format" },
-                })}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
-              />
-              {errors.email && (
-                <span className="text-red-500 text-xs">{errors.email.message}</span>
-              )}
-            </div>
-
-            {/* Phone Number */}
-            <div>
-              <label className="block text-sm font-semibold text-Primary mb-1">
-                Phone Number
-              </label>
-              <input
-                type="tel"
-                {...register("phone", {
-                  required: "Phone number is required",
                   pattern: {
-                    value: /^[0-9]{10,15}$/,
-                    message: "Invalid phone number",
+                    value: /^\S+@\S+$/i,
+                    message: "Invalid email format",
                   },
                 })}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
               />
-              {errors.phone && (
-                <span className="text-red-500 text-xs">{errors.phone.message}</span>
+              {errors.email && (
+                <span className="text-red-500 text-xs">
+                  {errors.email.message}
+                </span>
               )}
             </div>
 
@@ -136,12 +131,17 @@ const Register = () => {
                 type="password"
                 {...register("password", {
                   required: "Password is required",
-                  minLength: { value: 6, message: "Password must be at least 6 characters" },
+                  minLength: {
+                    value: 6,
+                    message: "Password must be at least 6 characters",
+                  },
                 })}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
               />
               {errors.password && (
-                <span className="text-red-500 text-xs">{errors.password.message}</span>
+                <span className="text-red-500 text-xs">
+                  {errors.password.message}
+                </span>
               )}
             </div>
 
@@ -152,16 +152,16 @@ const Register = () => {
               </label>
               <input
                 type="password"
-                {...register("confirmPassword", {
+                {...register("password_confirmation", {
                   required: "Please confirm password",
                   validate: (value) =>
                     value === watch("password") || "Passwords do not match",
                 })}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-Primary transition"
               />
-              {errors.confirmPassword && (
+              {errors.password_confirmation && (
                 <span className="text-red-500 text-xs">
-                  {errors.confirmPassword.message}
+                  {errors.password_confirmation.message}
                 </span>
               )}
             </div>
@@ -171,7 +171,11 @@ const Register = () => {
               type="submit"
               className="w-full bg-Secondary text-white py-3 rounded-full text-lg font-medium hover:bg-PrimaryDark transition"
             >
-              Register
+              {signUpMutation.isPending ? (
+                <BeatLoader color="white" size={16} />
+              ) : (
+                "Register"
+              )}
             </button>
 
             {/* Divider */}
@@ -187,13 +191,18 @@ const Register = () => {
               className="w-full flex items-center justify-center gap-3 border border-gray-300 py-3 rounded-full hover:bg-gray-50 transition"
             >
               <img src={google} alt="Google" className="w-5 h-5" />
-              <span className="text-Secondary font-medium">Sign up with Google</span>
+              <span className="text-Secondary font-medium">
+                Sign up with Google
+              </span>
             </button>
 
             {/* Sign-in Redirect Text */}
             <p className="text-center text-sm text-gray-600 pt-4">
               Already have an account?{" "}
-              <Link to={"/login"} className="text-Secondary font-medium underline">
+              <Link
+                to={"/login"}
+                className="text-Secondary font-medium underline"
+              >
                 Sign in
               </Link>
             </p>
