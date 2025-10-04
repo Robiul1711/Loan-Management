@@ -111,7 +111,7 @@ const router = createBrowserRouter([
         element: <History />,
       },
       {
-        path: "/dashboard/loan-details",
+        path: "/dashboard/loan-details/:id",
         element: <LoanDetails />,
       },
       {

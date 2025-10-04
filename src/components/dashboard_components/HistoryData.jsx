@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Radio, Table, Pagination } from "antd";
 import { useHistoryDataHook } from "@/hooks/CMSHooks";
+import { Link } from "react-router-dom";
 
 // Define columns with conditional status rendering
 const columns = [
@@ -46,9 +47,11 @@ const columns = [
     title: "Action",
     dataIndex: "id",
     render: (id) => (
-      <span className="underline text-lg cursor-pointer hover:text-blue-800 transition">
-        view
-      </span>
+      <Link to={`/dashboard/loan-details/${id}`}>
+        <span className="underline text-lg cursor-pointer hover:text-blue-800 transition">
+          view
+        </span>
+      </Link>
     ),
   },
 ];
