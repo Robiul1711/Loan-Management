@@ -1,227 +1,43 @@
-import React, { useState } from "react";
+import React from "react";
 import { ScrollRestoration } from "react-router-dom";
-import { motion } from "framer-motion";
-import {
-  SlideDown,
-  SlideLeft,
-  SlideRight,
-  SlideUp,
-} from "@/animation/animation";
 import Title from "../common/Title";
-import "react-day-picker/dist/style.css";
-import CalendarModal from "../common/adminIcon/CalenderModal";
 import { Select } from "antd";
 
 const Question4 = ({ onNext, onPrevious }) => {
-  const [startDate, setStartDate] = useState(null);
-  const [endDate, setEndDate] = useState(null);
-
   const handleChange = (value) => {
     console.log(`selected ${value}`);
   };
+
   return (
-    <div className="section-padding-x section-padding-y">
+    <div className="section-padding-x section-padding-y h-auto lg:h-[85vh]">
       <ScrollRestoration />
-      <motion.p
-        variants={SlideDown(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[75px]"
-      >
-        4/10
-      </motion.p>
-      <motion.div
-        variants={SlideRight(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        {" "}
-        <Title level="title44" className="my-4">
-          Applicant Information
+
+      <p className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[75px]">
+        4/9
+      </p>
+
+      <div className="my-4 md:mt-12">
+        <Title level="title44">
+          What’s your primary source of income?
         </Title>
-      </motion.div>
-
-      <motion.form
-        variants={SlideLeft(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="my-6 space-y-5 text-Primary"
-      >
-        <div className="flex flex-col md:flex-row gap-6">
-          <input
-            type="text"
-            placeholder="First Name"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-          <input
-            type="text"
-            placeholder="Last Name"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-        </div>
-        <div className="flex flex-col md:flex-row gap-6">
-          <input
-            type="text"
-            placeholder="Email Address"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-          <input
-            type="text"
-            placeholder="Phone Number"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-        </div>
-        <CalendarModal
-          label="Start Date"
-          selectedDate={startDate}
-          setSelectedDate={setStartDate}
-          placeholder="Birth Date"
-        />
-        <div className="flex flex-col md:flex-row gap-6">
-          <input
-            type="text"
-            placeholder="Street Address"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-          <input
-            type="text"
-            placeholder="City"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-        </div>
-        <div className="flex flex-col md:flex-row items-center gap-6">
-          <Select
-            className="custom-select"
-            style={{ width: "100%", height: "62px" }}
-            defaultValue="State"
-            onChange={handleChange}
-            options={[
-              { value: "Ariz", label: "Ariz" },
-              { value: "Calif", label: "Calif" },
-              { value: "uk", label: "Uk" },
-              { value: "us", label: "Us" },
-              { value: "ind", label: "Ind" },
-              { value: "ban", label: "Ban" },
-              { value: "pak", label: "Pak" },
-            ]}
-          />
-          <input
-            type="text"
-            placeholder="ZIP Code"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 h-[62px] border border-[#9292924D] rounded-lg w-full"
-          />
-        </div>
-      </motion.form>
-
-      <div className="my-6 pt-4 md:pt-12">
-        <motion.div
-          variants={SlideRight(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          {" "}
-          <Title level="title44" className="my-4 md:mt-12">
-            Secondary contact information
-          </Title>
-        </motion.div>
-
-        <motion.div
-          variants={SlideLeft(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <Title level="title18" className="my-4 md:mt-12">
-            This person will not be contacted nor held responsible for your
-            loan.
-          </Title>
-        </motion.div>
-        <motion.form
-          variants={SlideRight(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          className="my-6 space-y-5 text-Primary"
-        >
-          <div className="flex flex-col md:flex-row gap-6">
-            <input
-              type="text"
-              placeholder="First Name"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-            />
-            <input
-              type="text"
-              placeholder="Last Name"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-            />
-          </div>
-          <div className="flex flex-col md:flex-row gap-6">
-            <input
-              type="text"
-              placeholder="Email Address"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-            />
-            <input
-              type="text"
-              placeholder="Phone Number"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-            />
-          </div>
-          {/* date picker */}
-
-          <CalendarModal
-            label="End Date"
-            selectedDate={endDate}
-            setSelectedDate={setEndDate}
-            placeholder="Birth Date"
-          />
-          <div className="flex flex-col md:flex-row gap-6">
-            <input
-              type="text"
-              placeholder="Street Address"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-            />
-            <input
-              type="text"
-              placeholder="City"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-            />
-          </div>
-          <div className="flex flex-col md:flex-row items-center gap-6">
-            <Select
-              className="custom-select"
-              style={{ width: "100%", height: "62px" }}
-              defaultValue="State"
-              onChange={handleChange}
-              options={[
-                { value: "Ariz", label: "Ariz" },
-                { value: "Calif", label: "Calif" },
-                { value: "uk", label: "Uk" },
-                { value: "us", label: "Us" },
-                { value: "ind", label: "Ind" },
-                { value: "ban", label: "Ban" },
-                { value: "pak", label: "Pak" },
-              ]}
-            />
-            <input
-              type="text"
-              placeholder="ZIP Code"
-              className="px-4 lg:px-6 py-3.5 lg:py-5 h-[62px] border border-[#9292924D] rounded-lg w-full"
-            />
-          </div>
-        </motion.form>
       </div>
-      <motion.div
-        variants={SlideUp(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="flex justify-between items-center gap-6 w-full"
-      >
+
+      {/* dropdown */}
+      <div className="my-6">
+        <Select
+          className="custom-select"
+          style={{ width: "100%", height: "62px" }}
+          defaultValue="Income-type"
+          onChange={handleChange}
+          options={[
+            { value: "Income-type", label: "Income-type" },
+            { value: "Expese-type", label: "Expese-type" },
+            { value: "Income-type", label: "Income-type" },
+          ]}
+        />
+      </div>
+
+      <div className="flex justify-between items-center gap-6 w-full mt-4 md:mt-12">
         <button
           onClick={onPrevious}
           className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
@@ -234,7 +50,7 @@ const Question4 = ({ onNext, onPrevious }) => {
         >
           Next
         </button>
-      </motion.div>
+      </div>
     </div>
   );
 };

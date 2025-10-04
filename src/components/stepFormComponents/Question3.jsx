@@ -1,125 +1,183 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  SlideDown,
-  SlideLeft,
-  SlideRight,
-  SlideUp,
-} from "@/animation/animation";
-import Title from "../common/Title";
-import { Check } from "../common/icon";
 import { ScrollRestoration } from "react-router-dom";
+import Title from "../common/Title";
+import "react-day-picker/dist/style.css";
+import CalendarModal from "../common/adminIcon/CalenderModal";
 import { Select } from "antd";
-import { Calendar } from "primereact/calendar";
 
 const Question3 = ({ onNext, onPrevious }) => {
-  const [date, setDate] = useState(null);
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
+
   const handleChange = (value) => {
     console.log(`selected ${value}`);
   };
+
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
-      <motion.p
-        variants={SlideDown(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[75px]"
-      >
-        3 / 10
-      </motion.p>
-      <motion.div
-        variants={SlideRight(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        {" "}
-        <Title level="title44" className="my-4">
-          Select your pay schedule
-        </Title>
-      </motion.div>
 
-      {/* calender */}
-      <motion.div
-        variants={SlideLeft(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <div className="card flex justify-content-center my-6">
-          <Calendar value={date} onChange={(e) => setDate(e.value)} inline />
-        </div>
-      </motion.div>
+      <p className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[75px]">
+        3/9
+      </p>
 
-      <motion.div
-        variants={SlideRight(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className=" my-6 bg-[#F0F6EE] p-8 rounded-xl space-y-4"
-      >
-        <div className="flex items-center gap-3 text-Primary">
-          <Check />
-          <p className="text-lg">
-            There will be a $5 late fee 48 hours after EACH due date.
-          </p>
-        </div>
-      </motion.div>
-      <motion.div
-        variants={SlideLeft(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        {" "}
-        <Title level="title44" className="my-4 pt-8">
-          When will you get the money?
-        </Title>
-      </motion.div>
-      <motion.div
-        variants={SlideRight(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <Select
-          className="custom-select"
-          style={{ width: "100%", height: "62px" }}
-          defaultValue="Weekly"
-          onChange={handleChange}
-          options={[
-            { value: "Weekly", label: "Weekly" },
-            { value: "Monthly", label: "Monthly" },
-            { value: "Yearly", label: "Yearly" },
-          ]}
-        />
-      </motion.div>
-
-      <Title level="title18">Pay cycle for the weekly:</Title>
-
-      <div className="border border-[#9292924D] p-8 rounded-xl space-y-4 my-6">
-        <div className="flex items-center justify-between text-lg text-Primary">
-          <p>1 pay cycle:</p>
-          <p>$72 payment</p>
-        </div>
-        <div className="flex items-center justify-between text-lg text-Primary">
-          <p>2 pay cycle:</p>
-          <p>$42 payment</p>
-        </div>
-        <div className="flex items-center justify-between text-lg text-Primary">
-          <p>3 pay cycle:</p>
-          <p>$24 payment</p>
-        </div>
+      <div className="my-4">
+        <Title level="title44">Applicant Information</Title>
       </div>
-      <motion.div
-        variants={SlideUp(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="flex justify-between items-center gap-6 w-full"
-      >
+
+      <form className="my-6 space-y-5 text-Primary">
+        <div className="flex flex-col md:flex-row gap-6">
+          <input
+            type="text"
+            placeholder="First Name"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+          <input
+            type="text"
+            placeholder="Last Name"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+        </div>
+        <div className="flex flex-col md:flex-row gap-6">
+          <input
+            type="text"
+            placeholder="Email Address"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+          <input
+            type="text"
+            placeholder="Phone Number"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+        </div>
+
+        <CalendarModal
+          label="Start Date"
+          selectedDate={startDate}
+          setSelectedDate={setStartDate}
+          placeholder="Birth Date"
+        />
+
+        <div className="flex flex-col md:flex-row gap-6">
+          <input
+            type="text"
+            placeholder="Street Address"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+          <input
+            type="text"
+            placeholder="City"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+        </div>
+
+        <div className="flex flex-col md:flex-row items-center gap-6">
+          <Select
+            className="custom-select"
+            style={{ width: "100%", height: "62px" }}
+            defaultValue="State"
+            onChange={handleChange}
+            options={[
+              { value: "Ariz", label: "Ariz" },
+              { value: "Calif", label: "Calif" },
+              { value: "uk", label: "Uk" },
+              { value: "us", label: "Us" },
+              { value: "ind", label: "Ind" },
+              { value: "ban", label: "Ban" },
+              { value: "pak", label: "Pak" },
+            ]}
+          />
+          <input
+            type="text"
+            placeholder="ZIP Code"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 h-[62px] border border-[#9292924D] rounded-lg w-full"
+          />
+        </div>
+      </form>
+
+      <div className="my-6 pt-4 md:pt-12">
+        <div className="my-4 md:mt-12">
+          <Title level="title44">Secondary contact information</Title>
+        </div>
+        <div className="my-4 md:mt-12">
+          <Title level="title18">
+            This person will not be contacted nor held responsible for your
+            loan.
+          </Title>
+        </div>
+
+        <form className="my-6 space-y-5 text-Primary">
+          <div className="flex flex-col md:flex-row gap-6">
+            <input
+              type="text"
+              placeholder="First Name"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+            <input
+              type="text"
+              placeholder="Last Name"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+          </div>
+          <div className="flex flex-col md:flex-row gap-6">
+            <input
+              type="text"
+              placeholder="Email Address"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+            <input
+              type="text"
+              placeholder="Phone Number"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+          </div>
+
+          <CalendarModal
+            label="End Date"
+            selectedDate={endDate}
+            setSelectedDate={setEndDate}
+            placeholder="Birth Date"
+          />
+
+          <div className="flex flex-col md:flex-row gap-6">
+            <input
+              type="text"
+              placeholder="Street Address"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+            <input
+              type="text"
+              placeholder="City"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+          </div>
+
+          <div className="flex flex-col md:flex-row items-center gap-6">
+            <Select
+              className="custom-select"
+              style={{ width: "100%", height: "62px" }}
+              defaultValue="State"
+              onChange={handleChange}
+              options={[
+                { value: "Ariz", label: "Ariz" },
+                { value: "Calif", label: "Calif" },
+                { value: "uk", label: "Uk" },
+                { value: "us", label: "Us" },
+                { value: "ind", label: "Ind" },
+                { value: "ban", label: "Ban" },
+                { value: "pak", label: "Pak" },
+              ]}
+            />
+            <input
+              type="text"
+              placeholder="ZIP Code"
+              className="px-4 lg:px-6 py-3.5 lg:py-5 h-[62px] border border-[#9292924D] rounded-lg w-full"
+            />
+          </div>
+        </form>
+      </div>
+
+      <div className="flex justify-between items-center gap-6 w-full">
         <button
           onClick={onPrevious}
           className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
@@ -132,7 +190,7 @@ const Question3 = ({ onNext, onPrevious }) => {
         >
           Next
         </button>
-      </motion.div>
+      </div>
     </div>
   );
 };
