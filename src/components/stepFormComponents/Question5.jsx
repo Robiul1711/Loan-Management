@@ -1,128 +1,219 @@
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import {
-  SlideDown,
-  SlideLeft,
-  SlideRight,
-  SlideUp,
-} from "@/animation/animation";
-import Title from "../common/Title";
+import React, { useState } from "react";
 import { ScrollRestoration } from "react-router-dom";
-import OTPInput from "react-otp-input";
+import Title from "../common/Title";
+import { Check } from "../common/icon";
+import { Select } from "antd";
 
 const Question5 = ({ onNext, onPrevious }) => {
-  const [OTP, setOTP] = useState("");
-  const [seconds, setSeconds] = useState(56);
-  const [resendAvailable, setResendAvailable] = useState(false);
-
-  useEffect(() => {
-    if (seconds > 0) {
-      const timer = setTimeout(() => setSeconds(seconds - 1), 1000);
-      return () => clearTimeout(timer);
-    } else {
-      setResendAvailable(true);
-    }
-  }, [seconds]);
-
-  const handleResend = () => {
-    setOTP("");
-    setSeconds(56);
-    setResendAvailable(false);
+  const handleChange = (value) => {
+    console.log(`selected ${value}`);
   };
+
+  // State to hold additional income sources
+  const [extraIncomes, setExtraIncomes] = useState([]);
+
+  const addIncomeSource = () => {
+    setExtraIncomes([
+      ...extraIncomes,
+      {
+        jobTitle: "",
+        company: "",
+        startMonth: "Start-Month",
+        startYear: "Year",
+        annualIncome: "",
+        additionalComp: "",
+      },
+    ]);
+  };
+
+  const handleInputChange = (index, field, value) => {
+    const updated = [...extraIncomes];
+    updated[index][field] = value;
+    setExtraIncomes(updated);
+  };
+
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
-      <motion.p
-        variants={SlideDown(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[75px]"
-      >
-        5/10
-      </motion.p>
-      <motion.div
-        variants={SlideRight(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        {" "}
-        <Title level="title44" className="my-4 md:mt-12">
-          Verify OTP
-        </Title>
-      </motion.div>
 
-      <motion.div
-        variants={SlideLeft(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <Title level="title18" className="my-4">
-          We'e sent a 6-digit verification code to your m*****y@gmail.com email.
-          Check your spam/junk folder in case you didn't receive the code.
-          Please do not share this code with anyone.
-        </Title>
-      </motion.div>
+      <p className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[75px]">
+        5/9
+      </p>
 
-      <motion.div
-        variants={SlideRight(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="my-6 pb-6"
-      >
-        <div className="flex flex-col items-center gap-6 w-full lg:ml-20">
-          <OTPInput
-            value={OTP}
-            onChange={setOTP}
-            numInputs={5}
-            inputStyle={{
-              width: "calc(14vw)",
-              maxWidth: "165px",
-              minWidth: "50px",
-              height: "calc(15vw)",
-              maxHeight: "120px",
-              marginRight: "18px",
-              boxSizing: "border-box",
-            }}
-            renderInput={(props) => (
-              <input
-                {...props}
-                className=" border border-[#9292924D] rounded-lg text-[38px] text-[#3F6534] text-center outline-none"
-              />
-            )}
-          />
-          <div className="py-8">
-            {!resendAvailable ? (
-              <p className="">
-                You can resend the code in{" "}
-                <span className="text-[#3F6534] font-medium">{seconds}</span>{" "}
-                Seconds
-              </p>
-            ) : (
-              <button
-                onClick={handleResend}
-                className="text-[#3F6534] underline hover:text-[#3F6534] transition-all duration-150"
-              >
-                Resend Code
-              </button>
-            )}
+      <div className="my-4 md:mt-12">
+        <Title level="title44">What’s your primary source of income?</Title>
+      </div>
+
+      {/* Main Income Dropdown */}
+      <div className="my-6">
+        <Select
+          className="custom-select"
+          style={{ width: "100%", height: "62px" }}
+          defaultValue="Employed - Salary"
+          onChange={handleChange}
+          options={[
+            { value: "Employed - Salary", label: "Employed - Salary" },
+            { value: "Employed - Salary1", label: "Employed - Salary1" },
+            { value: "Employed - Salary2", label: "Employed - Salary2" },
+          ]}
+        />
+      </div>
+
+      {/* Main Inputs */}
+      <form className="my-6 space-y-4 pt-4 md:pt-12">
+        <input
+          type="text"
+          placeholder="Job Title"
+          className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+        />
+        <input
+          type="text"
+          placeholder="Company"
+          className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+        />
+
+        <div className="flex flex-col md:flex-row gap-6 w-full">
+          <div className="w-full">
+            <Select
+              className="custom-select"
+              style={{ width: "100%", height: "62px" }}
+              defaultValue="Start-Month"
+              onChange={handleChange}
+              options={[
+                { value: "Start-Month", label: "Start-Month" },
+                { value: "End-Month", label: "End-Month" },
+                { value: "Middle-Month", label: "Middle-Month" },
+              ]}
+            />
+          </div>
+          <div className="w-full">
+            <Select
+              className="custom-select"
+              style={{ width: "100%", height: "62px" }}
+              defaultValue="Year"
+              onChange={handleChange}
+              options={[
+                { value: "Year", label: "Year" },
+                { value: "Monthly", label: "Monthly" },
+                { value: "Weekly", label: "Weekly" },
+              ]}
+            />
           </div>
         </div>
-      </motion.div>
 
-      <motion.div
-        variants={SlideUp(0.2)}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, amount: 0.2 }}
-        className="flex justify-between items-center gap-6 w-full"
+        <div className="flex flex-col md:flex-row gap-6">
+          <input
+            type="text"
+            placeholder="Annual income"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+          <input
+            type="text"
+            placeholder="Additional compensation"
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+        </div>
+      </form>
+
+      {/* Info Box */}
+      <div className="my-6 bg-[#F0F6EE] p-8 rounded-xl space-y-4">
+        <div className="flex items-center gap-3 text-Primary">
+          <Check />
+          <p className="text-lg">
+            Include bonuses, commissions, or other non regular compensation paid
+            by this employer annually.
+          </p>
+        </div>
+      </div>
+
+      {/* Add Another Source Button */}
+      <div
+        className="my-6 text-center pt-4 md:pt-12 cursor-pointer"
+        onClick={addIncomeSource}
       >
+        <p className="text-base md:text-lg font-semibold text-Primary">
+          + I have another source of income
+        </p>
+      </div>
+
+      {/* Extra Income Sources */}
+      {extraIncomes.map((income, index) => (
+        <form key={index} className="my-6 space-y-4 pt-4 md:pt-12 border-t ">
+          <input
+            type="text"
+            placeholder="Job Title"
+            value={income.jobTitle}
+            onChange={(e) =>
+              handleInputChange(index, "jobTitle", e.target.value)
+            }
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+          <input
+            type="text"
+            placeholder="Company"
+            value={income.company}
+            onChange={(e) =>
+              handleInputChange(index, "company", e.target.value)
+            }
+            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+          />
+
+          <div className="flex flex-col md:flex-row gap-6 w-full">
+            <div className="w-full">
+              <Select
+                className="custom-select"
+                style={{ width: "100%", height: "62px" }}
+                value={income.startMonth}
+                onChange={(value) => handleInputChange(index, "startMonth", value)}
+                options={[
+                  { value: "Start-Month", label: "Start-Month" },
+                  { value: "End-Month", label: "End-Month" },
+                  { value: "Middle-Month", label: "Middle-Month" },
+                ]}
+              />
+            </div>
+            <div className="w-full">
+              <Select
+                className="custom-select"
+                style={{ width: "100%", height: "62px" }}
+                value={income.startYear}
+                onChange={(value) => handleInputChange(index, "startYear", value)}
+                options={[
+                  { value: "Year", label: "Year" },
+                  { value: "Monthly", label: "Monthly" },
+                  { value: "Weekly", label: "Weekly" },
+                ]}
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col md:flex-row gap-6">
+            <input
+              type="text"
+              placeholder="Annual income"
+              value={income.annualIncome}
+              onChange={(e) =>
+                handleInputChange(index, "annualIncome", e.target.value)
+              }
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+            <input
+              type="text"
+              placeholder="Additional compensation"
+              value={income.additionalComp}
+              onChange={(e) =>
+                handleInputChange(index, "additionalComp", e.target.value)
+              }
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+          </div>
+        </form>
+      ))}
+
+      <div className="flex justify-between items-center gap-6 w-full mt-4 md:mt-12">
         <button
           onClick={onPrevious}
-          className="text-base md:text-xl font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
+          className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
         >
           Previous
         </button>
@@ -132,7 +223,7 @@ const Question5 = ({ onNext, onPrevious }) => {
         >
           Next
         </button>
-      </motion.div>
+      </div>
     </div>
   );
 };
