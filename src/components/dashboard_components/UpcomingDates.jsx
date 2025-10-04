@@ -17,28 +17,28 @@ const columns = [
     title: "Date",
     dataIndex: "due_date",
   },
-  // {
-  //   title: "Status",
-  //   dataIndex: "status",
-  //   render: (status) => {
-  //     let bgColor = "";
+  {
+    title: "Status",
+    dataIndex: "status",
+    render: (status) => {
+      let bgColor = "";
 
-  //     switch (status.toLowerCase()) {
-  //       case "due":
-  //         bgColor = "bg-[#FBF2E5] text-[#734B12]";
-  //         break;
-  //       case "repayment":
-  //         bgColor = "bg-blue-100 text-blue-700";
-  //         break;
-  //       default:
-  //         bgColor = "bg-gray-100 text-gray-800";
-  //     }
+      switch (status.toLowerCase()) {
+        case "due":
+          bgColor = "bg-[#FBF2E5] text-[#734B12]";
+          break;
+        case "repayment":
+          bgColor = "bg-blue-100 text-blue-700";
+          break;
+        default:
+          bgColor = "bg-gray-100 text-gray-800";
+      }
 
-  //     return (
-  //       <span className={`px-3 py-1 rounded-[8px]  ${bgColor}`}>{status}</span>
-  //     );
-  //   },
-  // },
+      return (
+        <span className={`px-3 py-1 rounded-[8px]  ${bgColor}`}>{status}</span>
+      );
+    },
+  },
 ];
 
 // Sample table data
@@ -91,6 +91,7 @@ const UpcomingDates = ({ loanData }) => {
       id: item?.id,
       amount: item?.amount,
       due_date: item?.due_date,
+      status: item?.status,
       loan_purpose: item?.loan?.loan_purpose
 
     }

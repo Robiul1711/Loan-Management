@@ -14,3 +14,16 @@ export const useDashboardHook = () => {
         retry: 1
     })
 }
+
+export const useHistoryDataHook = (page = 1, pageSize = 10) => {
+    const axiosSecure = useAxiosSecure();
+    return useQuery({
+        queryKey: ['historyData', page, pageSize],
+        queryFn: async () => {
+            const res = await axiosSecure.get(`/dashboard-data/history?page=${page}&per_page=${pageSize}`);
+            return res?.data;
+        },
+        staleTime: 1000 * 60 * 5,
+        retry: 1
+    })
+}
