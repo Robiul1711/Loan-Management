@@ -5,7 +5,7 @@ import { Radio, Table } from "antd";
 const columns = [
   {
     title: "Type",
-    dataIndex: "name",
+    dataIndex: "loan_purpose",
     render: (text) => <a>{text}</a>,
   },
   {
@@ -15,30 +15,30 @@ const columns = [
   },
   {
     title: "Date",
-    dataIndex: "date",
+    dataIndex: "due_date",
   },
-  {
-    title: "Status",
-    dataIndex: "status",
-    render: (status) => {
-      let bgColor = "";
+  // {
+  //   title: "Status",
+  //   dataIndex: "status",
+  //   render: (status) => {
+  //     let bgColor = "";
 
-      switch (status.toLowerCase()) {
-        case "due":
-          bgColor = "bg-[#FBF2E5] text-[#734B12]";
-          break;
-        case "repayment":
-          bgColor = "bg-blue-100 text-blue-700";
-          break;
-        default:
-          bgColor = "bg-gray-100 text-gray-800";
-      }
+  //     switch (status.toLowerCase()) {
+  //       case "due":
+  //         bgColor = "bg-[#FBF2E5] text-[#734B12]";
+  //         break;
+  //       case "repayment":
+  //         bgColor = "bg-blue-100 text-blue-700";
+  //         break;
+  //       default:
+  //         bgColor = "bg-gray-100 text-gray-800";
+  //     }
 
-      return (
-        <span className={`px-3 py-1 rounded-[8px]  ${bgColor}`}>{status}</span>
-      );
-    },
-  },
+  //     return (
+  //       <span className={`px-3 py-1 rounded-[8px]  ${bgColor}`}>{status}</span>
+  //     );
+  //   },
+  // },
 ];
 
 // Sample table data
@@ -84,7 +84,20 @@ const rowSelection = {
   },
 };
 
-const UpcomingDates = () => {
+const UpcomingDates = ({ loanData }) => {
+
+  const processedData = loanData?.map(item => (
+    {
+      id: item?.id,
+      amount: item?.amount,
+      due_date: item?.due_date,
+      loan_purpose: item?.loan?.loan_purpose
+
+    }
+  ))
+
+  // console.log('processed Data', processedData)
+
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
@@ -103,7 +116,7 @@ const UpcomingDates = () => {
       <Table
         rowSelection={Object.assign({ type: selectionType }, rowSelection)}
         columns={columns}
-        dataSource={data}
+        dataSource={processedData}
         pagination={false}
         responsive
         scroll={{ x: "max-content" }}

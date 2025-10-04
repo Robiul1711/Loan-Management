@@ -5,21 +5,21 @@ import { Radio, Table } from "antd";
 const columns = [
   {
     title: "Type",
-    dataIndex: "name",
+    dataIndex: "loan_purpose",
     render: (text) => <a>{text}</a>,
   },
   {
     title: "Amount",
-    dataIndex: "amount",
+    dataIndex: "total_amount",
     render: (amount) => amount.toLocaleString(),
   },
   {
-    title: "Loans",
-    dataIndex: "loans",
+    title: "Payment Issue Date",
+    dataIndex: "loan_issue_date",
   },
   {
     title: "Payment Close Date",
-    dataIndex: "status",
+    dataIndex: "payment_close_date",
   },
 ];
 
@@ -66,7 +66,7 @@ const rowSelection = {
   },
 };
 
-const HistoryOfPastLoans = () => {
+const HistoryOfPastLoans = ({ loanData }) => {
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
@@ -85,7 +85,7 @@ const HistoryOfPastLoans = () => {
       <Table
         rowSelection={Object.assign({ type: selectionType }, rowSelection)}
         columns={columns}
-        dataSource={data}
+        dataSource={loanData}
         pagination={false}
         responsive
         scroll={{ x: "max-content" }}
