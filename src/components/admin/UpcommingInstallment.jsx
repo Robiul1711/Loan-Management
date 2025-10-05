@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { InstallmentIcon } from "../common/adminIcon/DashboardIcons";
 
-const UpcommingInstallment = () => {
+const UpcommingInstallment = ({ data }) => {
+
   const [currentTime, setCurrentTime] = useState(new Date());
 
   useEffect(() => {
@@ -30,10 +31,13 @@ const UpcommingInstallment = () => {
 
         <div>
           <div className="text-[#2F2F2F] font-semibold text-base sm:text-lg">
-            Gas Loan - $100
+            {data?.loan?.loan_purpose} - ${data?.amount}
           </div>
           <div className="text-[#3D3D3D] text-xs opacity-70 mt-1">
-            2nd installment
+            {data?.installment_no} installment
+          </div>
+          <div className="text-[#3D3D3D] text-xs opacity-70 mt-1">
+           Due date {data?.due_date} 
           </div>
         </div>
 

@@ -5,7 +5,7 @@ import { Radio, Table } from "antd";
 const columns = [
   {
     title: "Type",
-    dataIndex: "name",
+    dataIndex: "loan_purpose",
     render: (text) => <a>{text}</a>,
   },
   {
@@ -16,7 +16,7 @@ const columns = [
 
   {
     title: "Due Dates",
-    dataIndex: "status",
+    dataIndex: "due_date",
   },
   {
     dataIndex: "view",
@@ -28,41 +28,8 @@ const columns = [
   },
 ];
 
-// Sample table data
-const data = [
-  {
-    key: "1",
-    name: "John Brown",
-    amount: 2232,
 
-    status: "12-09-25",
-    view: "view",
-  },
-  {
-    key: "2",
-    name: "Jim Green",
-    amount: 3342,
 
-    status: "12-09-25",
-    view: "view",
-  },
-  {
-    key: "3",
-    name: "Joe Black",
-    amount: 1132,
-
-    status: "12-09-25",
-    view: "view",
-  },
-  {
-    key: "4",
-    name: "Disabled User",
-    amount: 7799,
-
-    status: "12-09-25",
-    view: "view",
-  },
-];
 
 // Row selection config
 const rowSelection = {
@@ -75,7 +42,16 @@ const rowSelection = {
   },
 };
 
-const DueDates = () => {
+const DueDates = ({ data }) => {
+  // console.log(data);
+
+  const processedData = data?.map((item) => ({
+    id: item?.id,
+    amount: item?.amount,
+    due_date: item?.due_date,
+    loan_purpose: item?.loan?.loan_purpose, 
+  }));
+
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
@@ -92,7 +68,7 @@ const DueDates = () => {
       <Table
         rowSelection={Object.assign({ type: selectionType }, rowSelection)}
         columns={columns}
-        dataSource={data}
+        dataSource={processedData}
         pagination={false}
         responsive
         scroll={{ x: "max-content" }}

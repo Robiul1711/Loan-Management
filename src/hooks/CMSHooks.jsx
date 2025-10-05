@@ -27,3 +27,26 @@ export const useHistoryDataHook = (page = 1, pageSize = 10) => {
         retry: 1
     })
 }
+
+export const useSingleHistoryDataHook = (id) => {
+    const axiosSecure = useAxiosSecure();
+    return useQuery({
+        queryKey: ['singleHistoryData', id],
+        queryFn: async () => {
+            const res = await axiosSecure.get(`/loans/${id}`);
+            return res?.data?.data;
+        }
+    })
+}
+
+
+export const useLoadManagementDataHook = () => {
+    const axiosSecure = useAxiosSecure();
+    return useQuery({
+        queryKey: ['loadManagementData'],
+        queryFn: async () => {
+            const res = await axiosSecure.get('/dashboard-data/loan-management-tool');
+            return res?.data?.data;
+        }
+    })
+}
