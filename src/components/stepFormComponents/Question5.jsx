@@ -1,37 +1,74 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ScrollRestoration } from "react-router-dom";
 import Title from "../common/Title";
 import { Check } from "../common/icon";
 import { Select } from "antd";
+import { useFormContext } from "react-hook-form";
+
+const months = [
+  { value: "January", label: "January" },
+  { value: "February", label: "February" },
+  { value: "March", label: "March" },
+];
+
+const years = [
+  { value: 2023, label: "2023" },
+  { value: 2024, label: "2024" },
+  { value: 2025, label: "2025" },
+];
 
 const Question5 = ({ onNext, onPrevious }) => {
-  const handleChange = (value) => {
-    console.log(`selected ${value}`);
-  };
+  const { watch, setValue, register } = useFormContext();
 
-  // State to hold additional income sources
-  const [extraIncomes, setExtraIncomes] = useState([]);
+  // watch previous step income source
+  const primaryType = watch("income_source");
+  // initialize local income data
+  const [incomes, setIncomes] = useState([
+    {
+      type: primaryType || "",
+      job_title: "",
+      company: "",
+      start_month: "January",
+      year: 2023,
+      annual_income: "",
+      additional_compensation: "",
+    },
+  ]);
 
+  // register income_source array in react-hook-form
+  useEffect(() => {
+    register("income_source");
+  }, [register]);
+
+  // whenever local incomes change, update form value
+  useEffect(() => {
+    setValue("income_source", incomes, { shouldValidate: true });
+  }, [incomes, setValue]);
+
+  // add new income form
   const addIncomeSource = () => {
-    setExtraIncomes([
-      ...extraIncomes,
+    setIncomes((prev) => [
+      ...prev,
       {
-        jobTitle: "",
+        type: primaryType || "",
+        job_title: "",
         company: "",
-        startMonth: "Start-Month",
-        startYear: "Year",
-        annualIncome: "",
-        additionalComp: "",
+        start_month: "January",
+        year: 2023,
+        annual_income: "",
+        additional_compensation: "",
       },
     ]);
   };
 
+  // update any input
   const handleInputChange = (index, field, value) => {
-    const updated = [...extraIncomes];
+    const updated = [...incomes];
     updated[index][field] = value;
-    setExtraIncomes(updated);
+    setIncomes(updated);
   };
-
+  const type = watch("income_source")?.[0]?.type;
+  console.log(type);
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
@@ -44,89 +81,97 @@ const Question5 = ({ onNext, onPrevious }) => {
         <Title level="title44">What’s your primary source of income?</Title>
       </div>
 
-      {/* Main Income Dropdown */}
+      {/* Main Type Display */}
       <div className="my-6">
-        <Select
-          className="custom-select"
-          style={{ width: "100%", height: "62px" }}
-          defaultValue="Employed - Salary"
-          onChange={handleChange}
-          options={[
-            { value: "Employed - Salary", label: "Employed - Salary" },
-            { value: "Employed - Salary1", label: "Employed - Salary1" },
-            { value: "Employed - Salary2", label: "Employed - Salary2" },
-          ]}
+        <input
+          type="text"
+          value={type}
+          readOnly
+          className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
         />
       </div>
 
-      {/* Main Inputs */}
-      <form className="my-6 space-y-4 pt-4 md:pt-12">
-        <input
-          type="text"
-          placeholder="Job Title"
-          className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-        />
-        <input
-          type="text"
-          placeholder="Company"
-          className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-        />
-
-        <div className="flex flex-col md:flex-row gap-6 w-full">
-          <div className="w-full">
-            <Select
-              className="custom-select"
-              style={{ width: "100%", height: "62px" }}
-              defaultValue="Start-Month"
-              onChange={handleChange}
-              options={[
-                { value: "Start-Month", label: "Start-Month" },
-                { value: "End-Month", label: "End-Month" },
-                { value: "Middle-Month", label: "Middle-Month" },
-              ]}
+      {/* Income Forms */}
+      {incomes.map((income, index) => (
+        <form
+          key={index}
+          className="my-6 space-y-4 pt-6 border-t border-[#DADADA]"
+        >
+          <div className="flex flex-col md:flex-row gap-6">
+            <input
+              type="text"
+              placeholder="Job Title"
+              value={income.job_title}
+              onChange={(e) =>
+                handleInputChange(index, "job_title", e.target.value)
+              }
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+            <input
+              type="text"
+              placeholder="Company"
+              value={income.company}
+              onChange={(e) =>
+                handleInputChange(index, "company", e.target.value)
+              }
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
             />
           </div>
-          <div className="w-full">
+
+          <div className="flex flex-col md:flex-row gap-6 w-full">
             <Select
-              className="custom-select"
-              style={{ width: "100%", height: "62px" }}
-              defaultValue="Year"
-              onChange={handleChange}
-              options={[
-                { value: "Year", label: "Year" },
-                { value: "Monthly", label: "Monthly" },
-                { value: "Weekly", label: "Weekly" },
-              ]}
+              className="custom-select w-full"
+              value={income.start_month}
+              onChange={(val) => handleInputChange(index, "start_month", val)}
+              options={months}
+            />
+            <Select
+              className="custom-select w-full"
+              value={income.year}
+              onChange={(val) => handleInputChange(index, "year", val)}
+              options={years}
             />
           </div>
-        </div>
 
-        <div className="flex flex-col md:flex-row gap-6">
-          <input
-            type="text"
-            placeholder="Annual income"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-          <input
-            type="text"
-            placeholder="Additional compensation"
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-        </div>
-      </form>
+          <div className="flex flex-col md:flex-row gap-6">
+            <input
+              type="number"
+              placeholder="Annual income"
+              value={income.annual_income}
+              onChange={(e) =>
+                handleInputChange(index, "annual_income", e.target.value)
+              }
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+            <input
+              type="number"
+              placeholder="Additional compensation"
+              value={income.additional_compensation}
+              onChange={(e) =>
+                handleInputChange(
+                  index,
+                  "additional_compensation",
+                  e.target.value
+                )
+              }
+              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
+            />
+          </div>
+        </form>
+      ))}
 
       {/* Info Box */}
       <div className="my-6 bg-[#F0F6EE] p-8 rounded-xl space-y-4">
         <div className="flex items-center gap-3 text-Primary">
           <Check />
           <p className="text-lg">
-            Include bonuses, commissions, or other non regular compensation paid
+            Include bonuses, commissions, or other non-regular compensation paid
             by this employer annually.
           </p>
         </div>
       </div>
 
-      {/* Add Another Source Button */}
+      {/* Add New Income */}
       <div
         className="my-6 text-center pt-4 md:pt-12 cursor-pointer"
         onClick={addIncomeSource}
@@ -136,89 +181,18 @@ const Question5 = ({ onNext, onPrevious }) => {
         </p>
       </div>
 
-      {/* Extra Income Sources */}
-      {extraIncomes.map((income, index) => (
-        <form key={index} className="my-6 space-y-4 pt-4 md:pt-12 border-t ">
-          <input
-            type="text"
-            placeholder="Job Title"
-            value={income.jobTitle}
-            onChange={(e) =>
-              handleInputChange(index, "jobTitle", e.target.value)
-            }
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-          <input
-            type="text"
-            placeholder="Company"
-            value={income.company}
-            onChange={(e) =>
-              handleInputChange(index, "company", e.target.value)
-            }
-            className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-          />
-
-          <div className="flex flex-col md:flex-row gap-6 w-full">
-            <div className="w-full">
-              <Select
-                className="custom-select"
-                style={{ width: "100%", height: "62px" }}
-                value={income.startMonth}
-                onChange={(value) => handleInputChange(index, "startMonth", value)}
-                options={[
-                  { value: "Start-Month", label: "Start-Month" },
-                  { value: "End-Month", label: "End-Month" },
-                  { value: "Middle-Month", label: "Middle-Month" },
-                ]}
-              />
-            </div>
-            <div className="w-full">
-              <Select
-                className="custom-select"
-                style={{ width: "100%", height: "62px" }}
-                value={income.startYear}
-                onChange={(value) => handleInputChange(index, "startYear", value)}
-                options={[
-                  { value: "Year", label: "Year" },
-                  { value: "Monthly", label: "Monthly" },
-                  { value: "Weekly", label: "Weekly" },
-                ]}
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row gap-6">
-            <input
-              type="text"
-              placeholder="Annual income"
-              value={income.annualIncome}
-              onChange={(e) =>
-                handleInputChange(index, "annualIncome", e.target.value)
-              }
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-            />
-            <input
-              type="text"
-              placeholder="Additional compensation"
-              value={income.additionalComp}
-              onChange={(e) =>
-                handleInputChange(index, "additionalComp", e.target.value)
-              }
-              className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
-            />
-          </div>
-        </form>
-      ))}
-
+      {/* Navigation */}
       <div className="flex justify-between items-center gap-6 w-full mt-4 md:mt-12">
         <button
           onClick={onPrevious}
+          type="button"
           className="text-base md:text-lg font-semibold border border-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-Secondary w-full cursor-pointer"
         >
           Previous
         </button>
         <button
           onClick={onNext}
+          type="button"
           className="text-base md:text-lg font-semibold bg-Secondary px-2 py-2 md:py-4 mt-5 rounded-4xl text-white w-full cursor-pointer"
         >
           Next

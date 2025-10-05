@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
-import { ScrollRestoration } from "react-router-dom";
+import { ScrollRestoration, useParams } from "react-router-dom";
 import { ImageProvider } from "@/components/common/ImageProvider";
 
 import Question1 from "@/components/stepFormComponents/Question1";
@@ -14,33 +14,37 @@ import Question8 from "@/components/stepFormComponents/Question8";
 import Question9 from "@/components/stepFormComponents/Question9";
 
 const StepForm = () => {
-  const methods = useForm({
-    mode: "onChange",
-    defaultValues: {
-      // Add all form fields here
-      incomeType: "",
-      jobTitle: "",
-      company: "",
-      startMonth: "",
-      startYear: "",
-      annualIncome: "",
-      additionalIncome: [],
-      repaymentMethod: [],
-      reviewInfo: {},
-      agreeTerms: false,
-    },
-  });
+  const { title } = useParams();
+
+const methods = useForm({
+  mode: "onChange",
+  defaultValues: {
+    loan_purpose: title, // set default from URL
+  },
+});
 
   const [step, setStep] = useState(1);
 
-  const onNext = () => setStep((prev) => prev + 1);
+const onNext = async () => {
+  const isValid = await methods.trigger(); // validates current step
+  if (isValid) setStep((prev) => prev + 1);
+};
+
   const onPrevious = () => setStep((prev) => prev - 1);
+
+  const onSubmit = (data) => {
+    console.log("✅ Final Submitted Data:", data);
+
+  };
 
   return (
     <FormProvider {...methods}>
       <ScrollRestoration />
       <div className="flex justify-between items-end">
-        <div className="w-full lg:w-[55%]">
+        <form
+          onSubmit={methods.handleSubmit(onSubmit)}
+          className="w-full lg:w-[55%]"
+        >
           {step === 1 && <Question1 onNext={onNext} />}
           {step === 2 && <Question2 onNext={onNext} onPrevious={onPrevious} />}
           {step === 3 && <Question3 onNext={onNext} onPrevious={onPrevious} />}
@@ -49,8 +53,8 @@ const StepForm = () => {
           {step === 6 && <Question6 onNext={onNext} onPrevious={onPrevious} />}
           {step === 7 && <Question7 onNext={onNext} onPrevious={onPrevious} />}
           {step === 8 && <Question8 onNext={onNext} onPrevious={onPrevious} />}
-          {step === 9 && <Question9 onNext={onNext} onPrevious={onPrevious} />}
-        </div>
+          {step === 9 && <Question9 onPrevious={onPrevious} />}
+        </form>
 
         <div className="hidden lg:block sticky bottom-0 right-0 z-[-1]">
           <img src={ImageProvider.halftree} alt="" />
