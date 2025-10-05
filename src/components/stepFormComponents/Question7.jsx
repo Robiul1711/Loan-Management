@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ScrollRestoration } from "react-router-dom";
+import { useFormContext } from "react-hook-form"; // ✅ for form context
 
 const Title = ({ level, children }) => {
   const Tag = level === "title44" ? "h1" : "h2";
@@ -11,12 +12,15 @@ const Title = ({ level, children }) => {
 };
 
 const Question7 = ({ onNext, onPrevious }) => {
-  const [files, setFiles] = useState([]);
+  const { setValue, watch } = useFormContext(); // ✅ access form
   const [dragActive, setDragActive] = useState(false);
+
+  const files = watch("documents") || []; // ✅ track documents[]
 
   const handleFileChange = (e) => {
     const newFiles = Array.from(e.target.files);
-    setFiles((prev) => [...prev, ...newFiles]);
+    const updatedFiles = [...files, ...newFiles];
+    setValue("documents", updatedFiles, { shouldValidate: true });
   };
 
   const handleDrag = (e) => {
@@ -36,12 +40,14 @@ const Question7 = ({ onNext, onPrevious }) => {
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const newFiles = Array.from(e.dataTransfer.files);
-      setFiles((prev) => [...prev, ...newFiles]);
+      const updatedFiles = [...files, ...newFiles];
+      setValue("documents", updatedFiles, { shouldValidate: true });
     }
   };
 
   const removeFile = (index) => {
-    setFiles((prev) => prev.filter((_, i) => i !== index));
+    const updated = files.filter((_, i) => i !== index);
+    setValue("documents", updated, { shouldValidate: true });
   };
 
   const formatFileSize = (bytes) => {
@@ -53,7 +59,7 @@ const Question7 = ({ onNext, onPrevious }) => {
   };
 
   return (
- <div className="section-padding-x section-padding-y h-auto lg:h-[100vh]">
+    <div className="section-padding-x section-padding-y h-auto lg:h-[100vh]">
       <ScrollRestoration />
 
       <p className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[75px]">
@@ -176,6 +182,7 @@ const Question7 = ({ onNext, onPrevious }) => {
         )}
       </div>
 
+      {/* Navigation Buttons */}
       <div className="flex justify-between items-center gap-6 w-full mt-8">
         <button
           onClick={onPrevious}
@@ -184,7 +191,7 @@ const Question7 = ({ onNext, onPrevious }) => {
           Previous
         </button>
         <button
-          onClick={() => onNext(files)}
+          onClick={onNext}
           disabled={files.length === 0}
           className={`text-base md:text-lg font-semibold px-2 py-2 md:py-4 rounded-4xl w-full ${
             files.length === 0

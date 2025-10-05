@@ -78,7 +78,7 @@ const router = createBrowserRouter([
         element: <BlogDetails />,
       },
       {
-        path: "/step-form",
+       path: "/step-form/:title",
         element: <StepForm />,
       },
       {

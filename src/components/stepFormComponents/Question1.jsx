@@ -1,55 +1,122 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Title from "../common/Title";
 import { Check } from "../common/icon";
 import { useFormContext } from "react-hook-form";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
 
 const Question1 = ({ onNext }) => {
-  const { register, watch, setValue } = useFormContext();
+  const { register, setValue, watch } = useFormContext();
+  const axiosSecure = useAxiosSecure();
 
-  // Watch the selected loan amount
-  const loanAmount = watch("loanAmount", "$50"); // default is $50
+  const { data: loanPackages } = useQuery({
+    queryKey: ["loan-packages"],
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/loan-packages`);
+      return res.data;
+    },
+  });
+
+  const selectedPackageId = watch("package_id");
+
+  // ✅ Auto-select first package when data loads (only once)
+  useEffect(() => {
+    if (loanPackages?.data?.length && !selectedPackageId) {
+      const firstPackage = loanPackages.data[0];
+      setValue("package_id", firstPackage.id, { shouldValidate: true });
+      setValue("loanAmount", `$${firstPackage.amount}`, { shouldValidate: true });
+    }
+  }, [loanPackages, selectedPackageId, setValue]);
+
+  // ✅ Handle toggle between packages
+  const handleToggle = () => {
+    if (!loanPackages?.data) return;
+    const packages = loanPackages.data;
+    const currentIndex = packages.findIndex((p) => p.id === selectedPackageId);
+    const nextPackage = packages[(currentIndex + 1) % packages.length];
+    setValue("package_id", nextPackage.id, { shouldValidate: true });
+    setValue("loanAmount", `$${nextPackage.amount}`, { shouldValidate: true });
+  };
+
+  const selectedPackage = loanPackages?.data?.find((p) => p.id === selectedPackageId);
 
   return (
-    <div className="section-padding-x section-padding-y ">
-      <p className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[55px]">
-        1/9
-      </p>
+    <div className="section-padding-x section-padding-y">
+      <p className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[55px]">1/9</p>
 
       <div className="my-4">
         <Title level="title44">How much would you like to borrow?</Title>
       </div>
 
-      <div className="px-[16px] md:px-[24px] py-[18px] md:py-[22px] border border-[#9292924D] rounded-lg my-6 flex justify-between items-center">
-        {/* Left Text */}
-        <p
-          className={`font-semibold text-lg ${
-            loanAmount === "$50" ? "text-[#B8D5AF]" : "text-black"
-          }`}
-        >
-          $50
-        </p>
+      {/* Hidden inputs for react-hook-form */}
+      <input type="hidden" {...register("package_id")} />
+      <input type="hidden" {...register("loanAmount")} />
 
-        {/* Toggle Switch */}
-        <div
-          onClick={() => setValue("loanAmount", loanAmount === "$50" ? "$100" : "$50")}
-          className="cursor-pointer w-22 h-10 flex items-center px-1 rounded-full bg-[#F0F6EE] transition-all duration-300"
-        >
-          <div
-            className={`h-8 w-8 rounded-full bg-Secondary transition-all duration-300 ${
-              loanAmount === "$50" ? "translate-x-0" : "translate-x-12"
+      {/* ✅ Toggle section */}
+      {loanPackages?.data?.length >= 2 && (
+        <div className="px-[16px] md:px-[24px] py-[18px] md:py-[22px] border border-[#9292924D] rounded-lg my-6 flex justify-between items-center bg-[#F0F6EE]">
+          {/* Left Option */}
+          <p
+            className={`font-semibold text-lg cursor-pointer ${
+              selectedPackageId === loanPackages.data[0].id
+                ? "text-[#3F6534]"
+                : "text-[#d1e3cb]"
             }`}
-          />
-        </div>
+            onClick={() => {
+              setValue("package_id", loanPackages.data[0].id);
+              setValue("loanAmount", `$${loanPackages.data[0].amount}`);
+            }}
+          >
+            ${loanPackages.data[0].amount}
+          </p>
 
-        {/* Right Text */}
-        <p
-          className={`font-semibold text-lg ${
-            loanAmount === "$100" ? "text-[#B8D5AF]" : "text-black"
-          }`}
-        >
-          $100
-        </p>
-      </div>
+          {/* Toggle Switch */}
+          <div
+            onClick={handleToggle}
+            className="cursor-pointer w-22 h-10 flex items-center px-1 rounded-full bg-white border border-[#B8D5AF] transition-all duration-300"
+          >
+            <div
+              className={`h-8 w-8 rounded-full bg-Secondary transition-all duration-300 ${
+                selectedPackageId === loanPackages.data[0].id
+                  ? "translate-x-0"
+                  : "translate-x-12"
+              }`}
+            />
+          </div>
+
+          {/* Right Option */}
+          <p
+            className={`font-semibold text-lg cursor-pointer ${
+              selectedPackageId === loanPackages.data[1].id
+                ? "text-[#3F6534]"
+                : "text-[#B8D5AF]"
+            }`}
+            onClick={() => {
+              setValue("package_id", loanPackages.data[1].id);
+              setValue("loanAmount", `$${loanPackages.data[1].amount}`);
+            }}
+          >
+            ${loanPackages.data[1].amount}
+          </p>
+        </div>
+      )}
+
+      {/* ✅ Description area */}
+      {selectedPackage && (
+        <div className="my-6 bg-[#F0F6EE] p-8 rounded-xl space-y-4">
+          <div className="flex items-start gap-3 text-Primary">
+            <Check />
+            <p className="text-lg whitespace-pre-line">
+              {selectedPackage.descriptions}
+            </p>
+          </div>
+
+          <div className="mt-4 text-sm text-gray-600 space-y-1">
+            <p>Origination Fee: ${selectedPackage.origination_fee}</p>
+            <p>Service Fee: ${selectedPackage.service_fee}</p>
+          </div>
+        </div>
+      )}
 
       <button
         onClick={onNext}
@@ -57,33 +124,6 @@ const Question1 = ({ onNext }) => {
       >
         Next
       </button>
-
-      <div className="my-6 bg-[#F0F6EE] p-8 rounded-xl space-y-4">
-        <div className="flex items-center gap-3 text-Primary">
-          <Check />
-          <p className="text-lg">All loans have a $10 origination fee.</p>
-        </div>
-        <div className="flex items-center gap-3 text-Primary">
-          <Check />
-          <p className="text-lg">No interest EVER.</p>
-        </div>
-        <div className="flex items-center gap-3 text-Primary">
-          <Check />
-          <p className="text-lg">Fees don’t change after approval.</p>
-        </div>
-        <div className="flex items-center gap-3 text-Primary">
-          <Check />
-          <p className="text-lg">
-            For the $50 loan choice, there is a $12 service fee for all loans.
-          </p>
-        </div>
-        <div className="flex items-center gap-3 text-Primary">
-          <Check />
-          <p className="text-lg">
-            For the $100 loan choice, there is a $35 service fee for all loans.
-          </p>
-        </div>
-      </div>
     </div>
   );
 };

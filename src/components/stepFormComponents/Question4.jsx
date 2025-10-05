@@ -1,11 +1,26 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ScrollRestoration } from "react-router-dom";
 import Title from "../common/Title";
 import { Select } from "antd";
+import { useFormContext } from "react-hook-form";
 
 const Question4 = ({ onNext, onPrevious }) => {
+  const { register, setValue, watch } = useFormContext();
+
+  // Watch current value
+  const incomeSource = watch("income_source");
+
+  // Optional: register the field initially
+  useEffect(() => {
+    register("income_source");
+  }, [register]);
+
   const handleChange = (value) => {
-    console.log(`selected ${value}`);
+    setValue("income_source", value, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
+    console.log("Selected income source:", value);
   };
 
   return (
@@ -17,9 +32,7 @@ const Question4 = ({ onNext, onPrevious }) => {
       </p>
 
       <div className="my-4 md:mt-12">
-        <Title level="title44">
-          What’s your primary source of income?
-        </Title>
+        <Title level="title44">What’s your primary source of income?</Title>
       </div>
 
       {/* dropdown */}
@@ -27,12 +40,13 @@ const Question4 = ({ onNext, onPrevious }) => {
         <Select
           className="custom-select"
           style={{ width: "100%", height: "62px" }}
-          defaultValue="Income-type"
+          placeholder="Select income source"
+          value={incomeSource}
           onChange={handleChange}
           options={[
-            { value: "Income-type", label: "Income-type" },
-            { value: "Expese-type", label: "Expese-type" },
-            { value: "Income-type", label: "Income-type" },
+            { value: "Employed - Salary", label: "Employed - Salary" },
+            { value: "Employed - Hourly", label: "Employed - Hourly" },
+      
           ]}
         />
       </div>
