@@ -5,17 +5,17 @@ import { Radio, Table } from "antd";
 const columns = [
   {
     title: "Type",
-    dataIndex: "name",
+    dataIndex: "loan_purpose",
     render: (text) => <a>{text}</a>,
   },
   {
     title: "Amount",
-    dataIndex: "amount",
+    dataIndex: "total_amount",
     render: (amount) => amount.toLocaleString(),
   },
   {
     title: "Date",
-    dataIndex: "date",
+    dataIndex: "loan_issue_date",
   },
   {
     title: "Status",
@@ -24,13 +24,13 @@ const columns = [
       let bgColor = "";
 
       switch (status.toLowerCase()) {
-        case "approved":
+        case "completed":
           bgColor = "bg-red-100 text-red-700";
           break;
-        case "pending":
+        case "review":
           bgColor = "bg-yellow-100 text-yellow-800";
           break;
-        case "repaid":
+        case "repayment":
           bgColor = "bg-green-100 text-green-800";
           break;
         default:
@@ -87,7 +87,8 @@ const rowSelection = {
   },
 };
 
-const LoanStatus = () => {
+
+const LoanStatus = ({ loanData }) => {
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
@@ -104,7 +105,7 @@ const LoanStatus = () => {
       <Table
         rowSelection={Object.assign({ type: selectionType }, rowSelection)}
         columns={columns}
-        dataSource={data}
+        dataSource={loanData}
         pagination={false}
         responsive
         scroll={{ x: "max-content" }}

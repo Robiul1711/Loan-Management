@@ -5,7 +5,7 @@ import { Radio, Table } from "antd";
 const columns = [
   {
     title: "Type",
-    dataIndex: "name",
+    dataIndex: "loan_purpose",
     render: (text) => <a>{text}</a>,
   },
   {
@@ -15,7 +15,7 @@ const columns = [
   },
   {
     title: "Date",
-    dataIndex: "date",
+    dataIndex: "due_date",
   },
   {
     title: "Status",
@@ -84,7 +84,21 @@ const rowSelection = {
   },
 };
 
-const UpcomingDates = () => {
+const UpcomingDates = ({ loanData }) => {
+
+  const processedData = loanData?.map(item => (
+    {
+      id: item?.id,
+      amount: item?.amount,
+      due_date: item?.due_date,
+      status: item?.status,
+      loan_purpose: item?.loan?.loan_purpose
+
+    }
+  ))
+
+  // console.log('processed Data', processedData)
+
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
@@ -103,7 +117,7 @@ const UpcomingDates = () => {
       <Table
         rowSelection={Object.assign({ type: selectionType }, rowSelection)}
         columns={columns}
-        dataSource={data}
+        dataSource={processedData}
         pagination={false}
         responsive
         scroll={{ x: "max-content" }}

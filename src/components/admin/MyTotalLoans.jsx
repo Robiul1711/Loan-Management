@@ -8,16 +8,17 @@ const expenses = [
   { category: "Family", amount: "$1.300" },
 ];
 
-const MyTotalLoans = () => {
+const MyTotalLoans = ({ data }) => {
+  console.log(data)
   return (
     <div className="border p-6 rounded-2xl w-full bg-white shadow-sm">
       <div className="flex items-center justify-between text-Primary">
         <p className="text-lg font-bold">My Total Loans</p>
-        <h1 className="text-xl md:text-3xl font-bold">$1500</h1>
+        <h1 className="text-xl md:text-3xl font-bold">${data?.total_loans}</h1>
       </div>
 
       <div className="mt-6">
-        {expenses.map((expense, index) => (
+        {data?.loans_list?.map((expense, index) => (
           <div
             key={index}
             className="flex justify-between items-center py-4 border-b text-Secondary 
@@ -26,10 +27,10 @@ const MyTotalLoans = () => {
                          group"
           >
             <span className="font-medium group-hover:text-Primary transition-colors">
-              {expense.category}
+              {expense.loan_purpose}
             </span>
             <span className="font-semibold group-hover:text-green-600 transition-colors">
-              {expense.amount}
+              {expense.total_amount}
             </span>
             <span>
               <GoArrowUpRight

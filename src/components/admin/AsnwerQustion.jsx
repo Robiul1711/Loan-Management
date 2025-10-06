@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useFAQHook } from "@/hooks/CMSHooks";
 
 const AsnwerQustion = () => {
   const [openItem, setOpenItem] = useState(null);
@@ -38,6 +39,10 @@ const AsnwerQustion = () => {
     },
   ];
 
+  const { data } = useFAQHook();
+
+  console.log(data);
+
   return (
     <div className="relative rounded-2xl py-6 px-2 sm:px-6 w-full bg-[#F0F6EE] ">
       <p className="text-lg text-Primary font-bold">Answer your questions</p>
@@ -48,7 +53,7 @@ const AsnwerQustion = () => {
         viewport={{ once: true, amount: 0.2 }}
         className="space-y-3 md:space-y-5  pt-4"
       >
-        {faqData.map((item, index) => (
+        {data?.map((item, index) => (
           <Accordion
             key={index}
             type="single"

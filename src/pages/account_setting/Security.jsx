@@ -1,6 +1,8 @@
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { toast } from "react-toastify";
 
 const Security = () => {
   const {
@@ -9,6 +11,7 @@ const Security = () => {
     formState: { errors },
     watch,
   } = useForm();
+  const axiosSecure = useAxiosSecure();
 
   const newPassword = watch("newPassword");
 
@@ -17,8 +20,23 @@ const Security = () => {
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit = async (data) => {
+
+    const payload = {
+      current_password: data.currentPassword,
+      new_password: data.newPassword,
+      new_password_confirmation: data.confirmPassword,
+    }
+    console.log(payload);
+    try {
+      const res = await axiosSecure.post('/update-password', payload);
+      if (res) {
+        toast.success(res?.data?.message);
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error(error?.response?.data?.message);
+    }
   };
 
   const toggleVisibility = (setter) => setter((prev) => !prev);

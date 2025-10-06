@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense, useEffect } from "react";
 import Title from "../common/Title";
 import { GoArrowUpRight } from "react-icons/go";
 import {
@@ -10,30 +10,39 @@ import LoanStatus from "../dashboard_components/LoanStatus";
 import UpcomingDates from "../dashboard_components/UpcomingDates";
 import HistoryOfPastLoans from "../dashboard_components/HistoryOfPastLoans";
 import { Link } from "react-router-dom";
-const data = [
-  {
-    title: "Total loan balance",
-    count: "$1,500",
-    loan: "",
-    date: "12% increase from last month",
-    icon: <DollarIcon />,
-  },
-  {
-    title: "Repayment schedule",
-    count: "12.20.25",
-    loan: "for gas loan",
-    date: "Same date",
-    icon: <Schedule />,
-  },
-  {
-    title: "Payment due date",
-    count: "05.20.25",
-    loan: "for family loan",
-    date: "Same date",
-    icon: <Warning />,
-  },
-];
+import { useDashboardHook } from "@/hooks/CMSHooks";
+
+
+
 const Dashbaord = () => {
+  const { data: dashboardData, isLoading } = useDashboardHook();
+
+
+
+  const data = [
+    {
+      title: "Total loan balance",
+      count: `$ ${dashboardData?.total_loan_card?.total_loan_balance}`,
+      loan: "",
+      date: `${dashboardData?.total_loan_card?.difference_on_last_month_percentage}% increase from last month`,
+      icon: <DollarIcon />,
+    },
+    {
+      title: "Repayment schedule",
+      count: dashboardData?.repayment_schedule_card?.upcoming_repayment?.due_date,
+      loan: `for ${dashboardData?.repayment_schedule_card?.loan_purpose} loan`,
+      date: ` $ ${dashboardData?.repayment_schedule_card?.this_month_total_repayment_amount} This month total repayment amount`,
+      icon: <Schedule />,
+    },
+    {
+      title: "Payment due date",
+      count: dashboardData?.payment_due_date_card?.last_overdue_date,
+      loan: `for ${dashboardData?.payment_due_date_card?.loan_purpose} loan`,
+      date: `$ ${dashboardData?.payment_due_date_card?.total_overdue_amount} total overdue amount`,
+      icon: <Warning />,
+    },
+  ];
+
   return (
     <div className="text-Primary sm:bg-[#F9FCF8] py-6 px-0 sm:px-6">
       <div className="flex items-center flex-wrap gap-4 justify-between">
@@ -60,6 +69,8 @@ const Dashbaord = () => {
           </button>
         </div>
       </div>
+
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
         {data.map((item, index) => {
           return (
@@ -85,10 +96,10 @@ const Dashbaord = () => {
         })}
       </div>
       <div className="my-8 gap-4 flex flex-col xl:flex-row items-center w-full justify-between rounded-2xl">
-        <LoanStatus />
-        <UpcomingDates />
+        <LoanStatus loanData={dashboardData?.loan_status_card} />
+        <UpcomingDates loanData={dashboardData?.upcoming_dates_card} />
       </div>
-      <HistoryOfPastLoans />
+      <HistoryOfPastLoans loanData={dashboardData?.history_of_past_loans_and_payments_card} />
     </div>
   );
 };

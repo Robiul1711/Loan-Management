@@ -1,69 +1,58 @@
 import React, { useState } from "react";
-import { Radio, Table } from "antd";
+import { Radio, Table, Pagination } from "antd";
+import { useHistoryDataHook } from "@/hooks/CMSHooks";
+import { Link } from "react-router-dom";
 
 // Define columns with conditional status rendering
 const columns = [
   {
     title: "Type",
-    dataIndex: "name",
+    dataIndex: "loan_purpose",
     render: (text) => <a>{text}</a>,
   },
   {
     title: "Amount",
-    dataIndex: "amount",
-    render: (amount) => amount.toLocaleString(),
+    dataIndex: "total_amount",
+    render: (amount) => `$${parseFloat(amount).toLocaleString()}`,
   },
   {
-    title: "Loans",
-    dataIndex: "loanissuedate",
+    title: "Loan Issue Date",
+    dataIndex: "loan_issue_date",
+    render: (date) => date || "N/A",
   },
   {
     title: "Payment Close Date",
-    dataIndex: "status",
+    dataIndex: "payment_close_date",
+    render: (date) => date || "N/A",
   },
   {
-    dataIndex: "view",
-    render: (text) => (
-      <span className="underline text-lg cursor-pointer hover:text-blue-800 transition">
-        {text}
+    title: "Status",
+    dataIndex: "status",
+    render: (status) => (
+      <span
+        className={`px-2 py-1 rounded text-xs font-medium ${status === "completed"
+          ? "bg-green-100 text-green-800"
+          : status === "repayment"
+            ? "bg-blue-100 text-blue-800"
+            : status === "review"
+              ? "bg-yellow-100 text-yellow-800"
+              : "bg-gray-100 text-gray-800"
+          }`}
+      >
+        {status}
       </span>
     ),
   },
-];
-
-// Sample table data
-const data = [
   {
-    key: "1",
-    name: "John Brown",
-    amount: 3542,
-    loanissuedate: "12-09-25",
-    status: "12-09-25",
-    view: "view",
-  },
-  {
-    key: "2",
-    name: "Jim Green",
-    amount: 6642,
-    loanissuedate: "12-09-25",
-    status: "12-09-25",
-    view: "view",
-  },
-  {
-    key: "3",
-    name: "Joe Black",
-    amount: 1232,
-    loanissuedate: "12-09-25",
-    status: "12-09-25",
-    view: "view",
-  },
-  {
-    key: "4",
-    name: "Disabled User",
-    amount: 8899,
-    loanissuedate: "12-09-25",
-    status: "12-09-25",
-    view: "view",
+    title: "Action",
+    dataIndex: "id",
+    render: (id) => (
+      <Link to={`/dashboard/loan-details/${id}`}>
+        <span className="underline text-lg cursor-pointer hover:text-blue-800 transition">
+          view
+        </span>
+      </Link>
+    ),
   },
 ];
 
@@ -80,10 +69,56 @@ const rowSelection = {
 
 const HistoryData = () => {
   const [selectionType, setSelectionType] = useState("checkbox");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  const { data: historyData, isLoading, isError } = useHistoryDataHook();
+
+  // Handle page change
+  const handlePageChange = (page, size) => {
+    setCurrentPage(page);
+    if (size !== pageSize) {
+      setPageSize(size);
+    }
+  };
+
+  // Transform API data to match table format
+  const transformedData = historyData?.data?.map((item) => ({
+    key: item.id.toString(),
+    id: item.id,
+    loan_purpose: item.loan_purpose,
+    total_amount: item.total_amount,
+    loan_issue_date: item.loan_issue_date,
+    payment_close_date: item.payment_close_date,
+    status: item.status,
+    created_at: item.created_at,
+  })) || [];
+
+  // Calculate pagination data
+  const paginationData = historyData?.pagination || {};
+  const totalItems = paginationData.total || 0;
+
+  if (isLoading) {
+    return (
+      <div className="border py-6 px-2 sm:px-6 rounded-2xl w-full bg-white shadow-sm">
+        <div className="text-center">Loading history data...</div>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="border py-6 px-2 sm:px-6 rounded-2xl w-full bg-white shadow-sm">
+        <div className="text-center text-red-500">
+          Error loading history data
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="border py-6 px-2 sm:px-6 rounded-2xl w-full bg-white shadow-sm overflow-x-auto">
-      <div className="">
+      <div className="mb-4">
         <p className="text-lg text-Primary font-bold">
           History of past loans and payments
         </p>
@@ -97,11 +132,31 @@ const HistoryData = () => {
       <Table
         rowSelection={Object.assign({ type: selectionType }, rowSelection)}
         columns={columns}
-        dataSource={data}
+        dataSource={transformedData}
         pagination={false}
         responsive
         scroll={{ x: "max-content" }}
+        loading={isLoading}
       />
+
+      {/* Custom Pagination */}
+      {totalItems > 0 && (
+        <div className="mt-4 flex justify-end">
+          <Pagination
+            current={currentPage}
+            pageSize={pageSize}
+            total={totalItems}
+            onChange={handlePageChange}
+            onShowSizeChange={handlePageChange}
+            showSizeChanger
+            showQuickJumper
+            showTotal={(total, range) =>
+              `${range[0]}-${range[1]} of ${total} items`
+            }
+            pageSizeOptions={["10", "20", "50", "100"]}
+          />
+        </div>
+      )}
     </div>
   );
 };
