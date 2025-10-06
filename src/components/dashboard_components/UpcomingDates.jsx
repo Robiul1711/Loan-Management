@@ -85,43 +85,36 @@ const rowSelection = {
 };
 
 const UpcomingDates = ({ loanData }) => {
-
-  const processedData = loanData?.map(item => (
-    {
-      id: item?.id,
-      amount: item?.amount,
-      due_date: item?.due_date,
-      status: item?.status,
-      loan_purpose: item?.loan?.loan_purpose
-
-    }
-  ))
-
-  // console.log('processed Data', processedData)
+  const processedData = loanData?.map((item) => ({
+    id: item?.id,
+    amount: item?.amount,
+    due_date: item?.due_date,
+    status: item?.status,
+    loan_purpose: item?.loan?.loan_purpose,
+  }));
 
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
-    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm overflow-x-auto">
-      <div className="">
+    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm">
+      <div>
         <p className="text-lg text-Primary font-bold">Upcoming Dates</p>
         <Radio.Group
           onChange={(e) => setSelectionType(e.target.value)}
           value={selectionType}
           className="mt-2"
-        >
-          {/* Radio buttons can be added here if needed */}
-        </Radio.Group>
+        />
       </div>
 
-      <Table
-        rowSelection={Object.assign({ type: selectionType }, rowSelection)}
-        columns={columns}
-        dataSource={processedData}
-        pagination={false}
-        responsive
-        scroll={{ x: "max-content" }}
-      />
+      <div className="mt-4">
+        <Table
+          rowSelection={Object.assign({ type: selectionType }, rowSelection)}
+          columns={columns}
+          dataSource={processedData}
+          pagination={false}
+          scroll={{ y: 300, x: "max-content" }} // ✅ fixed height with vertical scroll
+        />
+      </div>
     </div>
   );
 };
