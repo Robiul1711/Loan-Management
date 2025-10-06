@@ -18,8 +18,8 @@ const Question1 = ({ onNext }) => {
   });
 
   const selectedPackageId = watch("package_id");
-
-  // ✅ Auto-select first package when data loads (only once)
+  const loanAmount = watch("loanAmount"); // ✅ Watch the loan amount
+console.log(loanAmount)
   useEffect(() => {
     if (loanPackages?.data?.length && !selectedPackageId) {
       const firstPackage = loanPackages.data[0];
@@ -28,7 +28,6 @@ const Question1 = ({ onNext }) => {
     }
   }, [loanPackages, selectedPackageId, setValue]);
 
-  // ✅ Handle toggle between packages
   const handleToggle = () => {
     if (!loanPackages?.data) return;
     const packages = loanPackages.data;
@@ -38,7 +37,10 @@ const Question1 = ({ onNext }) => {
     setValue("loanAmount", `$${nextPackage.amount}`, { shouldValidate: true });
   };
 
-  const selectedPackage = loanPackages?.data?.find((p) => p.id === selectedPackageId);
+  const selectedPackage = loanPackages?.data?.find(
+    (p) => p.id === selectedPackageId
+  );
+
 
   return (
     <div className="section-padding-x section-padding-y">
