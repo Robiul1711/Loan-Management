@@ -50,3 +50,26 @@ export const useLoadManagementDataHook = () => {
         }
     })
 }
+
+export const useFAQHook = () => {
+    const axiosPublic = useAxiosPublic();
+    return useQuery({
+        queryKey: ['faqData'],
+        queryFn: async () => {
+            const res = await axiosPublic.get('/cms/home-page/faq-section');
+            return res?.data?.data?.contents;
+        }
+    })
+}
+
+
+export const useProfileHook = () => {
+    const axiosSecure = useAxiosSecure();
+    return useQuery({
+        queryKey: ['profileData'],
+        queryFn: async () => {
+            const res = await axiosSecure.get('/me');
+            return res?.data?.data
+        }
+    })
+}
