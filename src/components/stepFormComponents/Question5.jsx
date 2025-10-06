@@ -4,28 +4,55 @@ import Title from "../common/Title";
 import { Check } from "../common/icon";
 import { Select } from "antd";
 import { useFormContext } from "react-hook-form";
+import { useEmail } from "@/hooks/useEmail";
 
 const months = [
   { value: "January", label: "January" },
   { value: "February", label: "February" },
   { value: "March", label: "March" },
+  { value: "April", label: "April" },
+  { value: "May", label: "May" },
+  { value: "June", label: "June" },
+  { value: "July", label: "July" },
+  { value: "August", label: "August" },
+  { value: "September", label: "September" },
+  { value: "October", label: "October" },
+  { value: "November", label: "November" },
+  { value: "December", label: "December" },
 ];
 
 const years = [
   { value: 2023, label: "2023" },
   { value: 2024, label: "2024" },
   { value: 2025, label: "2025" },
+  { value: 2026, label: "2026" },
+  { value: 2027, label: "2027" },
+  { value: 2028, label: "2028" },
+  { value: 2029, label: "2029" },
+  { value: 2030, label: "2030" },
+  { value: 2031, label: "2031" },
+  { value: 2032, label: "2032" },
+  { value: 2033, label: "2033" },
+  { value: 2034, label: "2034" },
+  { value: 2035, label: "2035" },
+  { value: 2036, label: "2036" },
+  { value: 2037, label: "2037" },
+  { value: 2038, label: "2038" },
+  { value: 2039, label: "2039" },
+  { value: 2040, label: "2040" },
 ];
 
 const Question5 = ({ onNext, onPrevious }) => {
-  const { watch, setValue, register } = useFormContext();
+  const { isincomeSource } = useEmail();
+  const { setValue, register, watch } = useFormContext();
 
-  // watch previous step income source
-  const primaryType = watch("income_source");
-  // initialize local income data
+  // 🔹 Watch income_source from form
+  const watchedIncomeSource = watch("income_source");
+
+  // 🔹 Local state for incomes
   const [incomes, setIncomes] = useState([
     {
-      type: primaryType || "",
+      type: isincomeSource || "",
       job_title: "",
       company: "",
       start_month: "January",
@@ -35,22 +62,38 @@ const Question5 = ({ onNext, onPrevious }) => {
     },
   ]);
 
-  // register income_source array in react-hook-form
+  // 🔹 Register field once
   useEffect(() => {
     register("income_source");
   }, [register]);
 
-  // whenever local incomes change, update form value
+  // 🔹 Restore data when user navigates back
   useEffect(() => {
-    setValue("income_source", incomes, { shouldValidate: true });
+    if (watchedIncomeSource) {
+      try {
+        const parsed = JSON.parse(watchedIncomeSource);
+        if (Array.isArray(parsed)) {
+          setIncomes(parsed);
+        }
+      } catch {
+        console.warn("Invalid income_source data in form");
+      }
+    }
+  }, []); // run only once when component mounts
+
+  // 🔹 Keep form value synced with incomes
+  useEffect(() => {
+    setValue("income_source", JSON.stringify(incomes), {
+      shouldValidate: true,
+    });
   }, [incomes, setValue]);
 
-  // add new income form
+  // 🔹 Add new income
   const addIncomeSource = () => {
     setIncomes((prev) => [
       ...prev,
       {
-        type: primaryType || "",
+        type: isincomeSource || "",
         job_title: "",
         company: "",
         start_month: "January",
@@ -61,14 +104,13 @@ const Question5 = ({ onNext, onPrevious }) => {
     ]);
   };
 
-  // update any input
+  // 🔹 Handle input change
   const handleInputChange = (index, field, value) => {
     const updated = [...incomes];
     updated[index][field] = value;
     setIncomes(updated);
   };
-  const type = watch("income_source")?.[0]?.type;
-  console.log(type);
+
   return (
     <div className="section-padding-x section-padding-y">
       <ScrollRestoration />
@@ -85,7 +127,7 @@ const Question5 = ({ onNext, onPrevious }) => {
       <div className="my-6">
         <input
           type="text"
-          value={type}
+          value={incomes[0]?.type || ""}
           readOnly
           className="px-4 lg:px-6 py-3.5 lg:py-5 border border-[#9292924D] rounded-lg w-full"
         />
@@ -126,7 +168,7 @@ const Question5 = ({ onNext, onPrevious }) => {
               options={months}
             />
             <Select
-              className="custom-select w-full"
+              className="custom-select w-full "
               value={income.year}
               onChange={(val) => handleInputChange(index, "year", val)}
               options={years}

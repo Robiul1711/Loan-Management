@@ -23,6 +23,7 @@
     "clsx": "^2.1.1",
     "crypto-js": "^4.2.0",
     "date-fns": "^4.1.0",
+    "dayjs": "^1.11.18",
     "framer-motion": "^12.14.0",
     "lightningcss": "^1.29.3",
     "lucide-react": "^0.507.0",

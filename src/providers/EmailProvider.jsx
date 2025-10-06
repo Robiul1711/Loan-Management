@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 
 const EmailProvider = ({ children }) => {
   // Retrieve initial email and parse it
+  const [isincomeSource, setIsIncomeSource] = useState("");
   const [email, setEmailState] = useState(() => {
     const storedEmail = localStorage.getItem("email");
     return storedEmail ? parseInt(storedEmail) || storedEmail : "";
@@ -28,7 +29,9 @@ const EmailProvider = ({ children }) => {
         resetToken,
         setResetToken,
         otpValue,
-        setOtpValue
+        setOtpValue,
+        isincomeSource,
+        setIsIncomeSource
       }}
     >
       {children}

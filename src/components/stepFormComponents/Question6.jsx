@@ -4,17 +4,22 @@ import Title from "../common/Title";
 import { useFormContext } from "react-hook-form";
 
 const Question6 = ({ onNext, onPrevious }) => {
-  const { register, watch, setValue } = useFormContext();
+  const {
+    register,
+    watch,
+    setValue,
+    formState: { errors },
+  } = useFormContext();
 
   // Watch the selected repayment method
   const repaymentMethod = watch("repayment_method");
 
-  // Ensure the field is registered
+  // Register field with required validation
   useEffect(() => {
-    register("repayment_method");
+    register("repayment_method", { required: "Please select a repayment method" });
   }, [register]);
 
-  // Handle selection (only one at a time)
+  // Handle selection
   const handleSelect = (method) => {
     setValue("repayment_method", method, {
       shouldValidate: true,
@@ -71,6 +76,13 @@ const Question6 = ({ onNext, onPrevious }) => {
         />
         <p className="text-lg">Debit Card</p>
       </div>
+
+      {/* Error message */}
+      {errors.repayment_method && (
+        <p className="text-red-500 text-sm mt-2">
+          {errors.repayment_method.message}
+        </p>
+      )}
 
       {/* Navigation */}
       <div className="flex justify-between items-center gap-6 w-full mt-4 md:mt-12">
