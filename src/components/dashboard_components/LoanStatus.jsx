@@ -92,26 +92,29 @@ const LoanStatus = ({ loanData }) => {
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
-    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm overflow-x-auto">
-      <div className="">
+    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm">
+      <div>
         <p className="text-lg text-Primary font-bold">Loan Status</p>
         <Radio.Group
           onChange={(e) => setSelectionType(e.target.value)}
           value={selectionType}
           className="mt-2"
-        ></Radio.Group>
+        />
       </div>
 
-      <Table
-        rowSelection={Object.assign({ type: selectionType }, rowSelection)}
-        columns={columns}
-        dataSource={loanData}
-        pagination={false}
-        responsive
-        scroll={{ x: "max-content" }}
-      />
+      <div className="mt-4">
+        <Table
+          rowSelection={Object.assign({ type: selectionType }, rowSelection)}
+          columns={columns}
+          dataSource={loanData}
+          pagination={false}
+          scroll={{ y: 300, x: "max-content" }} // ✅ scroll inside with fixed height
+          className="overflow-y-auto"
+        />
+      </div>
     </div>
   );
 };
+
 
 export default LoanStatus;
