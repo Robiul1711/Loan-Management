@@ -1,13 +1,15 @@
 import { useProfileHook } from "@/hooks/CMSHooks";
 import { useAuth } from "@/hooks/useAuth";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { showLoadingToast, updateToastError, updateToastSuccess } from "@/lib/utils";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
 const PersonalInfoForm = () => {
-  const { user, logout } = useAuth();
-  console.log(user);
+  const { user, secureSet } = useAuth();
+const queryClient = useQueryClient();
   const axiosSecure = useAxiosSecure();
 
 
@@ -22,7 +24,7 @@ const PersonalInfoForm = () => {
   useEffect(() => {
     if (user) {
       reset({
-        first_name: user?.first_name || "",
+        first_name: user?.name || "",
         last_name: user?.last_name || "",
         email: user?.email || "",
         phone: user?.phone || "",
@@ -34,19 +36,39 @@ const PersonalInfoForm = () => {
     }
   }, [user, reset]);
 
-  const onSubmit = async (data) => {
-    console.log("Form data:", data);
-    try {
-      const res = await axiosSecure.post('/update-profile', data);
-      if (res) {
-        toast.success(res?.data?.message);
+  const UpdateMutation=useMutation({
+    mutationFn: async (data) => {
+      const res = await axiosSecure.post("/update-profile", data);
+      return res.data;
+    },
+    onMutate: () => {
+      const toastId = showLoadingToast("Profile updating...");
+      return { toastId }; // ✅ Must return object with toastId
+    },
+    onSuccess: (response, _variables, context) => {
+      // ✅ Use toast.update with correct ID
+      if (context?.toastId) {
+        updateToastSuccess(
+          context.toastId,
+          response?.message || "Profile updated successfully!"
+        );
       }
-    } catch (error) {
+      queryClient.invalidateQueries(["profile"]);
+  
+    },
+    onError: (error, _variables, context) => {
       console.log(error);
-      toast.error('Something went wrong');
-    }
+      if (context?.toastId) {
+        const errorMessage =
+          error.response?.data?.message ||
+          "Something went wrong, try again later!!";
+        updateToastError(context.toastId, errorMessage);
+      }
+    },
+  })
+  const onSubmit = async (data) => {
+    UpdateMutation.mutate(data);
   };
-
   return (
     <div className="max-w-xl sm:p-6 bg-[#fff] rounded-2xl sm:shadow-md">
       <form onSubmit={handleSubmit(onSubmit)} className="text-Secondary">

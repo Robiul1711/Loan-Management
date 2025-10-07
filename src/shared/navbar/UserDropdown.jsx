@@ -28,7 +28,7 @@ const UserDropdown = ({
       href: "/dashboard/setting",
     },
     {
-      label: "Sign Out",
+      label: "Log Out",
       icon: <LogOut className="w-4 h-4 mr-3" />,
       onClick: logout,
     },

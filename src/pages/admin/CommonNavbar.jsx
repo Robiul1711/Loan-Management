@@ -115,7 +115,7 @@ const CommonNavbar = ({ open, setOpen }) => {
               <div className="w-10 h-10 rounded-full bg-[#3F6534] flex justify-center items-center overflow-hidden">
                 {user?.avatar ? (
                   <img
-                    src={user.avatar}
+                    src={user?.avatar}
                     alt="User avatar"
                     className="w-full h-full object-cover"
                   />

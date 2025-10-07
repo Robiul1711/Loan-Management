@@ -61,6 +61,7 @@ const AuthProvider = ({ children }) => {
     logout,
     loading,
     setUser,
+    secureSet,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

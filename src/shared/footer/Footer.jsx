@@ -93,9 +93,9 @@ const Footer = () => {
         {/* Left Text */}
         <div className="flex flex-col  sm:flex-row flex-wrap items-center gap-4 text-[#D5D5D5] md:text-[16px]">
           <p>{Footer?.data?.data?.copyright_text}</p>
-          <Link  className="underline cursor-pointer">Privacy Policy</Link>
-          <Link  className="underline cursor-pointer"> Terms of Service</Link>
-          {/* <p className="underline cursor-pointer">Cookies Settings</p> */}
+          <Link to={"/privacy-policy"} className="underline cursor-pointer">Privacy Policy</Link>
+          <Link  to={"/terms-and-conditions"} className="underline cursor-pointer"> Terms of Service</Link>
+          <Link to={"/cookies-policy"} className="underline cursor-pointer">Cookies Settings</Link>
         </div>
 
         {/* Right: Social Icons */}

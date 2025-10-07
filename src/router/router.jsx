@@ -25,6 +25,9 @@ import ResetOtpSection from "@/shared/auth/ResetOtpSection";
 import ResetPassword from "@/shared/auth/ResetPassword";
 import { createBrowserRouter } from "react-router-dom";
 import PrivateRoute from "./PrivateRoute";
+import PrivacyPolicy from "@/components/common/PrivacyPolicy";
+import TermsAndConditions from "@/components/TermsAndConditions";
+import CookiesPolicy from "@/components/CookiesPolicy";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -81,6 +84,18 @@ const router = createBrowserRouter([
       {
        path: "/step-form",
         element: <StepForm />,
+      },
+      {
+       path: "/privacy-policy",
+        element: <PrivacyPolicy />,
+      },
+      {
+       path: "/terms-and-conditions",
+        element: <TermsAndConditions />,
+      },
+      {
+       path: "/cookies-policy",
+        element: <CookiesPolicy />,
       },
       {
         path: "/success",
