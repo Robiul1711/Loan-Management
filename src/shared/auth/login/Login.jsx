@@ -55,8 +55,11 @@ const Login = () => {
       });
       return res.data; // backend response
     },
-    onSuccess: (data) => {
-      alert("Login Successful!");
+    onSuccess: (response) => {
+      toast.success(response?.message);
+      saveAuthData(response?.token, response?.data);
+      console.log(response);
+      navigate(`/`);
     },
     onError: (error) => {
       console.error(error);
@@ -66,8 +69,6 @@ const Login = () => {
 
   const googleLogin = useGoogleLogin({
     onSuccess: (response) => {
-      // Trigger the mutation with Google ID token
-      console.log(response);
       googleLoginMutation.mutate(response.access_token);
     },
     onError: () => {
@@ -76,7 +77,7 @@ const Login = () => {
   });
 
   return (
-    <div className="relative w-full h-full md:min-h-[1170px] section-padding-y">
+    <div className="relative w-full h-full md:min-h-[1170px]  py-6">
       <ScrollRestoration />
       {/* Background Image */}
       <img
@@ -199,7 +200,7 @@ const Login = () => {
               className="w-full flex items-center justify-center gap-2 border border-gray-300 py-2.5 px-4 my-2 rounded-3xl hover:bg-gray-50 transition duration-300 cursor-pointer"
             >
               <img src={google} alt="Google" className="w-5 h-5" />
-              <p className="text-Secondary">Sign up with Google</p>
+              <p className="text-Secondary">{googleLoginMutation.isPending ? <BeatLoader color="green" size={12}/>:"Sign up with Google"}</p>
             </button>
 
             {/* Sign-in Redirect Text */}
