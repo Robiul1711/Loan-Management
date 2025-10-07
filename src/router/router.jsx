@@ -35,71 +35,75 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Home />,
+        element: <Home />
       },
       {
         path: "/about",
-        element: <About />,
+        element: <About />
       },
       {
         path: "/resources",
-        element: <Resources />,
+        element: <Resources />
       },
       {
         path: "/licensing",
-        element: <StateLicensing />,
+        element: <StateLicensing />
       },
       {
         path: "/contact",
-        element: <ContactUs />,
+        element: <ContactUs />
       },
       {
         path: "/login",
-        element: <Login />,
+        element: <Login />
       },
       {
         path: "/verify-otp",
-        element: <OtpSection />,
+        element: <OtpSection />
       },
       {
         path: "/forgot-password",
-        element: <ForgotPassword />,
+        element: <ForgotPassword />
       },
       {
         path: "/reset-otp",
-        element: <ResetOtpSection />,
+        element: <ResetOtpSection />
       },
       {
         path: "/reset-password",
-        element: <ResetPassword />,
+        element: <ResetPassword />
       },
       {
         path: "/register",
-        element: <Register />,
+        element: <Register />
       },
       {
         path: "/blog-details",
-        element: <BlogDetails />,
+        element: <BlogDetails />
       },
       {
        path: "/step-form",
-        element: <StepForm />,
+        element: 
+        <PrivateRoute>
+
+          <StepForm />
+        </PrivateRoute>
       },
       {
        path: "/privacy-policy",
-        element: <PrivacyPolicy />,
+        element: <PrivacyPolicy />
       },
       {
        path: "/terms-and-conditions",
-        element: <TermsAndConditions />,
+        element: <TermsAndConditions />
       },
       {
        path: "/cookies-policy",
-        element: <CookiesPolicy />,
+        element: <CookiesPolicy />
       },
       {
         path: "/success",
-        element: <SuccessfulNotification />,
+        element: <SuccessfulNotification />
       },
     ],
   },
