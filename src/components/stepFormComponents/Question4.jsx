@@ -17,6 +17,7 @@ const Question4 = ({ onNext, onPrevious }) => {
   // ✅ Watch the correct field name
   const incomeSourceType = watch("income_source_type");
 
+
   // ✅ Keep synced with context
   useEffect(() => {
     if (isincomeSource && !incomeSourceType) {

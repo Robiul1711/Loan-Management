@@ -54,7 +54,7 @@ const Dashbaord = () => {
         </div>
         <div className="flex flex-col md:flex-row items-center gap-5">
           <Link
-            to={"/dashboard/request-a-loan"}
+            to={"/step-form"}
             className="relative overflow-hidden group bg-transparent text-lg font-semibold border-2 border-Primary rounded-full px-8 py-2 sm:py-4 h-[40px] sm:h-[60px] w-[250px] sm:w-[270px] md:w-xs cursor-pointer  hover:bg-Secondary/10   inline-flex items-center justify-center"
           >
             <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-[-100%] whitespace-nowrap">
@@ -64,9 +64,9 @@ const Dashbaord = () => {
               + Request a new loan
             </span>
           </Link>
-          <button className="text-lg font-semibold border-2 bg-Secondary text-white rounded-full px-8 py-2 sm:py-4 h-[40px] sm:h-[60px] w-[230px] sm:w-[250px] md:w-xs cursor-pointer  inline-flex items-center justify-center">
+          {/* <button className="text-lg font-semibold border-2 bg-Secondary text-white rounded-full px-8 py-2 sm:py-4 h-[40px] sm:h-[60px] w-[230px] sm:w-[250px] md:w-xs cursor-pointer  inline-flex items-center justify-center">
             Make Payment
-          </button>
+          </button> */}
         </div>
       </div>
 
@@ -95,10 +95,11 @@ const Dashbaord = () => {
           );
         })}
       </div>
-      <div className="my-8 gap-4 flex flex-col xl:flex-row items-center w-full justify-between rounded-2xl">
-        <LoanStatus loanData={dashboardData?.loan_status_card} />
-        <UpcomingDates loanData={dashboardData?.upcoming_dates_card} />
-      </div>
+   <div className="my-8 flex flex-col xl:flex-row gap-6 items-stretch w-full justify-between">
+  <LoanStatus loanData={dashboardData?.loan_status_card} />
+  <UpcomingDates loanData={dashboardData?.upcoming_dates_card} />
+</div>
+
       <HistoryOfPastLoans loanData={dashboardData?.history_of_past_loans_and_payments_card} />
     </div>
   );

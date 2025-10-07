@@ -24,6 +24,7 @@ import Register from "@/shared/auth/register/Register";
 import ResetOtpSection from "@/shared/auth/ResetOtpSection";
 import ResetPassword from "@/shared/auth/ResetPassword";
 import { createBrowserRouter } from "react-router-dom";
+import PrivateRoute from "./PrivateRoute";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -78,7 +79,7 @@ const router = createBrowserRouter([
         element: <BlogDetails />,
       },
       {
-       path: "/step-form/:title",
+       path: "/step-form",
         element: <StepForm />,
       },
       {
@@ -92,7 +93,11 @@ const router = createBrowserRouter([
 
   {
     path: "/dashboard",
-    element: <AdminLayout />,
+    element:
+    <PrivateRoute>
+      <AdminLayout />
+
+    </PrivateRoute>,
     children: [
       {
         path: "/dashboard",

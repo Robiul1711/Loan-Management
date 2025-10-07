@@ -6,7 +6,12 @@ import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 
 const Question1 = ({ onNext }) => {
-  const { register, setValue, watch } = useFormContext();
+  const {
+    register,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useFormContext(); // ✅ get errors for validation feedback
   const axiosSecure = useAxiosSecure();
 
   const { data: loanPackages } = useQuery({
@@ -18,8 +23,8 @@ const Question1 = ({ onNext }) => {
   });
 
   const selectedPackageId = watch("package_id");
-  const loanAmount = watch("loanAmount"); // ✅ Watch the loan amount
-console.log(loanAmount)
+  const loanAmount = watch("loanAmount");
+
   useEffect(() => {
     if (loanPackages?.data?.length && !selectedPackageId) {
       const firstPackage = loanPackages.data[0];
@@ -41,20 +46,43 @@ console.log(loanAmount)
     (p) => p.id === selectedPackageId
   );
 
-
   return (
     <div className="section-padding-x section-padding-y">
-      <p className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[55px]">1/9</p>
+      <p className="bg-[#DFECDA] text-[#3F6534] py-2 px-3 rounded-lg w-[55px]">
+        1/9
+      </p>
 
       <div className="my-4">
         <Title level="title44">How much would you like to borrow?</Title>
       </div>
 
-      {/* Hidden inputs for react-hook-form */}
+      {/* ✅ Loan purpose input with validation */}
+      <div className="my-4 w-full">
+        <p className="text-lg text-Primary font-bold">Loan purpose</p>
+        <input
+          type="text"
+          placeholder="Enter your loan purpose"
+          {...register("loan_purpose", {
+            required: "Loan purpose is required",
+          })}
+          className={`py-6 mt-2 px-4 border w-full rounded-lg ${
+            errors.loan_purpose
+              ? "border-red-500 focus:ring-red-400"
+              : "border-[#9292924D]"
+          }`}
+        />
+        {errors.loan_purpose && (
+          <p className="text-red-500 text-sm mt-1">
+            {errors.loan_purpose.message}
+          </p>
+        )}
+      </div>
+
+      {/* Hidden inputs */}
       <input type="hidden" {...register("package_id")} />
       <input type="hidden" {...register("loanAmount")} />
 
-      {/* ✅ Toggle section */}
+      {/* Toggle Section */}
       {loanPackages?.data?.length >= 2 && (
         <div className="px-[16px] md:px-[24px] py-[18px] md:py-[22px] border border-[#9292924D] rounded-lg my-6 flex justify-between items-center bg-[#F0F6EE]">
           {/* Left Option */}
@@ -103,7 +131,7 @@ console.log(loanAmount)
         </div>
       )}
 
-      {/* ✅ Description area */}
+      {/* Description area */}
       {selectedPackage && (
         <div className="my-6 bg-[#F0F6EE] p-8 rounded-xl space-y-4">
           <div className="flex items-start gap-3 text-Primary">

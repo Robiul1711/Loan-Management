@@ -23,13 +23,12 @@ import {
 
 const StepForm = () => {
   const axiosSecure = useAxiosSecure();
-  const { title } = useParams();
+
 
   const methods = useForm({
+    defaultValues: { agreed_terms: 0 },
     mode: "onChange",
-    defaultValues: {
-      loan_purpose: title, // set default from URL
-    },
+   
   });
 
   const [step, setStep] = useState(1);

@@ -16,17 +16,21 @@ export const useDashboardHook = () => {
 }
 
 export const useHistoryDataHook = (page = 1, pageSize = 10) => {
-    const axiosSecure = useAxiosSecure();
-    return useQuery({
-        queryKey: ['historyData', page, pageSize],
-        queryFn: async () => {
-            const res = await axiosSecure.get(`/dashboard-data/history?page=${page}&per_page=${pageSize}`);
-            return res?.data;
-        },
-        staleTime: 1000 * 60 * 5,
-        retry: 1
-    })
-}
+  const axiosSecure = useAxiosSecure();
+
+  return useQuery({
+    queryKey: ["historyData", page, pageSize],
+    queryFn: async () => {
+      const res = await axiosSecure.get(
+        `/dashboard-data/history?page=${page}&per_page=${pageSize}`
+      );
+      return res.data;
+    },
+    keepPreviousData: true, // ✅ smooth pagination experience
+    staleTime: 5 * 60 * 1000, // ✅ cache for 5 mins
+    retry: 1,
+  });
+};
 
 export const useSingleHistoryDataHook = (id) => {
     const axiosSecure = useAxiosSecure();

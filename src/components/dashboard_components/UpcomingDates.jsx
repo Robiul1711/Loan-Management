@@ -1,21 +1,25 @@
 import React, { useState } from "react";
 import { Radio, Table } from "antd";
 
-// Define columns with conditional status rendering
 const columns = [
   {
     title: "Type",
     dataIndex: "loan_purpose",
-    render: (text) => <a>{text}</a>,
+    render: (text) => <span className="font-medium text-gray-800">{text}</span>,
+    responsive: ["xs", "sm", "md", "lg", "xl"], // show on all screens
   },
   {
     title: "Amount",
     dataIndex: "amount",
-    render: (amount) => amount.toLocaleString(),
+    render: (amount) => (
+      <span className="text-gray-700">{amount?.toLocaleString()}</span>
+    ),
+    responsive: ["sm", "md", "lg", "xl"], // hide on very small screens
   },
   {
     title: "Date",
     dataIndex: "due_date",
+    responsive: ["sm", "md", "lg", "xl"], // hide on very small screens
   },
   {
     title: "Status",
@@ -23,7 +27,7 @@ const columns = [
     render: (status) => {
       let bgColor = "";
 
-      switch (status.toLowerCase()) {
+      switch (status?.toLowerCase()) {
         case "due":
           bgColor = "bg-[#FBF2E5] text-[#734B12]";
           break;
@@ -35,58 +39,17 @@ const columns = [
       }
 
       return (
-        <span className={`px-3 py-1 rounded-[8px]  ${bgColor}`}>{status}</span>
+        <span className={`px-3 py-1 rounded-[8px] text-sm ${bgColor}`}>
+          {status}
+        </span>
       );
     },
   },
 ];
 
-// Sample table data
-const data = [
-  {
-    key: "1",
-    name: "John Brown",
-    amount: 1300,
-    date: "12-09-25",
-    status: "Repayment",
-  },
-  {
-    key: "2",
-    name: "Jim Green",
-    amount: 1999,
-    date: "12-09-25",
-    status: "Due",
-  },
-  {
-    key: "3",
-    name: "Joe Black",
-    amount: 8222,
-    date: "12-09-25",
-    status: "Repayment",
-  },
-  {
-    key: "4",
-    name: "Disabled User",
-    amount: 1199,
-    date: "12-09-25",
-    status: "Due",
-  },
-];
-
-// Row selection config
-const rowSelection = {
-  onChange: (selectedRowKeys, selectedRows) => {
-    console.log(
-      `selectedRowKeys: ${selectedRowKeys}`,
-      "selectedRows: ",
-      selectedRows
-    );
-  },
-};
-
 const UpcomingDates = ({ loanData }) => {
   const processedData = loanData?.map((item) => ({
-    id: item?.id,
+    key: item?.id,
     amount: item?.amount,
     due_date: item?.due_date,
     status: item?.status,
@@ -96,23 +59,31 @@ const UpcomingDates = ({ loanData }) => {
   const [selectionType, setSelectionType] = useState("checkbox");
 
   return (
-    <div className="border p-6 rounded-2xl w-full bg-white shadow-sm">
-      <div>
-        <p className="text-lg text-Primary font-bold">Upcoming Dates</p>
+    <div className="border p-4  rounded-2xl w-full bg-white shadow-sm overflow-hidden">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <p className="text-lg sm:text-xl font-semibold text-[#1F2937]">
+          Upcoming Dates
+        </p>
         <Radio.Group
           onChange={(e) => setSelectionType(e.target.value)}
           value={selectionType}
-          className="mt-2"
+          className="text-sm"
         />
       </div>
 
-      <div className="mt-4">
+      {/* Table */}
+      <div className="mt-4 w-full">
         <Table
-          rowSelection={Object.assign({ type: selectionType }, rowSelection)}
+          rowSelection={Object.assign({ type: selectionType }, {
+            onChange: (selectedRowKeys, selectedRows) =>
+              console.log("selected:", selectedRows),
+          })}
           columns={columns}
           dataSource={processedData}
           pagination={false}
-          scroll={{ y: 300, x: "max-content" }} // ✅ fixed height with vertical scroll
+          scroll={{ x: 600, y: 300 }}
+          className="min-w-[600px]" // ensures proper scroll on mobile
         />
       </div>
     </div>

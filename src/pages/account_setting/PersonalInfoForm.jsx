@@ -6,7 +6,8 @@ import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
 const PersonalInfoForm = () => {
-  const { data: user, isLoading } = useProfileHook();
+  const { user, logout } = useAuth();
+  console.log(user);
   const axiosSecure = useAxiosSecure();
 
 

@@ -12,6 +12,7 @@ const UserDropdown = ({
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const { user, logout } = useAuth();
+  console.log(user);
   // const { user, logout, isLoadingUser } = useAuth();
 
   // Default dropdown items
@@ -19,12 +20,12 @@ const UserDropdown = ({
     {
       label: "Dashboard",
       icon: <User className="w-4 h-4 mr-3" />,
-      href: "/creator-dashboard",
+      href: "/dashboard",
     },
     {
       label: "Settings",
       icon: <Settings className="w-4 h-4 mr-3" />,
-      href: "/creator-dashboard/setting",
+      href: "/dashboard/setting",
     },
     {
       label: "Sign Out",

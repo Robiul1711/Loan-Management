@@ -13,7 +13,24 @@ import {
 import { Button } from "@/components/ui/button"; // Assuming you're using shadcn/ui
 import { MdArrowForwardIos } from "react-icons/md";
 import { FaAngleDown } from "react-icons/fa6";
+import { useAuth } from "@/hooks/useAuth";
+import { useProfileHook } from "@/hooks/CMSHooks";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { useQuery } from "@tanstack/react-query";
 const CommonNavbar = ({ open, setOpen }) => {
+  const { data: user, isLoading } = useProfileHook();
+    const {logout } = useAuth();
+
+  const axiosSecure = useAxiosSecure();
+  const {data:notification}=useQuery({
+    queryKey: ['notification'],
+    queryFn: async () => {
+        const res = await axiosSecure.get('/my-notifications');
+        return res?.data?.data;
+    }
+  }) 
+  console.log(notification);
+
   const { pathname } = useLocation();
   return (
     <div className="flex items-center gap-5 justify-between w-full py-3 md:py-6 px-0 sm:px-6 sm:bg-[#F9FCF8] rounded-2xl">
@@ -71,62 +88,47 @@ const CommonNavbar = ({ open, setOpen }) => {
             </Link>
           </PopoverTrigger>
           <PopoverContent className="w-sm lg:w-xl mt-2 mr-4 md:mr-0 rounded-lg shadow-lg space-y-3">
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4 mx-2">
-              <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
-                <AvatarIcon />
-              </div>
-              <div className="flex flex-col">
-                <p className="font-semibold ">
-                  Your Family loan’s{" "}
-                  <span className="text-Secondary">2nd milestone</span> is near
-                  by. Paid{" "}
-                  <span className="text-Secondary">date June 12, 2025</span>
-                </p>
-                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
-              </div>
-            </div>
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4 mx-2">
-              <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#1FB4FF] flex justify-center items-center">
-                <AvatarIcon />
-              </div>
-              <div className="flex flex-col">
-                <p className="font-semibold ">
-                  Your Family loan’s{" "}
-                  <span className="text-Secondary">2nd milestone</span> is near
-                  by. Paid{" "}
-                  <span className="text-Secondary">date June 12, 2025</span>
-                </p>
-                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
-              </div>
-            </div>
-            <div className="flex border p-3 rounded-2xl shadow-sm gap-4 mx-2">
-              <div className="w-8 h-8 md:w-12 md:h-10 rounded-full bg-[#BD9700] flex justify-center items-center">
-                <AvatarIcon />
-              </div>
-              <div className="flex flex-col">
-                <p className="font-semibold ">
-                  Your Family loan’s{" "}
-                  <span className="text-Secondary">2nd milestone</span> is near
-                  by. Paid{" "}
-                  <span className="text-Secondary">date June 12, 2025</span>
-                </p>
-                <p className="text-sm text-gray-500">Wednesday at 9:42 AM</p>
-              </div>
-            </div>
+            {
+              notification?.map((item) => (
+                <div className="flex border p-3 rounded-2xl shadow-sm gap-4 mx-2">
+                  <div className="w-8 h-8 md:w-12 md:h-10 rounded-full flex justify-center items-center">
+                    {
+                      item?.data?.thumbnail ? <img src={item?.data?.thumbnail} alt="" /> : <AvatarIcon />
+                    }
+               
+                  </div>
+                  <div className="flex flex-col">
+                    <p className="font-semibold ">{item?.data?.type}</p>
+                    <p className="text-sm text-gray-500">{item?.data?.message}</p>
+                  </div>
+                </div>
+              ))
+            }
+      
+
           </PopoverContent>
         </Popover>
 
         <Popover>
           <PopoverTrigger asChild>
             <div className="flex items-center gap-3 cursor-pointer sm:-mt-1">
-              <div className="w-[40px] h-[40px] aspect-square rounded-full bg-[#3F6534] flex justify-center items-center text-center">
-                <span>
-                  <AvatarIcon />
-                </span>
+              <div className="w-10 h-10 rounded-full bg-[#3F6534] flex justify-center items-center overflow-hidden">
+                {user?.avatar ? (
+                  <img
+                    src={user.avatar}
+                    alt="User avatar"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span className="text-white">
+                    <AvatarIcon />
+                  </span>
+                )}
               </div>
+
               <div className="sm:flex flex-col  hidden">
                 <p className="text-[#3F6534] text-lg font-semibold">
-                  Andrew Sebastian
+                  {user?.name}
                 </p>
                 <p className="text-sm text-[#81868A] font-normal">Active</p>
               </div>
@@ -139,19 +141,29 @@ const CommonNavbar = ({ open, setOpen }) => {
             <div className="flex flex-col gap-3 p-4">
               <div className="flex flex-col items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-[#3F6534] flex justify-center items-center">
-                  <AvatarIcon />
+                  <div className="w-10 h-10 rounded-full bg-[#3F6534] flex justify-center items-center overflow-hidden">
+                    {user?.avatar ? (
+                      <img
+                        src={user.avatar}
+                        alt="User avatar"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-white">
+                        <AvatarIcon />
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <div>
-                  <p className="font-semibold text-[#3F6534]">
-                    Andrew Sebastian
-                  </p>
-                  <p className="text-sm text-gray-500">andrew@example.com</p>
+                  <p className="font-semibold text-[#3F6534]">{user?.name}</p>
+                  <p className="text-sm text-gray-500">{user?.email}</p>
                 </div>
               </div>
               <div className="  my-2"></div>
-              <div className="w-full py-2 px-4 rounded-xl text-center border-[1px] text-red-500 hover:text-red-600 hover:bg-red-50">
+              <button onClick={logout} className="w-full py-2 px-4 rounded-xl text-center border-[1px] text-red-500 hover:text-red-600 hover:bg-red-50">
                 Logout
-              </div>
+              </button>
             </div>
           </PopoverContent>
         </Popover>

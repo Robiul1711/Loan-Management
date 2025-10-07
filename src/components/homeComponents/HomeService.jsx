@@ -77,7 +77,7 @@ const HomeService = () => {
               {service.description}
             </Title>
 
-        <Link to={`/step-form/${encodeURIComponent(service.title)}`} className="mt-auto">
+        <Link to={`/step-form`} className="mt-auto">
 
               <button className="px-6 py-1 mt-8 border border-Secondary text-Secondary font-semibold rounded-full cursor-pointer hover:bg-Secondary hover:text-white transition-all duration-300">
                 {service.button_text}

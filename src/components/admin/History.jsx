@@ -10,7 +10,7 @@ const History = () => {
           <h1 className="text-lg sm:text-[32px] font-bold">Account History</h1>
         </div>
         <Link
-          to={"/dashboard/loan-details"}
+          to={"/dashboard/request-a-loan"}
           className="relative overflow-hidden group bg-transparent text-lg font-semibold border-2 border-Primary rounded-full px-8 py-2 sm:py-4 h-[40px] sm:h-[60px] w-[250px] sm:w-[270px] md:w-xs cursor-pointer  hover:bg-Secondary/10   inline-flex items-center justify-center"
         >
           <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-[-100%] whitespace-nowrap">

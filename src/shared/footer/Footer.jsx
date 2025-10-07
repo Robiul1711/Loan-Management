@@ -6,7 +6,7 @@ import useAxiosPublic from "@/hooks/useAxiosPublic";
 import { useQuery } from "@tanstack/react-query";
 
 const Footer = () => {
-            const axiosPublic = useAxiosPublic();
+  const axiosPublic = useAxiosPublic();
 
   const { data: Footer } = useQuery({
     queryKey: ["footer"],
@@ -17,17 +17,15 @@ const Footer = () => {
       {/* Top Section */}
       <div className="flex flex-col md:flex-row md:justify-between gap-10">
         {/* Left: Logo & Description */}
-      <div className="lg:w-[40%]">
-  <Link to={"/"}>
- <img
-  src={Footer?.data?.data?.logo || footer}
-  alt="icon"
-  className="mb-4 text-white cursor-pointer w-[80px] sm:w-[100px] md:w-[120px] lg:w-[140px] object-contain"
-/>
-
-  </Link>
-</div>
-
+        <div className="lg:w-[40%]">
+          <Link to={"/"}>
+            <img
+              src={Footer?.data?.data?.logo || footer}
+              alt="icon"
+              className="mb-4 text-white cursor-pointer w-[80px] sm:w-[100px] md:w-[120px] lg:w-[140px] object-contain"
+            />
+          </Link>
+        </div>
 
         {/* Right: Links */}
         <div className="lg:w-[60%] grid grid-cols-2 lg:grid-cols-3 gap-8">
@@ -95,9 +93,9 @@ const Footer = () => {
         {/* Left Text */}
         <div className="flex flex-col  sm:flex-row flex-wrap items-center gap-4 text-[#D5D5D5] md:text-[16px]">
           <p>{Footer?.data?.data?.copyright_text}</p>
-          <p className="underline cursor-pointer">Privacy Policy</p>
-          <p className="underline cursor-pointer"> Terms of Service</p>
-          <p className="underline cursor-pointer">Cookies Settings</p>
+          <Link  className="underline cursor-pointer">Privacy Policy</Link>
+          <Link  className="underline cursor-pointer"> Terms of Service</Link>
+          {/* <p className="underline cursor-pointer">Cookies Settings</p> */}
         </div>
 
         {/* Right: Social Icons */}
